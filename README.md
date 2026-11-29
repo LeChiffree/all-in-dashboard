@@ -133,10 +133,7 @@ Notlar:
 python tools/auto_chosen.py
 ```
 
-- Seçim `allinone_chosen_v6` anahtarıyla `localStorage`'da saklanır. Yeni sürüm;
-  düzeltilmiş All getiri ≥ %0,3, düzeltilmiş 2026 getiri > 0, kârlı işlem süresi ≤ 280 saat,
-  hafta K/Z ≥ 1,5 ve gün K/Z ≥ 1 kurallarıyla kategori bağımsız tekilleştirilmiş listeyle başlar.
-  Paper ML için yalnızca ham All getiri > 0 aranır; diğer sınırlar uygulanmaz.
+- Seçim `allinone_chosen_v7` anahtarıyla `localStorage`'da saklanır. Yeni sürüm, kullanıcının 29.11.2026 tarihli son CSV listesindeki 118 seçimi birebir başlangıç listesi olarak kullanır. Kaynak liste `chosen.json` dosyasında tutulur.
 
 ## Filtre kapsamı
 

@@ -37,6 +37,7 @@ MIN_DAY_RATIO = 1.0
 RULE_TEXT = (
     "Codex Bulut hariç | Düzeltilmiş All getiri ≥ %0,3 | Düzeltilmiş 2026 getiri > 0 | "
     "Karlı işlem ort. süre ≤ 280 saat | Hafta K/Z ≥ 1,5 | Gün K/Z ≥ 1 | "
+    "Paper ML: All getiri > 0 (diğer sınırlar yok) | "
     "Kategori bağımsız her strateji + timeframe için en iyi tek filtre"
 )
 
@@ -51,6 +52,8 @@ def row_key(row: dict) -> str:
 def passes(row: dict) -> bool:
     if row.get("source") not in SOURCES:
         return False
+    if row.get("source") == "Paper ML":
+        return row.get("retAll") is not None and row["retAll"] > 0 and row.get("trades") is not None
     values = [row.get(k) for k in ("retAllFixed", "ret2026Fixed", "winHoldHFixed", "weekRatioFixed", "dayRatioFixed", "tradesFixed")]
     if any(v is None for v in values):
         return False
@@ -60,6 +63,8 @@ def passes(row: dict) -> bool:
 
 def rank(row: dict) -> tuple:
     """En iyi filtre: All getiri; esitlikte daha az islem, sonra diger metrikler."""
+    if row.get("source") == "Paper ML":
+        return (row["retAll"], -row["trades"], row.get("ret2026") or float("-inf"), 0, 0, 0)
     return (
         row["retAllFixed"],
         -(row.get("tradesFixed") or 0),
@@ -86,6 +91,7 @@ def build_block(keys: list[str], by_source: dict[str, int], generated: str, eol:
         "minWeekRatio": MIN_WEEK_RATIO,
         "minDayRatio": MIN_DAY_RATIO,
         "groupBy": ["strategy", "timeframe"],
+        "paperMlRule": "Ham All getiri > 0; diğer sınırlar uygulanmaz",
     }
     lines = [
         "",

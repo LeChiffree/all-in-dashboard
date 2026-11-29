@@ -45,7 +45,7 @@ const metric=(label,value,cls='')=>`<div class="metric"><small>${label}</small><
 
 function loadChosen(){try{const raw=localStorage.getItem(STORAGE_KEY);hasStoredChosen=raw!==null;const v=JSON.parse(raw||'[]');chosen=new Set(Array.isArray(v)?v:[])}catch{chosen=new Set()}updateChosenCount()}
 function saveChosen(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...chosen]))}catch{}updateChosenCount();showToast()}
-function dedupeChosenAcrossSources(){const best=new Map(),score=r=>[Number(r.retAllFixed),Number(r.weekRatioFixed),Number(r.dayRatioFixed),-Number(r.winHoldHFixed),Number(r.tradesFixed)||0],better=(a,b)=>{const x=score(a),y=score(b);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]>y[i]}return false};chosen.forEach(k=>{const r=rows.find(x=>key(x)===k);if(!r)return;const group=[r.strategy,r.timeframe].join('||'),old=best.get(group);if(!old||better(r,old))best.set(group,r)});const normalized=new Set([...best.values()].map(key));if(normalized.size!==chosen.size){chosen=normalized;saveChosen()}}
+function dedupeChosenAcrossSources(){const best=new Map(),score=r=>[Number(r.retAllFixed),-(Number(r.tradesFixed)||0),Number(r.ret2026Fixed),Number(r.weekRatioFixed),Number(r.dayRatioFixed),-Number(r.winHoldHFixed)],better=(a,b)=>{const x=score(a),y=score(b);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]>y[i]}return false};chosen.forEach(k=>{const r=rows.find(x=>key(x)===k);if(!r)return;const group=[r.strategy,r.timeframe].join('||'),old=best.get(group);if(!old||better(r,old))best.set(group,r)});const normalized=new Set([...best.values()].map(key));if(normalized.size!==chosen.size){chosen=normalized;saveChosen()}}
 function updateChosenCount(){$('chosenCount').textContent=chosen.size.toLocaleString('tr-TR')}
 function showToast(){$('toast').classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>$('toast').classList.remove('show'),1300)}
 
@@ -86,8 +86,8 @@ $('strategySearch').addEventListener('input',renderStrategies);$('sort').addEven
 document.querySelectorAll('.step').forEach(s=>s.onclick=()=>{const n=s.dataset.step;if(n==='tf'){$('selectionPanel').classList.remove('hidden');$('chosenPanel').classList.add('hidden');showTimeframes()}else if(n==='source'&&state.timeframe){$('selectionPanel').classList.remove('hidden');$('chosenPanel').classList.add('hidden');showSources(state.timeframe)}else if(n==='strategy'&&state.source){$('selectionPanel').classList.remove('hidden');$('chosenPanel').classList.add('hidden');showStrategies(state.source)}else if(n==='filters'&&state.strategy)showResults(state.strategy)});
 
 function seedFeasibleChosen(){
-  const eligible=rows.filter(r=>finite(r.retAllFixed)&&finite(r.winHoldHFixed)&&finite(r.weekRatioFixed)&&finite(r.dayRatioFixed)&&Number(r.retAllFixed)>0&&Number(r.winHoldHFixed)<=230&&Number(r.weekRatioFixed)>=1.5&&Number(r.dayRatioFixed)>=1),best=new Map();
-  const score=r=>[Number(r.retAllFixed),Number(r.weekRatioFixed),Number(r.dayRatioFixed),-Number(r.winHoldHFixed),Number(r.tradesFixed)||0];
+  const eligible=rows.filter(r=>finite(r.retAllFixed)&&finite(r.ret2026Fixed)&&finite(r.winHoldHFixed)&&finite(r.weekRatioFixed)&&finite(r.dayRatioFixed)&&finite(r.tradesFixed)&&Number(r.retAllFixed)>=.3&&Number(r.ret2026Fixed)>0&&Number(r.winHoldHFixed)<=280&&Number(r.weekRatioFixed)>=1.5&&Number(r.dayRatioFixed)>=1),best=new Map();
+  const score=r=>[Number(r.retAllFixed),-Number(r.tradesFixed),Number(r.ret2026Fixed),Number(r.weekRatioFixed),Number(r.dayRatioFixed),-Number(r.winHoldHFixed)];
   const better=(a,b)=>{const x=score(a),y=score(b);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]>y[i]}return false};
   eligible.forEach(r=>{const group=[r.strategy,r.timeframe].join('||'),old=best.get(group);if(!old||better(r,old))best.set(group,r)});
   chosen=new Set([...best.values()].map(key));saveChosen();

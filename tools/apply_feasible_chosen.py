@@ -21,6 +21,8 @@ def replace_if_needed(path: Path, old: str, new: str) -> None:
 def main() -> None:
     replace_if_needed(ROOT / "index.html", 'const STORAGE_KEY = "allinone_chosen_v3";', 'const STORAGE_KEY = "allinone_chosen_v4";')
     replace_if_needed(ROOT / "picker.html", "STORAGE_KEY='allinone_chosen_v3'", "STORAGE_KEY='allinone_chosen_v4'")
+    replace_if_needed(ROOT / "index.html", 'const STORAGE_KEY = "allinone_chosen_v4";', 'const STORAGE_KEY = "allinone_chosen_v5";')
+    replace_if_needed(ROOT / "picker.html", "STORAGE_KEY='allinone_chosen_v4'", "STORAGE_KEY='allinone_chosen_v5'")
     replace_if_needed(
         ROOT / "index.html",
         """    // Yeni Chosen sürümü boş başlar; seçimler kullanıcı tarafından yapılır.
@@ -32,6 +34,14 @@ def main() -> None:
         ROOT / "README.md",
         "Chosen ilk açılışta boş gelir; `Auto seç` butonu istenirse aşağıdaki kuralı uygular.",
         "Chosen ilk açılışta aşağıdaki fizibilite kuralıyla tekilleştirilmiş listeyi getirir; `Auto seç` aynı kuralı yeniden uygular.",
+    )
+    replace_if_needed(
+        ROOT / "README.md",
+        """- Seçim `allinone_chosen_v4` anahtarıyla `localStorage`'da saklanır. Yeni sürüm
+  fizibilite kuralıyla kategori bağımsız tekilleştirilen 64 satırla başlar; `Auto seç` aynı kuralı yeniden uygular.""",
+        """- Seçim `allinone_chosen_v5` anahtarıyla `localStorage`'da saklanır. Yeni sürüm;
+  düzeltilmiş All getiri ≥ %0,3, düzeltilmiş 2026 getiri > 0, kârlı işlem süresi ≤ 280 saat,
+  hafta K/Z ≥ 1,5 ve gün K/Z ≥ 1 kurallarıyla kategori bağımsız tekilleştirilmiş listeyle başlar.""",
     )
     replace_if_needed(
         ROOT / "README.md",
@@ -55,6 +65,13 @@ function saveChosen() {""",
 }
 
 function saveChosen() {""",
+    )
+    replace_if_needed(
+        ROOT / "index.html",
+        """    Number(row.retAllFixed), Number(row.weekRatioFixed), Number(row.dayRatioFixed),
+    -Number(row.winHoldHFixed), Number(row.tradesFixed) || 0,""",
+        """    Number(row.retAllFixed), -(Number(row.tradesFixed) || 0), Number(row.ret2026Fixed),
+    Number(row.weekRatioFixed), Number(row.dayRatioFixed), -Number(row.winHoldHFixed),""",
     )
     replace_if_needed(
         ROOT / "index.html",

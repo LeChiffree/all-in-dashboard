@@ -3,8 +3,8 @@
 
 Kural:
   - Codex Bulut haric, yalnizca gercek duzeltilmis sonuclar
-  - Duzeltilmis All getiri > 0
-  - Karli islem ortalama suresi <= 230 saat
+  - Duzeltilmis All getiri >= 0.3 ve 2026 getiri > 0
+  - Karli islem ortalama suresi <= 280 saat
   - Hafta K/Z >= 1.5 ve gun K/Z >= 1
   - Kategori fark etmeksizin her strateji + timeframe icin en yuksek duzeltilmis All getirili tek filtre
 
@@ -29,12 +29,14 @@ DASH = Path(__file__).resolve().parents[1]
 INDEX = DASH / "index.html"
 
 SOURCES = ["BigPlan", "Book Signal", "Indikator Akademi", "Paper ML", "V4 Short"]
-MAX_HOLD_H = 230.0
+MIN_RET_ALL = 0.3
+MIN_RET_2026 = 0.0
+MAX_HOLD_H = 280.0
 MIN_WEEK_RATIO = 1.5
 MIN_DAY_RATIO = 1.0
 RULE_TEXT = (
-    "Codex Bulut hariç | Düzeltilmiş All getiri > 0 | "
-    "Karlı işlem ort. süre ≤ 230 saat | Hafta K/Z ≥ 1,5 | Gün K/Z ≥ 1 | "
+    "Codex Bulut hariç | Düzeltilmiş All getiri ≥ %0,3 | Düzeltilmiş 2026 getiri > 0 | "
+    "Karlı işlem ort. süre ≤ 280 saat | Hafta K/Z ≥ 1,5 | Gün K/Z ≥ 1 | "
     "Kategori bağımsız her strateji + timeframe için en iyi tek filtre"
 )
 
@@ -49,21 +51,19 @@ def row_key(row: dict) -> str:
 def passes(row: dict) -> bool:
     if row.get("source") not in SOURCES:
         return False
-    values = [row.get(k) for k in ("retAllFixed", "winHoldHFixed", "weekRatioFixed", "dayRatioFixed")]
+    values = [row.get(k) for k in ("retAllFixed", "ret2026Fixed", "winHoldHFixed", "weekRatioFixed", "dayRatioFixed", "tradesFixed")]
     if any(v is None for v in values):
         return False
-    ret, hold, week_ratio, day_ratio = values
-    return ret > 0 and hold <= MAX_HOLD_H and week_ratio >= MIN_WEEK_RATIO and day_ratio >= MIN_DAY_RATIO
+    ret, ret_2026, hold, week_ratio, day_ratio, _trades = values
+    return ret >= MIN_RET_ALL and ret_2026 > MIN_RET_2026 and hold <= MAX_HOLD_H and week_ratio >= MIN_WEEK_RATIO and day_ratio >= MIN_DAY_RATIO
 
 
 def rank(row: dict) -> tuple:
-    """En iyi filtre: All getiri, hafta K/Z, gun K/Z; sonra daha kisa sure."""
+    """En iyi filtre: All getiri; esitlikte daha az islem, sonra diger metrikler."""
     return (
         row["retAllFixed"],
-        row["weekRatioFixed"],
-        row["dayRatioFixed"],
-        -row["winHoldHFixed"],
-        row.get("tradesFixed") or 0,
+        -(row.get("tradesFixed") or 0),
+        row["ret2026Fixed"], row["weekRatioFixed"], row["dayRatioFixed"], -row["winHoldHFixed"],
     )
 
 
@@ -81,6 +81,8 @@ def build_block(keys: list[str], by_source: dict[str, int], generated: str, eol:
         "bySource": by_source,
         "sources": SOURCES,
         "maxHoldH": MAX_HOLD_H,
+        "minRetAll": MIN_RET_ALL,
+        "minRet2026Exclusive": MIN_RET_2026,
         "minWeekRatio": MIN_WEEK_RATIO,
         "minDayRatio": MIN_DAY_RATIO,
         "groupBy": ["strategy", "timeframe"],

@@ -1,5 +1,8 @@
 # All-in Dashboard
 
+[50 Chosen varyantının 1m karşılaştırması](chosen-1m.html) menülü uygulamadan da açılabilir.
+
+
 Birden fazla trade backtest reposunun sonuçlarını tek tabloda birleştiren dashboard.
 
 ## Açma

@@ -2,11 +2,11 @@
 """Chosen listesini otomatik dolduran kurali index.html'e yazar.
 
 Kural:
-  - Codex Bulut haric, yalnizca gercek duzeltilmis sonuclar
-  - Duzeltilmis All getiri >= 0.3 ve 2026 getiri > 0
+  - Codex Bulut haric, yalnizca gercek final sonuclar
+  - All getiri >= 0.3 ve 2026 getiri > 0
   - Karli islem ortalama suresi <= 280 saat
   - Hafta K/Z >= 1.5 ve gun K/Z >= 1
-  - Kategori fark etmeksizin her strateji + timeframe icin en yuksek duzeltilmis All getirili tek filtre
+  - Kategori fark etmeksizin her strateji + timeframe icin en yuksek All getirili tek filtre
 
 Secilen satirlarin anahtarlari index.html icine `const AUTO_CHOSEN` olarak
 gomulur. Dashboard ilk acilista (localStorage'da secim yoksa) bu listeyi
@@ -35,7 +35,7 @@ MAX_HOLD_H = 280.0
 MIN_WEEK_RATIO = 1.5
 MIN_DAY_RATIO = 1.0
 RULE_TEXT = (
-    "Codex Bulut hariç | Düzeltilmiş All getiri ≥ %0,3 | Düzeltilmiş 2026 getiri > 0 | "
+    "Codex Bulut hariç | All getiri ≥ %0,3 | 2026 getiri > 0 | "
     "Karlı işlem ort. süre ≤ 280 saat | Hafta K/Z ≥ 1,5 | Gün K/Z ≥ 1 | "
     "Paper ML: All getiri > 0 (diğer sınırlar yok) | "
     "Kategori bağımsız her strateji + timeframe için en iyi tek filtre"
@@ -54,7 +54,7 @@ def passes(row: dict) -> bool:
         return False
     if row.get("source") == "Paper ML":
         return row.get("retAll") is not None and row["retAll"] > 0 and row.get("trades") is not None
-    values = [row.get(k) for k in ("retAllFixed", "ret2026Fixed", "winHoldHFixed", "weekRatioFixed", "dayRatioFixed", "tradesFixed")]
+    values = [row.get(k) for k in ("retAll", "ret2026", "winHoldH", "weekRatio", "dayRatio", "trades")]
     if any(v is None for v in values):
         return False
     ret, ret_2026, hold, week_ratio, day_ratio, _trades = values
@@ -66,9 +66,9 @@ def rank(row: dict) -> tuple:
     if row.get("source") == "Paper ML":
         return (row["retAll"], -row["trades"], row.get("ret2026") or float("-inf"), 0, 0, 0)
     return (
-        row["retAllFixed"],
-        -(row.get("tradesFixed") or 0),
-        row["ret2026Fixed"], row["weekRatioFixed"], row["dayRatioFixed"], -row["winHoldHFixed"],
+        row["retAll"],
+        -(row.get("trades") or 0),
+        row["ret2026"], row["weekRatio"], row["dayRatio"], -row["winHoldH"],
     )
 
 

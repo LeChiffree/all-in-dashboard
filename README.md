@@ -2,8 +2,10 @@
 
 [50 Chosen varyantının 1m karşılaştırması](chosen-1m.html) menülü uygulamadan da açılabilir.
 
+Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birleştiren dashboard.
 
-Birden fazla trade backtest reposunun sonuçlarını tek tabloda birleştiren dashboard.
+> Bu sürümde `Düzeltilmiş` / `(Düz.)` / `Fixed` sütunları ve singular (S) sütunları yoktur.
+> Her satır tek bir nihai sonuç taşır: **All Getiri** ve **2026 Getiri**. Eski/yeni değer karşılaştırması yapılmaz.
 
 ## Açma
 
@@ -15,43 +17,46 @@ Birden fazla trade backtest reposunun sonuçlarını tek tabloda birleştiren da
 
 | Dosya | Açıklama |
 |---|---|
-| `index.html` | Tek sayfa dashboard. `Allinone` ve `Chosen` sekmeleri; Allinone tablosunda tekil (S) sütunları. |
+| `index.html` | Tek sayfa dashboard. `Allinone` ve `Chosen` sekmeleri; tek final metrik seti. |
+| `menu.html` | Kaynak → strateji → timeframe akışlı filtre seçici. |
 | `picker.html` | Timeframe → kategori → strateji → filtre akışlı Chosen seçim uygulaması. |
-| `singular/summary.js` | Altı reponun tekil sonuçları; Allinone tablosundaki (S) sütunlarını doldurur. |
-| `singular/build_summary.py` | Repo payload'larını Allinone satırlarıyla eşleştirip `summary.js` üretir. |
+| `chosen.json` | Kullanıcının 29.11.2026 tarihli curated Chosen listesi (118 seçim). |
+| `chosen-1m.html` | 50 Chosen varyantının 1m karşılaştırması (tarihsel doğrulama sayfası). |
 | `Allinone.xlsx` | Tek sheet: `Allinone`. Tüm satırlar ve metrikler. |
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
 | `start.cmd` | Yerel HTTP sunucusunu başlatır. |
-| `tools/auto_chosen.py` | Chosen otomatik seçim kuralını uygular ve `index.html` içindeki `AUTO_CHOSEN` bloğunu yeniler. |
+| `tools/apply_final.py` | BigPlan `pro_data.json` + Indikator `agg/*.bin` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
+| `tools/auto_chosen.py` | Kural tabanlı Chosen seçimini `AUTO_CHOSEN` bloğuna yazar. |
+| `tools/apply_chosen_release.py` | `chosen.json` curated listesini dashboard ve picker'a uygular. |
 
 ## Özellikler
 
-- **Menülü uygulama (`menu.html`):** kaynak → strateji → timeframe adımlarıyla ilgili filtreleri listeler ve düzeltilmiş All getiriye göre sıralar.
-- **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin tüm temel ham/düzeltilmiş metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar. Codex Bulut dahil değildir.
+- **Menülü uygulama (`menu.html`):** kaynak → strateji → timeframe adımlarıyla ilgili filtreleri listeler ve All getiriye göre sıralar.
+- **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar. Codex Bulut dahil değildir.
 - **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları.
-- **Singular (S) sütunları:** her metrik sütununun hemen sağında, aynı coinde tek
-  açık işlem kuralının sonucu; normal ve tekil değer yan yana karşılaştırılır.
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
-  Chosen ilk açılışta aşağıdaki fizibilite kuralıyla tekilleştirilmiş listeyi getirir; `Auto seç` aynı kuralı yeniden uygular.
+  İlk açılışta `chosen.json` içindeki 118 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
 - **CSV indir:** Chosen listesini CSV olarak indirir.
 - **Sıralama:** sütun başlığına tıkla; tekrar tıkla yönü çevir.
-- **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / (Karlı Gün + Karsız Gün)`; ham, düzeltilmiş ve Singular sonuçları ayrı gösterilir.
+- **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / (Karlı Gün + Karsız Gün)`; gün yoksa boş kalır.
 - **Min/max filtre:** başlığın altındaki filtre satırında metin araması ve sayısal sütunlar için min/max aralığı.
-- **Filtreleri temizle / Sıfırla:** tablo filtrelerini veya tüm filtreleri temizler.
 
 ## Kapsam
 
-Toplam **65.220 satır**, **6 kaynak**, **309 filtre**:
+Toplam **65.951 satır**, **6 kaynak**:
 
 | Kaynak | Satır |
 |---|---:|
-| BigPlan | 563 |
+| BigPlan | 564 |
 | Book Signal | 1.738 |
 | Codex Bulut | 44.770 |
 | Paper ML | 219 |
-| Indikator Akademi | 17.870 |
+| Indikator Akademi | 18.600 |
 | V4 Short | 60 |
+
+Indikator Akademi tarafında 600 senaryo × 31 filtre = 18.600 satırın tamamı yer alır
+(negatif olanlar dahil). BigPlan tarafında 564 pro durumunun tamamı yer alır.
 
 ## Sütunlar
 
@@ -62,125 +67,59 @@ Toplam **65.220 satır**, **6 kaynak**, **309 filtre**:
 | Filtre | Uygulanan filtre veya kümülatif filtre aşaması. |
 | Timeframe | `5m`, `15m`, `1h`, `4h`, `1d`, `1w`. |
 | All Getiri % | İşlem başına ortalama net getiri (tüm dönem). |
-| All Getiri % (Düzeltilmiş) | Lookahead düzeltmeleri sonrası aynı metrik (bkz. `_raporlar/all-in-dashboard-lookahead-denetimi-2026-11-24/RAPOR.md`). |
 | 2026 Getiri % | İşlem başına ortalama net getiri (2026 dilimi). |
-| 2026 Getiri % (Düzeltilmiş) | Lookahead düzeltmeleri sonrası 2026 metriği. |
 | İşlem Sayısı | Toplam işlem sayısı. |
-| İşlem Sayısı (Düz.) | Düzeltilmiş koşunun toplam işlem sayısı (Paper ML'de boştur). |
-| Karlı/Zararlı İşlem | Karlı işlem sayısı / zararlı işlem sayısı. |
-| Karlı İşlem Ort. Süre (saat) | Karlı işlemlerin ortalama elde tutma süresi (saat). |
-| Karlı İşlem Ort. Süre (Düz.) | Düzeltilmiş koşuda karlı işlemlerin ortalama süresi (saat). |
-| Karlı Gün | Günlük net P/L > 0 olan gün sayısı. |
-| Karsız Gün | Günlük net P/L < 0 olan gün sayısı. |
-| Karlı Hafta | Pazartesi başlangıçlı haftanın toplam net P/L > 0 olan hafta sayısı. |
-| Karsız Hafta | Haftalık toplam net P/L < 0 olan hafta sayısı. |
-| Karlı Ay | Takvim ayının toplam net P/L > 0 olan ay sayısı. |
-| Karsız Ay | Aylık toplam net P/L < 0 olan ay sayısı. |
+| Gün Başına Ort. İşlem | İşlem sayısı / (karlı gün + karsız gün). |
+| Karlı/Zararlı İşlem | Kazançlı işlem sayısı / zararlı işlem sayısı. |
+| Karlı İşlem Ort. Süre (saat) | Karlı işlemlerin ortalama elde tutma süresi. |
+| Karlı Gün / Karsız Gün | Günlük net P/L pozitif / negatif gün sayısı. |
+| Gün Oranı | Karlı Gün / Karsız Gün. |
+| Karlı Hafta / Karsız Hafta | Haftalık toplam net P/L pozitif / negatif hafta sayısı. |
+| Hafta Oranı | Karlı Hafta / Karsız Hafta. |
+| Karlı Ay / Karsız Ay | Aylık toplam net P/L pozitif / negatif ay sayısı. |
+| Ay Oranı | Karlı Ay / Karsız Ay. |
 
-## Düzeltilmiş değerler modu
+## Veri yenileme
 
-Üst çubuktaki **Düzeltilmiş değerler** anahtarı işaretlendiğinde tablo, sıralama,
-filtreler, istatistikler ve CSV indirmesi aynı satırların `*Fixed` alanlarını
-kullanır. Kapsam: All Getiri, 2026 Getiri, İşlem Sayısı, Karlı/Zararlı İşlem,
-Karlı İşlem Ort. Süre, Karlı/Karsız Gün-Hafta-Ay sayıları ve bunların oranları
-(`dayRatio`, `weekRatio`, `monthRatio` → `*Fixed`). Book Signal'de
-`winRatioFixed`, yeni koşunun `win_rate` değerinden `wr / (1 - wr)` ile türetilir.
-Veri yenilendikten sonra `python tools/apply_fixed.py --write` alanları ve
-`index.html` içindeki satırları birlikte günceller.
+BigPlan ve Indikator normal (singular olmayan) backtestleri yeniden üretildikten sonra:
 
-## Book Signal düzeltmesi (25.11.2026)
+```powershell
+# Indikator: assets/bt + tools/dash/data/agg
+cd C:\Users\GIGABAYT\Projects\indikator-akademi
+$env:IA_BT_DATA='D:\1mDataBinance'
+$env:IA_BT_SRC='D:\1mDataBinance'
+node tools/bt/run.mjs --workers=10 --records
+python tools/dash/merge_agg.py
 
-Book Signal kaynağında iki hata düzeltildi ve 525 sembol × 191 spec ile yeniden koşuldu:
+# BigPlan: pro_data.json + pro_bundle.json
+cd C:\Users\GIGABAYT\Projects\bigplan-backtest-lab
+node tools/extract_pro.mjs --strict
+python tools/build_pro_bundle.py
 
-| Hata | Düzeltme |
-|---|---|
-| `stop_mode = signal_low` short tarafta girişin altına stop koyuyordu; trade sessizce reddediliyordu | Stop yön simetrisi (`signal_low` → short'ta `signal_high`) |
-| Spec tekilleştirme anahtarı var olmayan `stop` / `time` alanlarını kullanıyordu; 214 spec 120'ye çöküyordu | Anahtar `stop_atr`, `time_bars`, `stop_mode`, `exit_long/short`, `atr_n` üzerinden |
-
-Sonuç (1.738 ortak satır): 431 satır değişti, ortalama **+0,056 puan**, pozitif satır **366 → 420**, toplam işlem **+%27,8**.
-`stop_mode = atr` olan 1.168 satır birebir aynı kaldı; etki yalnız short stopu kullanan 570 satırda.
-
-Notlar:
-
-- Düzeltme öncesi/sonrası ayrıntı: `_raporlar/all-in-dashboard-lookahead-denetimi-2026-11-24/BOOK-SIGNAL-DENETIMI.md`.
-- 191 spec'in 5'i yapısal olarak ölü (`ema(close,50) > ema(close,50)` totolojisi ve hiç tetiklenmeyen bir Heikin-Ashi deseni).
-- Dedup düzeltmesiyle ortaya çıkan **70 spec / 1.050 satır** dashboard'a eklenmedi; bu satırların düzeltme öncesi değeri yok (eski koşuda hiç çalışmamışlardı). Tamamı `book_signal_fixed.csv` içinde.
-
-## Chosen otomatik seçimi (25.11.2026)
-
-`Chosen` listesi, düzeltilmiş backtest sonuçlarına göre otomatik doldurulur. Kural:
-
-- Kaynak: **BigPlan, Book Signal, Indikator Akademi, Paper ML**
-- **Düzeltilmiş** All getiri > 0 (Paper ML'de lookahead düzeltmesi olmadığı için ham getiri kullanılır)
-- İşlem sayısı < **200.000**
-- Karlı işlem ortalama süresi < **240 saat**
-
-| Kaynak | Seçilen | Kaynak satır |
-|---|---:|---:|
-| BigPlan | 342 | 563 |
-| Book Signal | 224 | 1.738 |
-| Indikator Akademi | 4.120 | 17.870 |
-| Paper ML | 214 | 219 |
-| **Toplam** | **4.900** | 20.390 |
-
-Notlar:
-
-- BigPlan / Book Signal / Indikator Akademi satırlarında işlem sayısı ve süre de
-  düzeltilmiş koşudan (`tradesFixed`, `winHoldHFixed`) okunur; bu yüzden ham
-  `İşlem Sayısı` sütunundan farklı olabilir. Karşılaştırma için tabloya
-  `İşlem Sayısı (Düz.)` ve `Karlı İşlem Ort. Süre (Düz.)` sütunları eklendi.
-- Düzeltilmiş koşuda hiç işlem üretmeyen satırlarda `retAllFixed` boştur; bu satırlar seçilmez.
-- Liste `index.html` içindeki `AUTO_CHOSEN` bloğunda durur. Veri yenilendikten sonra:
-
-```bash
-python tools/auto_chosen.py
+# Allinone tek final veri
+cd C:\Users\GIGABAYT\Projects\all-in-dashboard
+python tools/apply_final.py
 ```
 
-- Seçim `allinone_chosen_v7` anahtarıyla `localStorage`'da saklanır. Yeni sürüm, kullanıcının 29.11.2026 tarihli son CSV listesindeki 118 seçimi birebir başlangıç listesi olarak kullanır. Kaynak liste `chosen.json` dosyasında tutulur.
+`apply_final.py` çalıştıktan sonra `allinone.json`, `allinone.csv`, `Allinone.xlsx` ve
+`index.html` içindeki `ROWS` bloğu tek final veriyle yazılır; `*Fixed`, `*Strict` ve
+`fixNote` alanları silinir. Curated `AUTO_CHOSEN` listesi korunur.
 
-## Filtre kapsamı
+## Kaynak notları
 
-- **BigPlan:** 184 filtre varyantı.
-- **Book Signal:** baseline + 14 filtre.
-- **Codex Bulut:** baseline + 55 filtre. Filtre satırları all-period ve 2026 getirisi, işlem sayısı, karlı/zararlı oranı, karlı işlem süresi ve gün/hafta/ay sayılarını içerir.
-- **Indikator Akademi:** 600 senaryo × 31 filtre tam olarak eklenir. `Filtresiz` yalnızca bu 31 filtrenin ilk satırıdır.
-- **Paper ML:** senaryo içindeki filtre ve threshold varyantları.
-- **V4 Short:** 12 short formasyonu × 5 kümülatif aşama (`1 → 12 → 123 → 1234 → 12345`).
+- **BigPlan:** `pro_data.json` içindeki 564 durumun tamamı kullanılır. Short getirisi
+  `(giriş - çıkış) / giriş` lineer formülüyle hesaplanmıştır; seviye stopları sinyal
+  barından, ATR stopları giriş öncesi tamamlanmış bardan alınır.
+- **Indikator Akademi:** 600 senaryo × 31 filtre yeniden koşulmuştur. Short getirisi
+  lineer formülle hesaplanır; filtre maskesi bir önceki bar (`feat(i-1)`) üzerinden
+  uygulanır; pivot cache lag'e göre ayrılmıştır.
+- **Book Signal:** 1m yürütme, doğru short P&L; `*Fixed` alanları varsa tek veriye
+  terfi ettirilir.
+- **Codex Bulut / Paper ML / V4 Short:** Mevcut final/OOS sonuçları korunur.
+- Singular sonuçları bu sürümde kullanılmaz; (S) sütunları yoktur.
 
-## Notlar
+## Uyarı
 
-- Getiri sütunları **toplam portföy getirisi değil**, işlem başına ortalama net getiridir.
-- Gün/hafta/ay sayıları tüm coinlerin aynı dönemdeki net P/L'si toplandıktan sonra
-  portföy düzeyinde hesaplanır; coin başına kâr/zarar günleri ayrı ayrı sayılıp
-  toplanmaz.
-- Farklı repolar farklı evren, dönem, komisyon, slippage ve kaldıraç kullanır.
-- V4 Short satırları 1x ve `resolved` işlemler kullanır.
-- Kaynak repolar bu repoda yer almaz; yalnızca birleşik dashboard çıktısı arşivlenir.
-- Bu tablo keşif/tarama amaçlıdır; yatırım tavsiyesi değildir.
-
-## Singular sütunlarını yenileme
-
-`singular/summary.js`, altı repodaki `singular_results.json` dosyalarından ve Allinone satır anahtarlarıyla eşleştirilerek üretilir:
-
-```bash
-python singular/build_summary.py
-```
-
-Varsayılan olarak komşu repo klasörlerini okur (`../Codex-Bulut-Backtests`, ...).
-Farklı konumlar için `--codex=... --book=...` gibi argümanlar kullanılabilir.
-Codex için `filter_singular.json` ve `filter_normal.json` birlikte okunur; Codex
-normal sütunları da bu veri setiyle yenilenir (kaynak allinone'daki şişmiş işlem
-sayıları düzeltilir). `summary.js` yoksa (S) sütunları boş kalır; normal tablo
-etkilenmez.
-
-Codex filtre payload'ı değiştiğinde (yeni filtre satırları dahil) tam senkron için:
-
-```bash
-python tools/sync_codex.py
-```
-
-Bu komut `allinone.json` içindeki Codex satırlarını `filter_normal.json` ile
-günceller, eksik Codex satırlarını ekler, `allinone.csv` / `Allinone.xlsx` /
-`index.html` çıktılarını yeniden üretir, `singular/build_summary.py` ve
-`tools/auto_chosen.py` betiklerini çalıştırır.
-
+Getiri sütunları **toplam portföy getirisi değil**, işlem başına ortalama net getiridir.
+Farklı repolar farklı evren, dönem, komisyon, slippage ve kaldıraç kullanır.
+Bu tablo keşif/tarama amaçlıdır; yatırım tavsiyesi değildir.

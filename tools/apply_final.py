@@ -187,7 +187,8 @@ def bp_metrics(st: dict) -> dict:
         "scanDays": SCAN_DAYS,
         "winRatio": round(w / losses, 4) if losses > 0 else None,
         "winHoldH": round(float(agg.get("durWin") or 0) / w, 2) if w > 0 else None,
-        "holdH": round(float(agg.get("durSum") or 0) / n, 2) if n > 0 else None,
+        "holdH": (round(float(agg["durSum"]) / n, 2)
+                  if n > 0 and agg.get("durSum") is not None else None),
         "profitDays": pd_, "lossDays": ld,
         "profitWeeks": pw, "lossWeeks": lw,
         "profitMonths": pm, "lossMonths": lm,
@@ -596,8 +597,8 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
   const rows = [...chosen].map((key) => rowByKey.get(key)).filter(Boolean).sort(cmp);
   if (!rows.length) return;
   const headers = ["Kaynak", "Strateji", "Filtre", "Timeframe",
-    "All Getiri %", "2026 Getiri %", "İşlem Sayısı", "Toplam Taranan Gün Sayısı", "Gün Başına İşlem",
-    "Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)", "Ort İşlem Duruş Süresi",
+    "All Getiri %", "2026 Getiri %", "İşlem Sayısı", "Toplam Taranan Gün Sayısı", "Gün Başına Ort. İşlem",
+    "Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)", "Ort İşlem Duruş Süresi (saat)",
     "Karlı Gün", "Karsız Gün", "Gün Oranı",
     "Karlı Hafta", "Karsız Hafta", "Hafta Oranı",
     "Karlı Ay", "Karsız Ay", "Ay Oranı"];

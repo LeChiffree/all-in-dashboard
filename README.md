@@ -132,7 +132,10 @@ python tools/apply_v4_cost_v2.py
   2 bp/side (4 bp tur), gerçekleşen 8 saatlik funding. İşlem defterinde
   komisyon, slippage ve funding ayrı kalemlerdir; All Getiri toplam net /
   işlem sayısıdır. Kaynak: `book-signal-review/backtest/filter_layer/dashboard_data.json`.
-- **Paper ML / V4 Short:** Mevcut final/OOS sonuçları korunur.
+- **Paper ML:** Yalnızca modelin `symbol_map` içindeki **106 eğitim coin** ile
+  2025-12-08 → 2026-11-17 OOS koşusu; 219 satır. 526 coinin 420 unseen kısmı
+  bu backteste dahil edilmez.
+- **V4 Short:** Mevcut OOS sonuçları korunur.
 - Singular sonuçları bu sürümde kullanılmaz; (S) sütunları yoktur.
 
 ## Uyarı

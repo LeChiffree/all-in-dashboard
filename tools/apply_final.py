@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import struct
 from pathlib import Path
@@ -26,20 +27,32 @@ import pandas as pd
 
 DASH = Path(__file__).resolve().parents[1]
 PROJECTS = DASH.parent
-BP_BUNDLE = Path(r"D:\BigPlan\out\pro_bundle.json")
-BP_DATA = Path(r"D:\BigPlan\out\pro_data.json")
+BP_BUNDLE = Path(os.environ.get("BP_BUNDLE", r"D:\BigPlan\out\pro_bundle.json"))
+BP_DATA = Path(os.environ.get("BP_DATA", r"D:\BigPlan\out\pro_data.json"))
+BOOK_DATA = Path(os.environ.get(
+    "BOOK_DATA",
+    PROJECTS / "book-signal-review" / "backtest" / "filter_layer" / "dashboard_data.json",
+))
 IA_DASH = PROJECTS / "indikator-akademi" / "tools" / "dash" / "data"
 IA_SCEN = IA_DASH / "scenarios.json"
 IA_META = IA_DASH / "meta.json"
 IA_AGG = IA_DASH / "agg"
 
 ND, NH, NB, F = 1500, 168, 9, 31
+SCAN_DAYS = 1500  # BigPlan / Indikator grid (2022-08-01 .. 2026-09-08)
+SCAN_BY_SOURCE = {
+    "BigPlan": 1500,
+    "Book Signal": 1492,
+    "Indikator Akademi": 1500,
+    "Paper ML": 345,
+    "V4 Short": 655,
+}
 HDR = 14
 DAY0 = dt.date(2022, 8, 1)
 D26 = (dt.date(2026, 1, 1) - DAY0).days
 SOURCE_ORDER = ["BigPlan", "Book Signal", "Paper ML", "Indikator Akademi", "V4 Short"]
 METRIC_KEYS = [
-    "retAll", "ret2026", "trades", "winRatio", "winHoldH",
+    "retAll", "ret2026", "trades", "scanDays", "winRatio", "winHoldH", "holdH",
     "profitDays", "lossDays", "profitWeeks", "lossWeeks", "profitMonths", "lossMonths",
 ]
 CSV_FIELDS = [
@@ -50,9 +63,11 @@ CSV_FIELDS = [
     ("All Getiri %", "retAll"),
     ("2026 Getiri %", "ret2026"),
     ("İşlem Sayısı", "trades"),
+    ("Toplam Taranan Gün Sayısı", "scanDays"),
     ("Gün Başına Ort. İşlem", "tradesPerDay"),
     ("Karlı/Zararlı İşlem", "winRatio"),
     ("Karlı İşlem Ort. Süre (saat)", "winHoldH"),
+    ("Ort İşlem Duruş Süresi (saat)", "holdH"),
     ("Karlı Gün", "profitDays"),
     ("Karsız Gün", "lossDays"),
     ("Gün Oranı", "dayRatio"),
@@ -146,8 +161,10 @@ def ia_metrics(d: dict) -> dict:
         "retAll": round(float(d["sumR"] / n * 100), 4),
         "ret2026": round(ret26, 4),
         "trades": int(n),
+        "scanDays": SCAN_DAYS,
         "winRatio": round(wins / losses, 4) if losses > 0 else None,
         "winHoldH": round(float(d["winBars"] / wins / 60.0), 2) if wins > 0 else None,
+        "holdH": round(float(d["barsSum"] / n / 60.0), 2) if n > 0 else None,
         "profitDays": pd_, "lossDays": ld,
         "profitWeeks": pw, "lossWeeks": lw,
         "profitMonths": pm, "lossMonths": lm,
@@ -167,8 +184,10 @@ def bp_metrics(st: dict) -> dict:
         "retAll": round(float(st.get("totAvg") or 0) * 100, 4),
         "ret2026": round(float(st.get("y26Avg") or 0) * 100, 4),
         "trades": n,
+        "scanDays": SCAN_DAYS,
         "winRatio": round(w / losses, 4) if losses > 0 else None,
         "winHoldH": round(float(agg.get("durWin") or 0) / w, 2) if w > 0 else None,
+        "holdH": round(float(agg.get("durSum") or 0) / n, 2) if n > 0 else None,
         "profitDays": pd_, "lossDays": ld,
         "profitWeeks": pw, "lossWeeks": lw,
         "profitMonths": pm, "lossMonths": lm,
@@ -176,14 +195,17 @@ def bp_metrics(st: dict) -> dict:
 
 
 def trade_rate(row: dict) -> float | None:
-    """Gün başına ortalama işlem: işlem / (karlı gün + karsız gün)."""
+    """Gün başına ortalama işlem: işlem / toplam taranan gün (yoksa aktif gün)."""
     trades = row.get("trades")
+    scan = row.get("scanDays")
     profit = row.get("profitDays")
     loss = row.get("lossDays")
-    if trades is None or profit is None or loss is None:
+    if trades is None:
         return None
-    days = float(profit) + float(loss)
-    if days <= 0:
+    days = float(scan) if scan not in (None, 0, 0.0) else None
+    if days is None and profit is not None and loss is not None:
+        days = float(profit) + float(loss)
+    if not days or days <= 0:
         return None
     return round(float(trades) / days, 6)
 
@@ -237,6 +259,77 @@ def build_bigplan_rows(old_rows: list[dict]) -> list[dict]:
     return out
 
 
+def book_metrics(b: dict) -> dict:
+    """Book Signal filter_layer result -> Allinone metric set."""
+    n = int(b.get("n") or 0)
+    if n <= 0:
+        return {k: None for k in METRIC_KEYS} | {"trades": 0}
+    wins = int(b.get("wins") or 0)
+    losses = int(b.get("losses") if b.get("losses") is not None else n - wins)
+    if losses > 0:
+        win_ratio = round(wins / losses, 4)
+    elif wins:
+        win_ratio = round(float(wins), 4)
+    else:
+        win_ratio = None
+    return {
+        "retAll": round(float(b.get("avg_net") or 0) * 100, 4),
+        "ret2026": None if b.get("ret_2026") is None else round(float(b["ret_2026"]) * 100, 4),
+        "trades": n,
+        "scanDays": int(b.get("scanned_days") or 1492),
+        "winRatio": win_ratio,
+        "winHoldH": None if b.get("win_hold_h") is None else round(float(b["win_hold_h"]), 2),
+        "holdH": None if b.get("avg_hold_h") is None else round(float(b["avg_hold_h"]), 2),
+        "profitDays": int(b.get("profitDays") or 0),
+        "lossDays": int(b.get("lossDays") or 0),
+        "profitWeeks": int(b.get("profitWeeks") or 0),
+        "lossWeeks": int(b.get("lossWeeks") or 0),
+        "profitMonths": int(b.get("profitMonths") or 0),
+        "lossMonths": int(b.get("lossMonths") or 0),
+        # Cost audit fields (not rendered as table columns, kept in allinone.json).
+        "feeBps": round(float(b.get("fee_bps") or 0.0), 3),
+        "slipBps": round(float(b.get("slip_bps") or 0.0), 3),
+        "fundingBps": round(float(b.get("funding_bps") or 0.0), 3),
+        "costBps": round(float(b.get("cost_bps") or 0.0), 3),
+    }
+
+
+def build_book_rows(old_rows: list[dict]) -> list[dict]:
+    """Update existing Book Signal rows from the filter-layer backtest payload.
+
+    Existing strategy/filter/timeframe keys are preserved; no new rows are
+    added here.  This keeps the published catalog and Chosen keys stable while
+    every disclosed metric is refreshed from the latest backtest.
+    """
+    if not BOOK_DATA.exists():
+        print(f"Book Signal kaynağı yok: {BOOK_DATA}")
+        return [dict(r) for r in old_rows if r.get("source") == "Book Signal"]
+    payload = json.loads(BOOK_DATA.read_text(encoding="utf-8"))
+    by_key = {}
+    for b in payload.get("results", []):
+        by_key[(str(b.get("sid")), str(b.get("filter_id")))] = b
+    out = []
+    updated = missing = 0
+    for row in old_rows:
+        if row.get("source") != "Book Signal":
+            continue
+        parts = [p.strip() for p in str(row.get("detail", "")).split("·")]
+        key = (parts[-2], parts[-1]) if len(parts) >= 2 else (None, None)
+        b = by_key.get(key)
+        if not b:
+            missing += 1
+            out.append(dict(row))
+            continue
+        new = dict(row)
+        new.update(book_metrics(b))
+        add_ratios(new)
+        new["tradesPerDay"] = trade_rate(new)
+        out.append(new)
+        updated += 1
+    print(f"Book Signal: {updated:,} güncellendi, {missing:,} eşleşmedi")
+    return out
+
+
 def build_indikator_rows(old_rows: list[dict]) -> list[dict]:
     scen = json.loads(IA_SCEN.read_text(encoding="utf-8"))
     meta = json.loads(IA_META.read_text(encoding="utf-8"))
@@ -256,6 +349,12 @@ def build_indikator_rows(old_rows: list[dict]) -> list[dict]:
             detail = f"indikator-akademi/tools/dash/data/agg/{si}.bin → filter {fid}"
             row = old_by_detail.get(detail)
             filt = scen["filters"][fid]["label"]
+            # Bozuk/taşmış sayaç bloklarında eski geçerli satırı koru.
+            if metrics.get("trades", 0) and metrics["trades"] > 1_000_000_000:
+                if row:
+                    out.append(dict(row))
+                    continue
+                metrics = {k: None for k in METRIC_KEYS} | {"trades": 0}
             if row:
                 row = dict(row)
                 row.update(metrics)
@@ -296,13 +395,15 @@ def write_tables(rows: list[dict], columns: list[str]) -> None:
         columns=[label for label, _ in CSV_FIELDS],
     )
     for label, field in CSV_FIELDS:
-        if field in {"retAll", "ret2026", "tradesPerDay", "winRatio", "winHoldH",
+        if field in {"retAll", "ret2026", "tradesPerDay", "winRatio", "winHoldH", "holdH",
                      "profitDays", "lossDays", "profitWeeks", "lossWeeks",
                      "profitMonths", "lossMonths", "dayRatio", "weekRatio", "monthRatio"}:
             frame[label] = pd.to_numeric(frame[label], errors="coerce")
     for label, field in CSV_FIELDS:
-        if field in {"trades", "profitDays", "lossDays", "profitWeeks", "lossWeeks",
+        if field in {"trades", "scanDays", "profitDays", "lossDays", "profitWeeks", "lossWeeks",
                      "profitMonths", "lossMonths"}:
+            frame[label] = pd.to_numeric(frame[label], errors="coerce")
+            frame[label] = frame[label].where(frame[label].between(-9.22e18, 9.22e18))
             frame[label] = frame[label].astype("Int64")
     frame.to_csv(DASH / "allinone.csv", sep=";", index=False, encoding="utf-8-sig", decimal=",")
     with pd.ExcelWriter(DASH / "Allinone.xlsx", engine="openpyxl") as writer:
@@ -345,9 +446,11 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
           <th data-k="retAll" class="num">All Getiri %<span class="arrow"></span></th>
           <th data-k="ret2026" class="num">2026 Getiri %<span class="arrow"></span></th>
           <th data-k="trades" class="num">İşlem Sayısı<span class="arrow"></span></th>
-          <th data-k="tradesPerDay" class="num" title="İşlem sayısı / (karlı gün + karsız gün)">Gün Başına Ort. İşlem<span class="arrow"></span></th>
+          <th data-k="scanDays" class="num" title="Backtestin taradığı toplam gün sayısı">Toplam Taranan Gün Sayısı<span class="arrow"></span></th>
+          <th data-k="tradesPerDay" class="num" title="İşlem sayısı / toplam taranan gün">Gün Başına Ort. İşlem<span class="arrow"></span></th>
           <th data-k="winRatio" class="num">Karlı/Zararlı İşlem<span class="arrow"></span></th>
           <th data-k="winHoldH" class="num">Karlı İşlem Ort. Süre (saat)<span class="arrow"></span></th>
+          <th data-k="holdH" class="num">Ort İşlem Duruş Süresi (saat)<span class="arrow"></span></th>
           <th data-k="profitDays" class="num">Karlı Gün<span class="arrow"></span></th>
           <th data-k="lossDays" class="num">Karsız Gün<span class="arrow"></span></th>
           <th data-k="dayRatio" class="num">Gün Oranı<span class="arrow"></span></th>
@@ -367,9 +470,11 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
           <th><div class="range"><input data-tf="retAllMin" placeholder="min" inputmode="decimal"><span>–</span><input data-tf="retAllMax" placeholder="max" inputmode="decimal"></div></th>
           <th><div class="range"><input data-tf="ret2026Min" placeholder="min" inputmode="decimal"><span>–</span><input data-tf="ret2026Max" placeholder="max" inputmode="decimal"></div></th>
           <th><div class="range"><input data-tf="tradesMin" placeholder="min" inputmode="numeric"><span>–</span><input data-tf="tradesMax" placeholder="max" inputmode="numeric"></div></th>
+          <th><div class="range"><input data-tf="scanDaysMin" placeholder="min" inputmode="numeric"><span>–</span><input data-tf="scanDaysMax" placeholder="max" inputmode="numeric"></div></th>
           <th><div class="range"><input data-tf="tradesPerDayMin" placeholder="min" inputmode="decimal"><span>–</span><input data-tf="tradesPerDayMax" placeholder="max" inputmode="decimal"></div></th>
           <th><div class="range"><input data-tf="winRatioMin" placeholder="min" inputmode="decimal"><span>–</span><input data-tf="winRatioMax" placeholder="max" inputmode="decimal"></div></th>
           <th><div class="range"><input data-tf="winHoldHMin" placeholder="min" inputmode="decimal"><span>–</span><input data-tf="winHoldHMax" placeholder="max" inputmode="decimal"></div></th>
+          <th><div class="range"><input data-tf="holdHMin" placeholder="min" inputmode="decimal"><span>–</span><input data-tf="holdHMax" placeholder="max" inputmode="decimal"></div></th>
           <th><div class="range"><input data-tf="profitDaysMin" placeholder="min" inputmode="numeric"><span>–</span><input data-tf="profitDaysMax" placeholder="max" inputmode="numeric"></div></th>
           <th><div class="range"><input data-tf="lossDaysMin" placeholder="min" inputmode="numeric"><span>–</span><input data-tf="lossDaysMax" placeholder="max" inputmode="numeric"></div></th>
           <th></th>
@@ -407,7 +512,7 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
 
   const tbody = $("tbody");
   if (!pageRows.length) {
-    tbody.innerHTML = '<tr><td colspan="20" class="empty">Bu filtrelerle satır bulunamadı.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="22" class="empty">Bu filtrelerle satır bulunamadı.</td></tr>';
   } else {
     tbody.innerHTML = pageRows.map((row) => {
       const key = rowKey(row);
@@ -424,9 +529,11 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
         '<td class="num">' + fmtPct(row.retAll) + "</td>" +
         '<td class="num">' + fmtPct(row.ret2026) + "</td>" +
         '<td class="num">' + fmtIntCell(row.trades) + "</td>" +
+        '<td class="num">' + fmtIntCell(row.scanDays) + "</td>" +
         '<td class="num">' + fmtDecimal(row.tradesPerDay) + "</td>" +
         '<td class="num">' + fmtRatio(row.winRatio) + "</td>" +
         '<td class="num">' + fmtHours(row.winHoldH) + "</td>" +
+        '<td class="num">' + fmtHours(row.holdH) + "</td>" +
         '<td class="num">' + fmtIntCell(row.profitDays) + "</td>" +
         '<td class="num">' + fmtIntCell(row.lossDays) + "</td>" +
         '<td class="num">' + fmtRatio(row.dayRatio) + "</td>" +
@@ -455,8 +562,10 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
   const labels = {
     source: "Kaynak", strategy: "Strateji", filter: "Filtre", timeframe: "Timeframe",
     retAll: "All Getiri", ret2026: "2026 Getiri", trades: "İşlem",
+    scanDays: "Toplam Taranan Gün Sayısı",
     tradesPerDay: "Gün Başına Ort. İşlem",
     winRatio: "Karlı/Zararlı İşlem", winHoldH: "Karlı İşlem Ort. Süre",
+    holdH: "Ort İşlem Duruş Süresi (saat)",
     profitDays: "Karlı Gün", lossDays: "Karsız Gün",
     profitWeeks: "Karlı Hafta", lossWeeks: "Karsız Hafta",
     profitMonths: "Karlı Ay", lossMonths: "Karsız Ay",
@@ -487,8 +596,8 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
   const rows = [...chosen].map((key) => rowByKey.get(key)).filter(Boolean).sort(cmp);
   if (!rows.length) return;
   const headers = ["Kaynak", "Strateji", "Filtre", "Timeframe",
-    "All Getiri %", "2026 Getiri %", "İşlem Sayısı", "Gün Başına İşlem",
-    "Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)",
+    "All Getiri %", "2026 Getiri %", "İşlem Sayısı", "Toplam Taranan Gün Sayısı", "Gün Başına İşlem",
+    "Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)", "Ort İşlem Duruş Süresi",
     "Karlı Gün", "Karsız Gün", "Gün Oranı",
     "Karlı Hafta", "Karsız Hafta", "Hafta Oranı",
     "Karlı Ay", "Karsız Ay", "Ay Oranı"];
@@ -496,8 +605,8 @@ def patch_html(rows: list[dict], columns: list[str]) -> None:
   rows.forEach((row) => {
     lines.push([
       row.source, row.strategy, row.filter, row.timeframe,
-      csvNum(row.retAll), csvNum(row.ret2026), row.trades, csvNum(row.tradesPerDay),
-      csvNum(row.winRatio), csvNum(row.winHoldH),
+      csvNum(row.retAll), csvNum(row.ret2026), row.trades, row.scanDays, csvNum(row.tradesPerDay),
+      csvNum(row.winRatio), csvNum(row.winHoldH), csvNum(row.holdH),
       row.profitDays, row.lossDays, csvNum(row.dayRatio),
       row.profitWeeks, row.lossWeeks, csvNum(row.weekRatio),
       row.profitMonths, row.lossMonths, csvNum(row.monthRatio),
@@ -580,8 +689,10 @@ def main() -> None:
 
     bigplan_rows = build_bigplan_rows(old_rows)
     indikator_rows = build_indikator_rows(old_rows)
-    keep = [r for r in old_rows if r.get("source") not in {"BigPlan", "Indikator Akademi"}]
-    rows = order_rows(keep + bigplan_rows + indikator_rows)
+    book_rows = build_book_rows(old_rows)
+    keep = [r for r in old_rows
+            if r.get("source") not in {"BigPlan", "Indikator Akademi", "Book Signal"}]
+    rows = order_rows(keep + bigplan_rows + indikator_rows + book_rows)
 
     # Tum yardimci alanlari temizle
     singular_keys = {
@@ -593,6 +704,8 @@ def main() -> None:
         for key in list(row.keys()):
             if key.endswith("Fixed") or key.endswith("Strict") or key == "fixNote" or key in singular_keys:
                 row.pop(key, None)
+        if row.get("scanDays") is None:
+            row["scanDays"] = SCAN_BY_SOURCE.get(row.get("source"))
         add_ratios(row)
         row["tradesPerDay"] = trade_rate(row)
 

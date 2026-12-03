@@ -26,7 +26,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
 | `start.cmd` | Yerel HTTP sunucusunu başlatır. |
-| `tools/apply_final.py` | BigPlan `pro_data.json` + Indikator `agg/*.bin` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
+| `tools/apply_final.py` | BigPlan `pro_data.json`, Indikator `agg/*.bin` ve Book Signal `dashboard_data.json` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
 | `tools/auto_chosen.py` | Kural tabanlı Chosen seçimini `AUTO_CHOSEN` bloğuna yazar. |
 | `tools/apply_chosen_release.py` | `chosen.json` curated listesini dashboard ve picker'a uygular. |
 
@@ -39,7 +39,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
   İlk açılışta `chosen.json` içindeki 118 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
 - **CSV indir:** Chosen listesini CSV olarak indirir.
 - **Sıralama:** sütun başlığına tıkla; tekrar tıkla yönü çevir.
-- **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / (Karlı Gün + Karsız Gün)`; gün yoksa boş kalır.
+- **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / Toplam Taranan Gün Sayısı`.
 - **Min/max filtre:** başlığın altındaki filtre satırında metin araması ve sayısal sütunlar için min/max aralığı.
 
 ## Kapsam
@@ -65,12 +65,14 @@ Indikator Akademi tarafında 600 senaryo × 31 filtre = 18.600 satırın tamamı
 | Strateji | Strateji / senaryo adı. |
 | Filtre | Uygulanan filtre veya kümülatif filtre aşaması. |
 | Timeframe | `5m`, `15m`, `1h`, `4h`, `1d`, `1w`. |
-| All Getiri % | İşlem başına ortalama net getiri (tüm dönem). |
-| 2026 Getiri % | İşlem başına ortalama net getiri (2026 dilimi). |
+| All Getiri % | Toplam net getiri / işlem sayısı; yani işlem başına ortalama net getiri (tüm dönem). |
+| 2026 Getiri % | 2026'da giriş yapan işlemlerde işlem başına ortalama net getiri. |
 | İşlem Sayısı | Toplam işlem sayısı. |
-| Gün Başına Ort. İşlem | İşlem sayısı / (karlı gün + karsız gün). |
+| Toplam Taranan Gün Sayısı | Backtestin taradığı takvim günü; gün başına işlem paydası. |
+| Gün Başına Ort. İşlem | İşlem sayısı / toplam taranan gün sayısı. |
 | Karlı/Zararlı İşlem | Kazançlı işlem sayısı / zararlı işlem sayısı. |
 | Karlı İşlem Ort. Süre (saat) | Karlı işlemlerin ortalama elde tutma süresi. |
+| Ort. İşlem Duruş Süresi (saat) | Tüm işlemlerin ortalama elde tutma süresi. |
 | Karlı Gün / Karsız Gün | Günlük net P/L pozitif / negatif gün sayısı. |
 | Gün Oranı | Karlı Gün / Karsız Gün. |
 | Karlı Hafta / Karsız Hafta | Haftalık toplam net P/L pozitif / negatif hafta sayısı. |
@@ -95,9 +97,22 @@ cd C:\Users\GIGABAYT\Projects\bigplan-backtest-lab
 node tools/extract_pro.mjs --strict
 python tools/build_pro_bundle.py
 
-# Allinone tek final veri
+# Book Signal: 1m işlem defterini 4,5 bp/side komisyon + 2 bp/side slippage
+# + gerçek funding ile yeniden fiyatla ve dashboard payload'ını üret
+cd C:\Users\GIGABAYT\Projects\book-signal-review\backtest\filter_layer
+python reprice_filters.py
+
+# Allinone tek final veri (BigPlan + Indikator + Book Signal)
 cd C:\Users\GIGABAYT\Projects\all-in-dashboard
 python tools/apply_final.py
+
+# V4 Short maliyet-v2 OOS (1m TP/SL, 4.5bp komisyon, 2bp slippage, funding)
+cd C:\Users\GIGABAYT\Projects\binance-v4-strategy-research
+python src/backtest_v4_cost_v2.py --out output/cost_v2
+python Singular-Backtest/run_singular.py --trades output/cost_v2/trades.parquet --since 2025-01-01 --out Singular-Backtest/results_oos_2025
+
+cd C:\Users\GIGABAYT\Projects\all-in-dashboard
+python tools/apply_v4_cost_v2.py
 ```
 
 `apply_final.py` çalıştıktan sonra `allinone.json`, `allinone.csv`, `Allinone.xlsx` ve
@@ -112,8 +127,11 @@ python tools/apply_final.py
 - **Indikator Akademi:** 600 senaryo × 31 filtre yeniden koşulmuştur. Short getirisi
   lineer formülle hesaplanır; filtre maskesi bir önceki bar (`feat(i-1)`) üzerinden
   uygulanır; pivot cache lag'e göre ayrılmıştır.
-- **Book Signal:** 1m yürütme, doğru short P&L; `*Fixed` alanları varsa tek veriye
-  terfi ettirilir.
+- **Book Signal:** 1m yürütme, doğru short P&L; sinyal timeframe'inde sinyal,
+  giriş sonrası 1m TP/SL takibi. Komisyon 4,5 bp/side (9 bp tur), slippage
+  2 bp/side (4 bp tur), gerçekleşen 8 saatlik funding. İşlem defterinde
+  komisyon, slippage ve funding ayrı kalemlerdir; All Getiri toplam net /
+  işlem sayısıdır. Kaynak: `book-signal-review/backtest/filter_layer/dashboard_data.json`.
 - **Paper ML / V4 Short:** Mevcut final/OOS sonuçları korunur.
 - Singular sonuçları bu sürümde kullanılmaz; (S) sütunları yoktur.
 

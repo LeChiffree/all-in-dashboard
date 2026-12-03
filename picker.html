@@ -38,7 +38,7 @@ const key=r=>[r.source,r.strategy,r.filter,r.timeframe].join('||');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=v=>v!==null&&v!==''&&Number.isFinite(Number(v));
 const rawValue=(r,k)=>finite(r[k])?Number(r[k]):null;
-const perDay=(tr,p,l)=>finite(tr)&&Number(p)+Number(l)>0?Number(tr)/(Number(p)+Number(l)):null;
+const perDay=(tr,s)=>finite(tr)&&Number(s)>0?Number(tr)/Number(s):null;
 const fmt=(v,d=2)=>finite(v)?Number(v).toLocaleString('tr-TR',{maximumFractionDigits:d}):'—';
 const pct=v=>finite(v)?`<span class="${Number(v)>0?'pos':Number(v)<0?'neg':''}">${Number(v)>0?'+':''}${fmt(v,4)}%</span>`:'—';
 const metric=(label,value,cls='')=>`<div class="metric"><small>${label}</small><b class="${cls}">${value}</b></div>`;
@@ -57,18 +57,20 @@ function showSources(tf){state={timeframe:tf,source:'',strategy:'',stage:'source
 function showStrategies(source){state.source=source;state.strategy='';state.stage='strategy';setProgress();$('resultsPanel').classList.add('hidden');$('stageTitle').textContent=source+' stratejileri';$('stageText').textContent=state.timeframe+' timeframe’inde bulunan stratejiler.';$('strategySearch').classList.remove('hidden');$('strategySearch').value='';renderStrategies()}
 function renderStrategies(){const q=$('strategySearch').value.trim().toLocaleLowerCase('tr-TR'),base=rows.filter(r=>r.timeframe===state.timeframe&&r.source===state.source),list=[...new Set(base.map(r=>r.strategy))].filter(v=>!q||v.toLocaleLowerCase('tr-TR').includes(q)).sort((a,b)=>a.localeCompare(b,'tr'));$('choices').className='cards strategy-grid';$('choices').innerHTML=list.map(v=>choice(v,base.filter(r=>r.strategy===v).length,'strategy')).join('')||'<div class="empty">Strateji bulunamadı.</div>';document.querySelectorAll('[data-strategy]').forEach(b=>b.onclick=()=>showResults(b.dataset.strategy))}
 
-function sortRows(list){const k=$('sort').value;return list.sort((a,b)=>{const val=r=>k==='tradesPerDay'?perDay(r.trades,r.profitDays,r.lossDays):Number(r[k]);const av=val(a),bv=val(b);if(!Number.isFinite(av))return 1;if(!Number.isFinite(bv))return-1;return k.includes('trades')||k.includes('Hold')?av-bv:bv-av})}
+function sortRows(list){const k=$('sort').value;return list.sort((a,b)=>{const val=r=>k==='tradesPerDay'?perDay(r.trades,r.scanDays):Number(r[k]);const av=val(a),bv=val(b);if(!Number.isFinite(av))return 1;if(!Number.isFinite(bv))return-1;return k.includes('trades')||k.includes('Hold')?av-bv:bv-av})}
 function resultCard(r,i){
   const k=key(r),isChosen=chosen.has(k);
-  const rawTpd=perDay(r.trades,r.profitDays,r.lossDays);
+  const rawTpd=perDay(r.trades,r.scanDays);
   const pair=(p,l)=>fmt(p,0)+' / '+fmt(l,0);
   return `<article class="result${isChosen?' selected':''}" data-key="${esc(k)}"><div class="result-top"><div><div class="rank">#${i+1} · ${esc(r.source)} · ${esc(r.timeframe)}</div><div class="filter-name">${esc(r.filter)}</div></div><button class="pick" data-pick="${esc(k)}">${isChosen?'✓ Chosen’da':'+ Chosen’a ekle'}</button></div><div class="metrics">
   ${metric('ALL GETİRİ',pct(r.retAll))}
   ${metric('2026 GETİRİ',pct(r.ret2026))}
   ${metric('İŞLEM',fmt(r.trades,0))}
+  ${metric('TARANAN GÜN',fmt(r.scanDays,0))}
   ${metric('GÜN BAŞINA İŞLEM',fmt(rawTpd,4))}
   ${metric('K/Z ORANI',fmt(r.winRatio,4)+'x')}
   ${metric('KÂRLI İŞLEM SÜRESİ',fmt(r.winHoldH,2)+' sa')}
+  ${metric('ORT İŞLEM DURUŞ SÜRESİ',r.holdH==null?'—':fmt(r.holdH,2)+' sa')}
   ${metric('KÂRLI / KARSIZ GÜN',pair(r.profitDays,r.lossDays))}
   ${metric('KÂRLI / KARSIZ HAFTA',pair(r.profitWeeks,r.lossWeeks))}
   ${metric('KÂRLI / KARSIZ AY',pair(r.profitMonths,r.lossMonths))}

@@ -37,7 +37,7 @@ ND, NH, NB, F = 1500, 168, 9, 31
 HDR = 14
 DAY0 = dt.date(2022, 8, 1)
 D26 = (dt.date(2026, 1, 1) - DAY0).days
-SOURCE_ORDER = ["BigPlan", "Book Signal", "Codex Bulut", "Paper ML", "Indikator Akademi", "V4 Short"]
+SOURCE_ORDER = ["BigPlan", "Book Signal", "Paper ML", "Indikator Akademi", "V4 Short"]
 METRIC_KEYS = [
     "retAll", "ret2026", "trades", "winRatio", "winHoldH",
     "profitDays", "lossDays", "profitWeeks", "lossWeeks", "profitMonths", "lossMonths",

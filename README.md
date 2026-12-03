@@ -33,7 +33,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 ## Özellikler
 
 - **Menülü uygulama (`menu.html`):** kaynak → strateji → timeframe adımlarıyla ilgili filtreleri listeler ve All getiriye göre sıralar.
-- **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar. Codex Bulut dahil değildir.
+- **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar.
 - **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları.
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
   İlk açılışta `chosen.json` içindeki 118 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
@@ -44,13 +44,12 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 
 ## Kapsam
 
-Toplam **65.951 satır**, **6 kaynak**:
+Toplam **21.181 satır**, **5 kaynak**:
 
 | Kaynak | Satır |
 |---|---:|
 | BigPlan | 564 |
 | Book Signal | 1.738 |
-| Codex Bulut | 44.770 |
 | Paper ML | 219 |
 | Indikator Akademi | 18.600 |
 | V4 Short | 60 |
@@ -115,7 +114,7 @@ python tools/apply_final.py
   uygulanır; pivot cache lag'e göre ayrılmıştır.
 - **Book Signal:** 1m yürütme, doğru short P&L; `*Fixed` alanları varsa tek veriye
   terfi ettirilir.
-- **Codex Bulut / Paper ML / V4 Short:** Mevcut final/OOS sonuçları korunur.
+- **Paper ML / V4 Short:** Mevcut final/OOS sonuçları korunur.
 - Singular sonuçları bu sürümde kullanılmaz; (S) sütunları yoktur.
 
 ## Uyarı

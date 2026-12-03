@@ -27,9 +27,6 @@ PROJECTS = os.path.dirname(DASH)
 
 def default_paths():
     return {
-        "codex": os.path.join(PROJECTS, "Codex-Bulut-Backtests", "Singular-Backtest", "singular_results.json"),
-        "codex_filters": os.path.join(PROJECTS, "Codex-Bulut-Backtests", "Singular-Backtest", "results", "filter_singular.json"),
-        "codex_normal_filters": os.path.join(PROJECTS, "Codex-Bulut-Backtests", "Singular-Backtest", "results", "filter_normal.json"),
         "paper": os.path.join(PROJECTS, "paper-ml-bsh", "Singular-Backtest", "singular_results.json"),
         "bigplan": os.path.join(PROJECTS, "bigplan-backtest-lab", "Singular-Backtest", "singular_results.json"),
         "book": os.path.join(PROJECTS, "book-signal-review", "Singular-Backtest", "results", "singular_results.json"),
@@ -128,46 +125,6 @@ def build(paths):
                 out[key_of(r)] = {"n": periods(row), "s": flat(row)}
                 n += 1
         matched["Book Signal"] = (n, len(by_source.get("Book Signal", [])))
-
-    # ---------------- Codex: normal + singular filter payloads ----------------
-    pn = paths.get("codex_normal_filters")
-    if pn and os.path.exists(pn):
-        norm = json.load(open(pn, encoding="utf-8"))
-        p = paths.get("codex_filters")
-        sing = json.load(open(p, encoding="utf-8")) if p and os.path.exists(p) else {}
-        idx = {}
-        for r in by_source.get("Codex Bulut", []):
-            idx[(r["strategy"], r["timeframe"], str(r["filter"]))] = r
-        n = 0
-        miss = 0
-        seen = set()
-        # Normal payload is the driver: it contains 3 keys that singular lacks.
-        for k, nv in norm.items():
-            key = (nv.get("scenario_name", ""), k.split("|")[1], nv.get("filter_label"))
-            r = idx.get(key)
-            if not r:
-                miss += 1
-                continue
-            sv = sing.get(k)
-            out[key_of(r)] = {
-                "n": flat(nv, scale=100.0, prefix="n_"),
-                "s": flat(sv, scale=100.0) if sv else None,
-            }
-            seen.add(k)
-            n += 1
-        # Keep any singular-only keys if the two payloads ever diverge.
-        for k, sv in sing.items():
-            if k in seen:
-                continue
-            key = (sv.get("scenario_name", ""), k.split("|")[1], sv.get("filter_label"))
-            r = idx.get(key)
-            if not r:
-                miss += 1
-                continue
-            out[key_of(r)] = {"n": None, "s": flat(sv, scale=100.0)}
-            n += 1
-        matched["Codex Bulut"] = (n, len(by_source.get("Codex Bulut", [])))
-        print(f"[codex] filtre eşleşmesi {n:,}, eşleşmeyen {miss:,}")
 
     # ---------------- Paper: scenario id + tf ----------------
     p = paths["paper"]

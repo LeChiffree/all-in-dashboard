@@ -2,7 +2,7 @@
 """Chosen listesini otomatik dolduran kurali index.html'e yazar.
 
 Kural:
-  - Codex Bulut haric, yalnizca gercek final sonuclar
+  - Yalnizca gercek final sonuclar
   - All getiri >= 0.3 ve 2026 getiri > 0
   - Karli islem ortalama suresi <= 280 saat
   - Hafta K/Z >= 1.5 ve gun K/Z >= 1
@@ -35,7 +35,7 @@ MAX_HOLD_H = 280.0
 MIN_WEEK_RATIO = 1.5
 MIN_DAY_RATIO = 1.0
 RULE_TEXT = (
-    "Codex Bulut hariç | All getiri ≥ %0,3 | 2026 getiri > 0 | "
+    "All getiri ≥ %0,3 | 2026 getiri > 0 | "
     "Karlı işlem ort. süre ≤ 280 saat | Hafta K/Z ≥ 1,5 | Gün K/Z ≥ 1 | "
     "Paper ML: All getiri > 0 (diğer sınırlar yok) | "
     "Kategori bağımsız her strateji + timeframe için en iyi tek filtre"

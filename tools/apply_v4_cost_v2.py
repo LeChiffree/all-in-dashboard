@@ -112,6 +112,8 @@ def main():
     insert_after('winRatio: "Karlı/Zararlı İşlem", winHoldH: "Karlı İşlem Ort. Süre",', '    holdH: "Ort İşlem Duruş Süresi",')
     html = "\n".join(lines) + "\n"
 
+    html = html.replace('trades: ["tradesMin", "tradesMax"],', 'trades: ["tradesMin", "tradesMax"],\n    scanDays: ["scanDaysMin", "scanDaysMax"],')
+    html = html.replace('winHoldH: ["winHoldHMin", "winHoldHMax"],', 'winHoldH: ["winHoldHMin", "winHoldHMax"],\n    holdH: ["holdHMin", "holdHMax"],')
     html = html.replace('"İşlem Sayısı", "Gün Başına İşlem",', '"İşlem Sayısı", "Toplam Taranan Gün Sayısı", "Gün Başına İşlem",')
     html = html.replace('"Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)",', '"Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)", "Ort İşlem Duruş Süresi (saat)",')
     html = html.replace('row.trades, csvNum(row.tradesPerDay),', 'row.trades, row.scanDays, csvNum(row.tradesPerDay),')

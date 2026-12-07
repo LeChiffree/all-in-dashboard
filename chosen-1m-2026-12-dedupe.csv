@@ -1,0 +1,1873 @@
+﻿group,chosen_id,keep,source,strategy,filter,timeframe,score,all_avg_net_pct,y2026_avg_net_pct,y2026_total_net_usdt,y2026_profit_factor,retAll_catalog,ret2026_catalog,dayRatio
+1,52,True,Indikator Akademi,%B Aşırılık Dönüşü,"<bound method NDFrame.filter of chosen_id                                                              52
+key                     Indikator Akademi||%B Aşırılık Dönüşü||EMA200 ...
+source                                                  Indikator Akademi
+strategy                                               %B Aşırılık Dönüşü
+filter                                                  EMA200 + ADX > 25
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/376.bin ...
+retAll                                                             2.8501
+ret2026                                                            2.6608
+trades                                                               2473
+holdH                                                              238.03
+dayRatio                                                           2.3913
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         376.0
+ia_filter                                                            25.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                            %B Aşırılık Dönüşü
+filter_1m                                               EMA200 + ADX > 25
+timeframe_1m                                                           1d
+all_trades                                                           2473
+all_win_rate                                                     75.49535
+all_avg_net_pct                                                  2.850142
+all_total_net_usdt                                             704.840115
+all_profit_factor                                                1.647767
+all_max_dd_usdt                                                178.671262
+all_hold_hours                                                 238.029923
+all_liquidated                                                         23
+all_first_entry                                 2022-09-13 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                         1095
+y2026_win_rate                                                  77.442922
+y2026_avg_net_pct                                                2.913531
+y2026_total_net_usdt                                           319.031679
+y2026_profit_factor                                              1.734573
+y2026_max_dd_usdt                                                74.27986
+y2026_hold_hours                                               212.273973
+y2026_liquidated                                                       13
+retAll_catalog                                                     2.8501
+ret2026_catalog                                                    2.6608
+trades_catalog                                                       2473
+holdH_catalog                                                      238.03
+dayRatio_catalog                                                   2.3913
+score                                                            2.888176
+Name: 52, dtype: object>",1d,2.8882,2.8501419953673564,2.9135313162916074,319.031679133931,1.7345734262197747,2.8501,2.6608,2.3913
+1,60,False,Indikator Akademi,"Bollinger Ortalamaya Dönüş (20, 2)","<bound method NDFrame.filter of chosen_id                                                              60
+key                     Indikator Akademi||Bollinger Ortalamaya Dönüş ...
+source                                                  Indikator Akademi
+strategy                               Bollinger Ortalamaya Dönüş (20, 2)
+filter                                                  EMA200 + ADX > 25
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/370.bin ...
+retAll                                                             2.8448
+ret2026                                                            2.6608
+trades                                                               2474
+holdH                                                              237.96
+dayRatio                                                           2.3784
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         370.0
+ia_filter                                                            25.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                            Bollinger Ortalamaya Dönüş (20, 2)
+filter_1m                                               EMA200 + ADX > 25
+timeframe_1m                                                           1d
+all_trades                                                           2474
+all_win_rate                                                    75.464834
+all_avg_net_pct                                                  2.844761
+all_total_net_usdt                                              703.79388
+all_profit_factor                                                1.646184
+all_max_dd_usdt                                                178.324088
+all_hold_hours                                                 237.962813
+all_liquidated                                                         23
+all_first_entry                                 2022-09-13 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                         1095
+y2026_win_rate                                                  77.442922
+y2026_avg_net_pct                                                2.913531
+y2026_total_net_usdt                                           319.031679
+y2026_profit_factor                                              1.734573
+y2026_max_dd_usdt                                                74.27986
+y2026_hold_hours                                               212.273973
+y2026_liquidated                                                       13
+retAll_catalog                                                     2.8448
+ret2026_catalog                                                    2.6608
+trades_catalog                                                       2474
+holdH_catalog                                                      237.96
+dayRatio_catalog                                                   2.3784
+score                                                            2.886023
+Name: 60, dtype: object>",1d,2.886,2.844761034168523,2.9135313162916074,319.031679133931,1.7345734262197747,2.8448,2.6608,2.3784
+1,1,False,BigPlan,%B Aşırılık Dönüşü,"<bound method NDFrame.filter of chosen_id                                                               1
+key                     BigPlan||%B Aşırılık Dönüşü||Piyasa genişliği ...
+source                                                            BigPlan
+strategy                                               %B Aşırılık Dönüşü
+filter                                      Piyasa genişliği + MACD tersi
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → perce...
+retAll                                                               2.37
+ret2026                                                              1.76
+trades                                                               3949
+holdH                                                              236.23
+dayRatio                                                           2.0035
+bp_id                                                            percentb
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                            %B Aşırılık Dönüşü
+filter_1m                                   Piyasa genişliği + MACD tersi
+timeframe_1m                                                           1d
+all_trades                                                           3949
+all_win_rate                                                     75.61408
+all_avg_net_pct                                                  2.366008
+all_total_net_usdt                                             934.336548
+all_profit_factor                                                 1.48139
+all_max_dd_usdt                                                187.057436
+all_hold_hours                                                  236.64494
+all_liquidated                                                         49
+all_first_entry                                 2022-09-13 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         1737
+y2026_win_rate                                                  74.841681
+y2026_avg_net_pct                                                2.116297
+y2026_total_net_usdt                                           367.600779
+y2026_profit_factor                                              1.402126
+y2026_max_dd_usdt                                              187.707444
+y2026_hold_hours                                               230.051161
+y2026_liquidated                                                       30
+retAll_catalog                                                       2.37
+ret2026_catalog                                                      1.76
+trades_catalog                                                       3949
+holdH_catalog                                                      236.23
+dayRatio_catalog                                                   2.0035
+score                                                            2.216181
+Name: 1, dtype: object>",1d,2.2162,2.3660079727435743,2.116296944406745,367.6007792434517,1.4021260160998337,2.37,1.76,2.0035
+1,4,False,BigPlan,"Bollinger Ortalamaya Dönüş (20, 2)","<bound method NDFrame.filter of chosen_id                                                               4
+key                     BigPlan||Bollinger Ortalamaya Dönüş (20, 2)||P...
+source                                                            BigPlan
+strategy                               Bollinger Ortalamaya Dönüş (20, 2)
+filter                                      Piyasa genişliği + MACD tersi
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → bb|1d...
+retAll                                                               2.37
+ret2026                                                              1.76
+trades                                                               3949
+holdH                                                              236.23
+dayRatio                                                           2.0035
+bp_id                                                                  bb
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                            Bollinger Ortalamaya Dönüş (20, 2)
+filter_1m                                   Piyasa genişliği + MACD tersi
+timeframe_1m                                                           1d
+all_trades                                                           3949
+all_win_rate                                                     75.61408
+all_avg_net_pct                                                  2.366008
+all_total_net_usdt                                             934.336548
+all_profit_factor                                                 1.48139
+all_max_dd_usdt                                                187.057436
+all_hold_hours                                                  236.64494
+all_liquidated                                                         49
+all_first_entry                                 2022-09-13 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         1737
+y2026_win_rate                                                  74.841681
+y2026_avg_net_pct                                                2.116297
+y2026_total_net_usdt                                           367.600779
+y2026_profit_factor                                              1.402126
+y2026_max_dd_usdt                                              187.707444
+y2026_hold_hours                                               230.051161
+y2026_liquidated                                                       30
+retAll_catalog                                                       2.37
+ret2026_catalog                                                      1.76
+trades_catalog                                                       3949
+holdH_catalog                                                      236.23
+dayRatio_catalog                                                   2.0035
+score                                                            2.216181
+Name: 4, dtype: object>",1d,2.2162,2.3660079727435743,2.116296944406745,367.6007792434517,1.4021260160998337,2.37,1.76,2.0035
+3,57,True,Indikator Akademi,Aroon Eşik Kesişimi (25),"<bound method NDFrame.filter of chosen_id                                                              57
+key                     Indikator Akademi||Aroon Eşik Kesişimi (25)||R...
+source                                                  Indikator Akademi
+strategy                                         Aroon Eşik Kesişimi (25)
+filter                                                     RSI < 30 (dip)
+timeframe                                                              4h
+detail                  indikator-akademi/tools/dash/data/agg/63.bin →...
+retAll                                                             1.2098
+ret2026                                                            0.4289
+trades                                                               1455
+holdH                                                              161.64
+dayRatio                                                           0.8231
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                          63.0
+ia_filter                                                             9.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                      Aroon Eşik Kesişimi (25)
+filter_1m                                                  RSI < 30 (dip)
+timeframe_1m                                                           4h
+all_trades                                                           1455
+all_win_rate                                                    47.216495
+all_avg_net_pct                                                  1.209767
+all_total_net_usdt                                              176.02107
+all_profit_factor                                                1.243385
+all_max_dd_usdt                                                 99.200618
+all_hold_hours                                                 161.643986
+all_liquidated                                                          1
+all_first_entry                                 2022-08-19 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          401
+y2026_win_rate                                                  40.399002
+y2026_avg_net_pct                                                0.249402
+y2026_total_net_usdt                                            10.001034
+y2026_profit_factor                                              1.047149
+y2026_max_dd_usdt                                               62.030678
+y2026_hold_hours                                               155.600998
+y2026_liquidated                                                        1
+retAll_catalog                                                     1.2098
+ret2026_catalog                                                    0.4289
+trades_catalog                                                       1455
+holdH_catalog                                                      161.64
+dayRatio_catalog                                                   0.8231
+score                                                            0.633548
+Name: 57, dtype: object>",4h,0.6335,1.2097668032405688,0.2494023326552247,10.00103353947451,1.047149064570061,1.2098,0.4289,0.8231
+3,3,False,BigPlan,Aroon Eşik Kesişimi (25),"<bound method NDFrame.filter of chosen_id                                                               3
+key                     BigPlan||Aroon Eşik Kesişimi (25)||Kendi momen...
+source                                                            BigPlan
+strategy                                         Aroon Eşik Kesişimi (25)
+filter                  Kendi momentumu (30g) + BTC dolar hacmi ≥ %50 ...
+timeframe                                                              4h
+detail                  bigplan-backtest-lab/out/pro_data.json → aroon...
+retAll                                                               0.56
+ret2026                                                              0.16
+trades                                                              31294
+holdH                                                               123.3
+dayRatio                                                           0.6555
+bp_id                                                               aroon
+bp_tf                                                                  4h
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                      Aroon Eşik Kesişimi (25)
+filter_1m               Kendi momentumu (30g) + BTC dolar hacmi ≥ %50 ...
+timeframe_1m                                                           4h
+all_trades                                                          31294
+all_win_rate                                                    39.221576
+all_avg_net_pct                                                  0.564563
+all_total_net_usdt                                            1766.742902
+all_profit_factor                                                1.141036
+all_max_dd_usdt                                                711.926751
+all_hold_hours                                                 123.325014
+all_liquidated                                                          5
+all_first_entry                                 2022-09-05 16:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                        10010
+y2026_win_rate                                                  36.533467
+y2026_avg_net_pct                                                0.260591
+y2026_total_net_usdt                                           260.851792
+y2026_profit_factor                                              1.062274
+y2026_max_dd_usdt                                              432.222349
+y2026_hold_hours                                               120.491207
+y2026_liquidated                                                        3
+retAll_catalog                                                       0.56
+ret2026_catalog                                                      0.16
+trades_catalog                                                      31294
+holdH_catalog                                                       123.3
+dayRatio_catalog                                                   0.6555
+score                                                             0.38218
+Name: 3, dtype: object>",4h,0.3822,0.5645628241852175,0.2605912009391486,260.8517921400879,1.0622740262800867,0.56,0.16,0.6555
+5,5,True,BigPlan,CCI Aşırılık Dönüşü (20),"<bound method NDFrame.filter of chosen_id                                                               5
+key                     BigPlan||CCI Aşırılık Dönüşü (20)||Piyasa geni...
+source                                                            BigPlan
+strategy                                         CCI Aşırılık Dönüşü (20)
+filter                        Piyasa genişliği + Piyasa hacmi ≥ %50 dilim
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → cci|1...
+retAll                                                               3.93
+ret2026                                                              0.74
+trades                                                               2795
+holdH                                                              470.58
+dayRatio                                                           1.6494
+bp_id                                                                 cci
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                      CCI Aşırılık Dönüşü (20)
+filter_1m                     Piyasa genişliği + Piyasa hacmi ≥ %50 dilim
+timeframe_1m                                                           1d
+all_trades                                                           2795
+all_win_rate                                                    69.481216
+all_avg_net_pct                                                  3.929223
+all_total_net_usdt                                            1098.217706
+all_profit_factor                                                1.678401
+all_max_dd_usdt                                                195.894825
+all_hold_hours                                                 471.318271
+all_liquidated                                                         29
+all_first_entry                                 2022-09-19 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                          813
+y2026_win_rate                                                  65.190652
+y2026_avg_net_pct                                                0.932191
+y2026_total_net_usdt                                            75.787158
+y2026_profit_factor                                              1.109942
+y2026_max_dd_usdt                                              196.838816
+y2026_hold_hours                                               518.581263
+y2026_liquidated                                                       17
+retAll_catalog                                                       3.93
+ret2026_catalog                                                      0.74
+trades_catalog                                                       2795
+holdH_catalog                                                      470.58
+dayRatio_catalog                                                   1.6494
+score                                                            2.131004
+Name: 5, dtype: object>",1d,2.131,3.9292225606353823,0.9321913622089424,75.78715774758699,1.109942328223477,3.93,0.74,1.6494
+5,61,False,Indikator Akademi,CCI Aşırılık Dönüşü (20),"<bound method NDFrame.filter of chosen_id                                                              61
+key                     Indikator Akademi||CCI Aşırılık Dönüşü (20)||R...
+source                                                  Indikator Akademi
+strategy                                         CCI Aşırılık Dönüşü (20)
+filter                                                     RSI < 30 (dip)
+timeframe                                                              1h
+detail                  indikator-akademi/tools/dash/data/agg/146.bin ...
+retAll                                                              0.522
+ret2026                                                            0.6625
+trades                                                               4421
+holdH                                                               32.11
+dayRatio                                                            1.153
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         146.0
+ia_filter                                                             9.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                      CCI Aşırılık Dönüşü (20)
+filter_1m                                                  RSI < 30 (dip)
+timeframe_1m                                                           1h
+all_trades                                                           4421
+all_win_rate                                                    58.855463
+all_avg_net_pct                                                  0.522041
+all_total_net_usdt                                              230.79424
+all_profit_factor                                                1.263232
+all_max_dd_usdt                                                125.090039
+all_hold_hours                                                   32.10812
+all_liquidated                                                          0
+all_first_entry                                 2022-08-09 18:00:00+00:00
+all_last_exit                                   2026-08-31 23:00:00+00:00
+y2026_trades                                                         1270
+y2026_win_rate                                                  61.653543
+y2026_avg_net_pct                                                0.698184
+y2026_total_net_usdt                                            88.669362
+y2026_profit_factor                                              1.352118
+y2026_max_dd_usdt                                               28.951163
+y2026_hold_hours                                                 30.07874
+y2026_liquidated                                                        0
+retAll_catalog                                                      0.522
+ret2026_catalog                                                    0.6625
+trades_catalog                                                       4421
+holdH_catalog                                                       32.11
+dayRatio_catalog                                                    1.153
+score                                                            0.627727
+Name: 61, dtype: object>",1h,0.6277,0.5220408061660373,0.6981839541257829,88.66936217397442,1.352118369737744,0.522,0.6625,1.153
+6,62,True,Indikator Akademi,CMO Sıfır Kesişimi (14),"<bound method NDFrame.filter of chosen_id                                                              62
+key                     Indikator Akademi||CMO Sıfır Kesişimi (14)||Ha...
+source                                                  Indikator Akademi
+strategy                                          CMO Sıfır Kesişimi (14)
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/208.bin ...
+retAll                                                             3.4002
+ret2026                                                            2.7809
+trades                                                               1089
+holdH                                                              247.82
+dayRatio                                                           0.4583
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         208.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                       CMO Sıfır Kesişimi (14)
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                           1089
+all_win_rate                                                    35.078053
+all_avg_net_pct                                                  3.400213
+all_total_net_usdt                                             370.283155
+all_profit_factor                                                2.144409
+all_max_dd_usdt                                                 78.643379
+all_hold_hours                                                 247.823691
+all_liquidated                                                          0
+all_first_entry                                 2022-09-14 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          405
+y2026_win_rate                                                  36.296296
+y2026_avg_net_pct                                                2.758441
+y2026_total_net_usdt                                           111.716844
+y2026_profit_factor                                               2.10076
+y2026_max_dd_usdt                                               38.624174
+y2026_hold_hours                                               205.688889
+y2026_liquidated                                                        0
+retAll_catalog                                                     3.4002
+ret2026_catalog                                                    2.7809
+trades_catalog                                                       1089
+holdH_catalog                                                      247.82
+dayRatio_catalog                                                   0.4583
+score                                                            3.015149
+Name: 62, dtype: object>",1d,3.0151,3.4002126271791395,2.75844058965548,111.71684388104688,2.1007602710469,3.4002,2.7809,0.4583
+6,6,False,BigPlan,CMO Sıfır Kesişimi (14),"<bound method NDFrame.filter of chosen_id                                                               6
+key                     BigPlan||CMO Sıfır Kesişimi (14)||Piyasa geniş...
+source                                                            BigPlan
+strategy                                          CMO Sıfır Kesişimi (14)
+filter                     Piyasa genişliği + BTC dolar hacmi ≥ %50 dilim
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → cmo|1...
+retAll                                                               1.19
+ret2026                                                              0.32
+trades                                                              10964
+holdH                                                              255.58
+dayRatio                                                           0.5856
+bp_id                                                                 cmo
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                       CMO Sıfır Kesişimi (14)
+filter_1m                  Piyasa genişliği + BTC dolar hacmi ≥ %50 dilim
+timeframe_1m                                                           1d
+all_trades                                                          10964
+all_win_rate                                                    37.486319
+all_avg_net_pct                                                  1.187012
+all_total_net_usdt                                            1301.440398
+all_profit_factor                                                1.248013
+all_max_dd_usdt                                                745.026133
+all_hold_hours                                                 255.848047
+all_liquidated                                                          8
+all_first_entry                                 2023-02-17 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         2485
+y2026_win_rate                                                  37.907445
+y2026_avg_net_pct                                               -0.559489
+y2026_total_net_usdt                                          -139.032946
+y2026_profit_factor                                              0.878306
+y2026_max_dd_usdt                                               233.26518
+y2026_hold_hours                                               203.183092
+y2026_liquidated                                                        1
+retAll_catalog                                                       1.19
+ret2026_catalog                                                      0.32
+trades_catalog                                                      10964
+holdH_catalog                                                      255.58
+dayRatio_catalog                                                   0.5856
+score                                                            0.139112
+Name: 6, dtype: object>",1d,0.1391,1.187012402094546,-0.559488716047039,-139.03294593768914,0.8783062944867697,1.19,0.32,0.5856
+7,7,True,BigPlan,DPO Sıfır Kesişimi (20),"<bound method NDFrame.filter of chosen_id                                                               7
+key                     BigPlan||DPO Sıfır Kesişimi (20)||Dolar hacmi ...
+source                                                            BigPlan
+strategy                                          DPO Sıfır Kesişimi (20)
+filter                           Dolar hacmi ≥ medyan + Hafta sonu yasağı
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → dpo|1...
+retAll                                                               1.21
+ret2026                                                              1.32
+trades                                                              17819
+holdH                                                              109.13
+dayRatio                                                           1.2726
+bp_id                                                                 dpo
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                       DPO Sıfır Kesişimi (20)
+filter_1m                        Dolar hacmi ≥ medyan + Hafta sonu yasağı
+timeframe_1m                                                           1d
+all_trades                                                          17819
+all_win_rate                                                    55.581121
+all_avg_net_pct                                                  1.214376
+all_total_net_usdt                                            2163.895704
+all_profit_factor                                                1.330818
+all_max_dd_usdt                                                255.381306
+all_hold_hours                                                 109.319135
+all_liquidated                                                         29
+all_first_entry                                 2023-02-17 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         4929
+y2026_win_rate                                                  54.595253
+y2026_avg_net_pct                                                 1.36742
+y2026_total_net_usdt                                           674.001085
+y2026_profit_factor                                              1.335009
+y2026_max_dd_usdt                                                90.04906
+y2026_hold_hours                                                110.28072
+y2026_liquidated                                                        6
+retAll_catalog                                                       1.21
+ret2026_catalog                                                      1.32
+trades_catalog                                                      17819
+holdH_catalog                                                      109.13
+dayRatio_catalog                                                   1.2726
+score                                                            1.306202
+Name: 7, dtype: object>",1d,1.3062,1.2143755001108056,1.367419527158397,674.0010849363741,1.3350091226655931,1.21,1.32,1.2726
+7,69,False,Indikator Akademi,DPO Sıfır Kesişimi (20),"<bound method NDFrame.filter of chosen_id                                                              69
+key                     Indikator Akademi||DPO Sıfır Kesişimi (20)||RS...
+source                                                  Indikator Akademi
+strategy                                          DPO Sıfır Kesişimi (20)
+filter                                          RSI aşırı + funding lehte
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/196.bin ...
+retAll                                                             1.4394
+ret2026                                                            0.8461
+trades                                                               3007
+holdH                                                              123.86
+dayRatio                                                           1.2249
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         196.0
+ia_filter                                                            23.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                       DPO Sıfır Kesişimi (20)
+filter_1m                                       RSI aşırı + funding lehte
+timeframe_1m                                                           1d
+all_trades                                                           3007
+all_win_rate                                                    52.909877
+all_avg_net_pct                                                  1.439394
+all_total_net_usdt                                             432.825872
+all_profit_factor                                                1.341599
+all_max_dd_usdt                                                171.289311
+all_hold_hours                                                 123.855005
+all_liquidated                                                          4
+all_first_entry                                 2022-09-23 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          887
+y2026_win_rate                                                  52.198422
+y2026_avg_net_pct                                                0.846865
+y2026_total_net_usdt                                            75.116918
+y2026_profit_factor                                              1.164996
+y2026_max_dd_usdt                                              169.857484
+y2026_hold_hours                                               133.772266
+y2026_liquidated                                                        1
+retAll_catalog                                                     1.4394
+ret2026_catalog                                                    0.8461
+trades_catalog                                                       3007
+holdH_catalog                                                      123.86
+dayRatio_catalog                                                   1.2249
+score                                                            1.083877
+Name: 69, dtype: object>",1d,1.0839,1.4393943207889568,0.8468649113469503,75.1169176364745,1.1649955236700318,1.4394,0.8461,1.2249
+9,97,True,Indikator Akademi,MACD Sinyal Kesişimi,"<bound method NDFrame.filter of chosen_id                                                              97
+key                     Indikator Akademi||MACD Sinyal Kesişimi||Hacim...
+source                                                  Indikator Akademi
+strategy                                             MACD Sinyal Kesişimi
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/130.bin ...
+retAll                                                             4.4253
+ret2026                                                            4.2766
+trades                                                                763
+holdH                                                               298.0
+dayRatio                                                           0.5796
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         130.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                          MACD Sinyal Kesişimi
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                            763
+all_win_rate                                                    41.284404
+all_avg_net_pct                                                  4.425253
+all_total_net_usdt                                             337.646778
+all_profit_factor                                                2.311709
+all_max_dd_usdt                                                 49.994599
+all_hold_hours                                                 298.002621
+all_liquidated                                                          0
+all_first_entry                                 2022-10-14 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          265
+y2026_win_rate                                                  49.811321
+y2026_avg_net_pct                                                4.158976
+y2026_total_net_usdt                                           110.212852
+y2026_profit_factor                                              2.767831
+y2026_max_dd_usdt                                               23.414525
+y2026_hold_hours                                               292.256604
+y2026_liquidated                                                        0
+retAll_catalog                                                     4.4253
+ret2026_catalog                                                    4.2766
+trades_catalog                                                        763
+holdH_catalog                                                       298.0
+dayRatio_catalog                                                   0.5796
+score                                                            4.265486
+Name: 97, dtype: object>",1d,4.2655,4.425252663353674,4.158975528672575,110.21285150982322,2.767830786155815,4.4253,4.2766,0.5796
+9,9,False,BigPlan,MACD Sinyal Kesişimi,"<bound method NDFrame.filter of chosen_id                                                               9
+key                     BigPlan||MACD Sinyal Kesişimi||Piyasa genişliğ...
+source                                                            BigPlan
+strategy                                             MACD Sinyal Kesişimi
+filter                    Piyasa genişliği + BTC düşüş >%20 → sadece long
+timeframe                                                              4h
+detail                  bigplan-backtest-lab/out/pro_data.json → macd|...
+retAll                                                               0.42
+ret2026                                                              0.69
+trades                                                              58052
+holdH                                                               45.36
+dayRatio                                                            0.576
+bp_id                                                                macd
+bp_tf                                                                  4h
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                          MACD Sinyal Kesişimi
+filter_1m                 Piyasa genişliği + BTC düşüş >%20 → sadece long
+timeframe_1m                                                           4h
+all_trades                                                          58052
+all_win_rate                                                    35.798939
+all_avg_net_pct                                                  0.417173
+all_total_net_usdt                                             2421.77332
+all_profit_factor                                                1.168133
+all_max_dd_usdt                                               1361.872084
+all_hold_hours                                                  45.371486
+all_liquidated                                                          6
+all_first_entry                                 2022-08-08 04:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         9507
+y2026_win_rate                                                  35.237194
+y2026_avg_net_pct                                                 0.68583
+y2026_total_net_usdt                                           652.018952
+y2026_profit_factor                                              1.272065
+y2026_max_dd_usdt                                              403.013495
+y2026_hold_hours                                                46.170767
+y2026_liquidated                                                        1
+retAll_catalog                                                       0.42
+ret2026_catalog                                                      0.69
+trades_catalog                                                      58052
+holdH_catalog                                                       45.36
+dayRatio_catalog                                                    0.576
+score                                                            0.578367
+Name: 9, dtype: object>",4h,0.5784,0.4171731067954223,0.6858303905398387,652.0189522862248,1.2720651899493614,0.42,0.69,0.576
+10,102,True,Indikator Akademi,NVI + EMA(200) Trendi,"<bound method NDFrame.filter of chosen_id                                                             102
+key                     Indikator Akademi||NVI + EMA(200) Trendi||RSI ...
+source                                                  Indikator Akademi
+strategy                                            NVI + EMA(200) Trendi
+filter                                                   RSI > 70 (zirve)
+timeframe                                                              4h
+detail                  indikator-akademi/tools/dash/data/agg/321.bin ...
+retAll                                                             0.7828
+ret2026                                                            1.1995
+trades                                                               2641
+holdH                                                              198.02
+dayRatio                                                           0.7224
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         321.0
+ia_filter                                                            10.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                         NVI + EMA(200) Trendi
+filter_1m                                                RSI > 70 (zirve)
+timeframe_1m                                                           4h
+all_trades                                                           2641
+all_win_rate                                                    37.637259
+all_avg_net_pct                                                  0.782779
+all_total_net_usdt                                             206.731869
+all_profit_factor                                                1.155799
+all_max_dd_usdt                                                194.554703
+all_hold_hours                                                 198.020447
+all_liquidated                                                          7
+all_first_entry                                 2022-08-08 04:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          943
+y2026_win_rate                                                  37.433722
+y2026_avg_net_pct                                                0.993997
+y2026_total_net_usdt                                            93.733951
+y2026_profit_factor                                              1.180189
+y2026_max_dd_usdt                                              139.430743
+y2026_hold_hours                                               186.328738
+y2026_liquidated                                                        3
+retAll_catalog                                                     0.7828
+ret2026_catalog                                                    1.1995
+trades_catalog                                                       2641
+holdH_catalog                                                      198.02
+dayRatio_catalog                                                   0.7224
+score                                                             0.90951
+Name: 102, dtype: object>",4h,0.9095,0.7827787532587681,0.9939973595692484,93.73395100738009,1.180188822698726,0.7828,1.1995,0.7224
+10,10,False,BigPlan,NVI + EMA(200) Trendi,"<bound method NDFrame.filter of chosen_id                                                              10
+key                     BigPlan||NVI + EMA(200) Trendi||ATR% ≥ %120 no...
+source                                                            BigPlan
+strategy                                            NVI + EMA(200) Trendi
+filter                        ATR% ≥ %120 normal + RSI aşırı bölge yasağı
+timeframe                                                              4h
+detail                  bigplan-backtest-lab/out/pro_data.json → nvi|4...
+retAll                                                               0.56
+ret2026                                                              0.35
+trades                                                              13122
+holdH                                                              225.48
+dayRatio                                                              1.0
+bp_id                                                                 nvi
+bp_tf                                                                  4h
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                         NVI + EMA(200) Trendi
+filter_1m                     ATR% ≥ %120 normal + RSI aşırı bölge yasağı
+timeframe_1m                                                           4h
+all_trades                                                          13122
+all_win_rate                                                    38.263984
+all_avg_net_pct                                                  0.556107
+all_total_net_usdt                                             729.723763
+all_profit_factor                                                1.126484
+all_max_dd_usdt                                                274.111378
+all_hold_hours                                                 225.558888
+all_liquidated                                                         43
+all_first_entry                                 2022-09-07 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         3800
+y2026_win_rate                                                  38.763158
+y2026_avg_net_pct                                                0.012463
+y2026_total_net_usdt                                             4.735789
+y2026_profit_factor                                              1.002558
+y2026_max_dd_usdt                                              279.725312
+y2026_hold_hours                                               250.322044
+y2026_liquidated                                                       23
+retAll_catalog                                                       0.56
+ret2026_catalog                                                      0.35
+trades_catalog                                                      13122
+holdH_catalog                                                      225.48
+dayRatio_catalog                                                      1.0
+score                                                             0.22992
+Name: 10, dtype: object>",4h,0.2299,0.5561071204727136,0.0124626013547508,4.735788514805392,1.002557805407975,0.56,0.35,1.0
+11,107,True,Indikator Akademi,POC Göçü Trendi (yaklaşım),"<bound method NDFrame.filter of chosen_id                                                             107
+key                     Indikator Akademi||POC Göçü Trendi (yaklaşım)|...
+source                                                  Indikator Akademi
+strategy                                       POC Göçü Trendi (yaklaşım)
+filter                                                    Açgözlülük > 55
+timeframe                                                              4h
+detail                  indikator-akademi/tools/dash/data/agg/585.bin ...
+retAll                                                             1.8546
+ret2026                                                            4.1984
+trades                                                               7898
+holdH                                                              401.48
+dayRatio                                                            0.753
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         585.0
+ia_filter                                                             4.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                    POC Göçü Trendi (yaklaşım)
+filter_1m                                                 Açgözlülük > 55
+timeframe_1m                                                           4h
+all_trades                                                           7898
+all_win_rate                                                    37.072677
+all_avg_net_pct                                                  1.854625
+all_total_net_usdt                                            1464.782866
+all_profit_factor                                                1.282461
+all_max_dd_usdt                                                366.864428
+all_hold_hours                                                 401.483414
+all_liquidated                                                         13
+all_first_entry                                 2023-01-30 08:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          501
+y2026_win_rate                                                  37.924152
+y2026_avg_net_pct                                                 3.69543
+y2026_total_net_usdt                                           185.141047
+y2026_profit_factor                                              2.082685
+y2026_max_dd_usdt                                               54.035424
+y2026_hold_hours                                                216.15968
+y2026_liquidated                                                        0
+retAll_catalog                                                     1.8546
+ret2026_catalog                                                    4.1984
+trades_catalog                                                       7898
+holdH_catalog                                                      401.48
+dayRatio_catalog                                                    0.753
+score                                                            2.959108
+Name: 107, dtype: object>",4h,2.9591,1.8546250514252276,3.6954300889862624,185.1410474582117,2.082685135085577,1.8546,4.1984,0.753
+11,11,False,BigPlan,POC Göçü Trendi (yaklaşım),"<bound method NDFrame.filter of chosen_id                                                              11
+key                     BigPlan||POC Göçü Trendi (yaklaşım)||ATR% ≥ %1...
+source                                                            BigPlan
+strategy                                       POC Göçü Trendi (yaklaşım)
+filter                   ATR% ≥ %120 normal + BTC dolar hacmi ≥ %50 dilim
+timeframe                                                              4h
+detail                  bigplan-backtest-lab/out/pro_data.json → mprof...
+retAll                                                               1.92
+ret2026                                                              0.86
+trades                                                               5094
+holdH                                                              425.56
+dayRatio                                                           0.6667
+bp_id                                                            mprofile
+bp_tf                                                                  4h
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                    POC Göçü Trendi (yaklaşım)
+filter_1m                ATR% ≥ %120 normal + BTC dolar hacmi ≥ %50 dilim
+timeframe_1m                                                           4h
+all_trades                                                           5094
+all_win_rate                                                    38.535532
+all_avg_net_pct                                                  1.923664
+all_total_net_usdt                                             979.914342
+all_profit_factor                                                1.257561
+all_max_dd_usdt                                                402.595413
+all_hold_hours                                                 425.754208
+all_liquidated                                                          6
+all_first_entry                                 2022-09-08 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         1669
+y2026_win_rate                                                  34.032355
+y2026_avg_net_pct                                                0.349026
+y2026_total_net_usdt                                            58.252491
+y2026_profit_factor                                              1.044159
+y2026_max_dd_usdt                                               209.44094
+y2026_hold_hours                                                368.72854
+y2026_liquidated                                                        2
+retAll_catalog                                                       1.92
+ret2026_catalog                                                      0.86
+trades_catalog                                                       5094
+holdH_catalog                                                      425.56
+dayRatio_catalog                                                   0.6667
+score                                                            0.978881
+Name: 11, dtype: object>",4h,0.9789,1.923663804094716,0.3490263079343659,58.25249079424568,1.0441588510074131,1.92,0.86,0.6667
+12,110,True,Indikator Akademi,PVT + EMA(21) Kesişimi,"<bound method NDFrame.filter of chosen_id                                                             110
+key                     Indikator Akademi||PVT + EMA(21) Kesişimi||Hac...
+source                                                  Indikator Akademi
+strategy                                           PVT + EMA(21) Kesişimi
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/334.bin ...
+retAll                                                             4.0589
+ret2026                                                            3.2448
+trades                                                               1169
+holdH                                                               352.4
+dayRatio                                                           0.4444
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         334.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                        PVT + EMA(21) Kesişimi
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                           1169
+all_win_rate                                                     34.21728
+all_avg_net_pct                                                  4.058871
+all_total_net_usdt                                             474.482011
+all_profit_factor                                                2.486899
+all_max_dd_usdt                                                 45.222839
+all_hold_hours                                                 352.403764
+all_liquidated                                                          0
+all_first_entry                                 2022-09-14 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          391
+y2026_win_rate                                                  37.595908
+y2026_avg_net_pct                                                 3.11772
+y2026_total_net_usdt                                            121.90285
+y2026_profit_factor                                              2.255133
+y2026_max_dd_usdt                                               47.261336
+y2026_hold_hours                                               276.521739
+y2026_liquidated                                                        0
+retAll_catalog                                                     4.0589
+ret2026_catalog                                                    3.2448
+trades_catalog                                                       1169
+holdH_catalog                                                       352.4
+dayRatio_catalog                                                   0.4444
+score                                                             3.49418
+Name: 110, dtype: object>",1d,3.4942,4.058870919708189,3.117719940372614,121.90284966856927,2.255132868453629,4.0589,3.2448,0.4444
+12,12,False,BigPlan,PVT + EMA(21) Kesişimi,"<bound method NDFrame.filter of chosen_id                                                              12
+key                     BigPlan||PVT + EMA(21) Kesişimi||Piyasa hacmi ...
+source                                                            BigPlan
+strategy                                           PVT + EMA(21) Kesişimi
+filter                           Piyasa hacmi ≥ %50 dilim + RSI>50 tarafı
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → pvt|1...
+retAll                                                               1.64
+ret2026                                                              2.53
+trades                                                               7049
+holdH                                                              343.29
+dayRatio                                                           0.5738
+bp_id                                                                 pvt
+bp_tf                                                                  1d
+bp_kind                                                          varyant2
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                        PVT + EMA(21) Kesişimi
+filter_1m                        Piyasa hacmi ≥ %50 dilim + RSI>50 tarafı
+timeframe_1m                                                           1d
+all_trades                                                           7049
+all_win_rate                                                    32.345013
+all_avg_net_pct                                                  1.636806
+all_total_net_usdt                                            1153.784327
+all_profit_factor                                                1.297629
+all_max_dd_usdt                                                675.280929
+all_hold_hours                                                 343.643389
+all_liquidated                                                          6
+all_first_entry                                 2022-09-19 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         1965
+y2026_win_rate                                                  33.587786
+y2026_avg_net_pct                                                2.176297
+y2026_total_net_usdt                                           427.642383
+y2026_profit_factor                                              1.393395
+y2026_max_dd_usdt                                              282.311964
+y2026_hold_hours                                               326.313613
+y2026_liquidated                                                        4
+retAll_catalog                                                       1.64
+ret2026_catalog                                                      2.53
+trades_catalog                                                       7049
+holdH_catalog                                                      343.29
+dayRatio_catalog                                                   0.5738
+score                                                            1.960501
+Name: 12, dtype: object>",1d,1.9605,1.6368056839425458,2.1762971166798337,427.6423834275876,1.393394854011189,1.64,2.53,0.5738
+13,111,True,Indikator Akademi,Parabolic SAR Dönüşü,"<bound method NDFrame.filter of chosen_id                                                             111
+key                     Indikator Akademi||Parabolic SAR Dönüşü||Hacim...
+source                                                  Indikator Akademi
+strategy                                             Parabolic SAR Dönüşü
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/46.bin →...
+retAll                                                             3.3304
+ret2026                                                            2.7266
+trades                                                               1114
+holdH                                                              268.39
+dayRatio                                                           0.6842
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                          46.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                          Parabolic SAR Dönüşü
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                           1114
+all_win_rate                                                    44.254937
+all_avg_net_pct                                                  3.330403
+all_total_net_usdt                                             371.006933
+all_profit_factor                                                2.048673
+all_max_dd_usdt                                                 39.818854
+all_hold_hours                                                 268.394973
+all_liquidated                                                          0
+all_first_entry                                 2022-09-28 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          419
+y2026_win_rate                                                  45.823389
+y2026_avg_net_pct                                                2.758304
+y2026_total_net_usdt                                           115.572927
+y2026_profit_factor                                              1.970723
+y2026_max_dd_usdt                                               40.395779
+y2026_hold_hours                                               235.188544
+y2026_liquidated                                                        0
+retAll_catalog                                                     3.3304
+ret2026_catalog                                                    2.7266
+trades_catalog                                                       1114
+holdH_catalog                                                      268.39
+dayRatio_catalog                                                   0.6842
+score                                                            2.987144
+Name: 111, dtype: object>",1d,2.9871,3.3304033493251124,2.7583037425034305,115.5729268108938,1.9707226852345503,3.3304,2.7266,0.6842
+13,13,False,BigPlan,Parabolic SAR Dönüşü,"<bound method NDFrame.filter of chosen_id                                                              13
+key                     BigPlan||Parabolic SAR Dönüşü||Piyasa hacmi ≥ ...
+source                                                            BigPlan
+strategy                                             Parabolic SAR Dönüşü
+filter                           Piyasa hacmi ≥ %50 dilim + RSI>50 tarafı
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → psar|...
+retAll                                                                1.6
+ret2026                                                              1.75
+trades                                                               6573
+holdH                                                              337.04
+dayRatio                                                           0.8609
+bp_id                                                                psar
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                          Parabolic SAR Dönüşü
+filter_1m                        Piyasa hacmi ≥ %50 dilim + RSI>50 tarafı
+timeframe_1m                                                           1d
+all_trades                                                           6573
+all_win_rate                                                    44.652366
+all_avg_net_pct                                                  1.598387
+all_total_net_usdt                                            1050.619661
+all_profit_factor                                                1.244787
+all_max_dd_usdt                                                 441.27169
+all_hold_hours                                                 337.383605
+all_liquidated                                                         14
+all_first_entry                                 2022-09-19 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         2148
+y2026_win_rate                                                   43.20298
+y2026_avg_net_pct                                                1.242561
+y2026_total_net_usdt                                           266.902191
+y2026_profit_factor                                               1.18709
+y2026_max_dd_usdt                                              164.089866
+y2026_hold_hours                                               293.161282
+y2026_liquidated                                                        7
+retAll_catalog                                                        1.6
+ret2026_catalog                                                      1.75
+trades_catalog                                                       6573
+holdH_catalog                                                      337.04
+dayRatio_catalog                                                   0.8609
+score                                                            1.384892
+Name: 13, dtype: object>",1d,1.3849,1.598386826099824,1.242561410774749,266.902191034416,1.1870904155100312,1.6,1.75,0.8609
+14,117,True,Indikator Akademi,RVI Sinyal Kesişimi (10),"<bound method NDFrame.filter of chosen_id                                                             117
+key                     Indikator Akademi||RVI Sinyal Kesişimi (10)||A...
+source                                                  Indikator Akademi
+strategy                                         RVI Sinyal Kesişimi (10)
+filter                                              ADX > 25 + EMA50 yönü
+timeframe                                                              1w
+detail                  indikator-akademi/tools/dash/data/agg/227.bin ...
+retAll                                                             1.7844
+ret2026                                                            4.1547
+trades                                                               1844
+holdH                                                              479.95
+dayRatio                                                           0.6804
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         227.0
+ia_filter                                                            22.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                      RVI Sinyal Kesişimi (10)
+filter_1m                                           ADX > 25 + EMA50 yönü
+timeframe_1m                                                           1w
+all_trades                                                           1845
+all_win_rate                                                    47.696477
+all_avg_net_pct                                                   1.78344
+all_total_net_usdt                                             329.044669
+all_profit_factor                                                 1.22541
+all_max_dd_usdt                                                429.798518
+all_hold_hours                                                 479.960976
+all_liquidated                                                          4
+all_first_entry                                 2023-05-29 00:00:00+00:00
+all_last_exit                            2026-09-13 23:59:59.999000+00:00
+y2026_trades                                                          852
+y2026_win_rate                                                  57.629108
+y2026_avg_net_pct                                                4.397771
+y2026_total_net_usdt                                           374.690092
+y2026_profit_factor                                               1.66564
+y2026_max_dd_usdt                                               60.467929
+y2026_hold_hours                                               554.084507
+y2026_liquidated                                                        3
+retAll_catalog                                                     1.7844
+ret2026_catalog                                                    4.1547
+trades_catalog                                                       1844
+holdH_catalog                                                      479.95
+dayRatio_catalog                                                   0.6804
+score                                                            3.352039
+Name: 117, dtype: object>",1w,3.352,1.7834399428220085,4.397771031765645,374.690091906433,1.6656400958641049,1.7844,4.1547,0.6804
+14,14,False,BigPlan,RVI Sinyal Kesişimi (10),"<bound method NDFrame.filter of chosen_id                                                              14
+key                     BigPlan||RVI Sinyal Kesişimi (10)||Piyasa hacm...
+source                                                            BigPlan
+strategy                                         RVI Sinyal Kesişimi (10)
+filter                                           Piyasa hacmi ≥ %50 dilim
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → rvi|1...
+retAll                                                               0.55
+ret2026                                                              0.55
+trades                                                              32255
+holdH                                                               80.13
+dayRatio                                                           1.0443
+bp_id                                                                 rvi
+bp_tf                                                                  1d
+bp_kind                                                          varyant3
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                      RVI Sinyal Kesişimi (10)
+filter_1m                                        Piyasa hacmi ≥ %50 dilim
+timeframe_1m                                                           1d
+all_trades                                                          32255
+all_win_rate                                                    44.086188
+all_avg_net_pct                                                  0.549531
+all_total_net_usdt                                            1772.512143
+all_profit_factor                                                1.169978
+all_max_dd_usdt                                                857.689496
+all_hold_hours                                                   80.13418
+all_liquidated                                                          5
+all_first_entry                                 2022-09-19 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                        11408
+y2026_win_rate                                                  44.854488
+y2026_avg_net_pct                                                0.544123
+y2026_total_net_usdt                                           620.734957
+y2026_profit_factor                                              1.153299
+y2026_max_dd_usdt                                              754.946242
+y2026_hold_hours                                                80.122718
+y2026_liquidated                                                        3
+retAll_catalog                                                       0.55
+ret2026_catalog                                                      0.55
+trades_catalog                                                      32255
+holdH_catalog                                                       80.13
+dayRatio_catalog                                                   1.0443
+score                                                            0.546286
+Name: 14, dtype: object>",1d,0.5463,0.5495309696752528,0.5441225079817622,620.7349571055943,1.1532992993835174,0.55,0.55,1.0443
+15,121,True,Indikator Akademi,"SMI Aşırılık Dönüşü (14,3)","<bound method NDFrame.filter of chosen_id                                                             121
+key                     Indikator Akademi||SMI Aşırılık Dönüşü (14,3)|...
+source                                                  Indikator Akademi
+strategy                                       SMI Aşırılık Dönüşü (14,3)
+filter                                                     RSI < 30 (dip)
+timeframe                                                              1h
+detail                  indikator-akademi/tools/dash/data/agg/218.bin ...
+retAll                                                             1.2754
+ret2026                                                             1.171
+trades                                                               2369
+holdH                                                               32.23
+dayRatio                                                           0.9315
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         218.0
+ia_filter                                                             9.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                    SMI Aşırılık Dönüşü (14,3)
+filter_1m                                                  RSI < 30 (dip)
+timeframe_1m                                                           1h
+all_trades                                                           2369
+all_win_rate                                                    55.761925
+all_avg_net_pct                                                  1.275392
+all_total_net_usdt                                             302.140304
+all_profit_factor                                                1.643242
+all_max_dd_usdt                                                 92.292587
+all_hold_hours                                                  32.229633
+all_liquidated                                                          0
+all_first_entry                                 2022-08-09 23:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          547
+y2026_win_rate                                                  63.802559
+y2026_avg_net_pct                                                1.048916
+y2026_total_net_usdt                                            57.375707
+y2026_profit_factor                                                1.5309
+y2026_max_dd_usdt                                               41.927201
+y2026_hold_hours                                                29.424132
+y2026_liquidated                                                        0
+retAll_catalog                                                     1.2754
+ret2026_catalog                                                     1.171
+trades_catalog                                                       2369
+holdH_catalog                                                       32.23
+dayRatio_catalog                                                   0.9315
+score                                                            1.139506
+Name: 121, dtype: object>",1h,1.1395,1.275391742744097,1.0489160244792024,57.37570653901238,1.5309004046652217,1.2754,1.171,0.9315
+15,15,False,BigPlan,"SMI Aşırılık Dönüşü (14,3)","<bound method NDFrame.filter of chosen_id                                                              15
+key                     BigPlan||SMI Aşırılık Dönüşü (14,3)||Tekil Fil...
+source                                                            BigPlan
+strategy                                       SMI Aşırılık Dönüşü (14,3)
+filter                                      Tekil Filtre: Hacim osilatörü
+timeframe                                                              4h
+detail                  bigplan-backtest-lab/out/pro_data.json → smi|4...
+retAll                                                               0.42
+ret2026                                                              0.46
+trades                                                              48596
+holdH                                                              111.05
+dayRatio                                                           1.1672
+bp_id                                                                 smi
+bp_tf                                                                  4h
+bp_kind                                                   single:v_volosc
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                    SMI Aşırılık Dönüşü (14,3)
+filter_1m                                   Tekil Filtre: Hacim osilatörü
+timeframe_1m                                                           4h
+all_trades                                                          48596
+all_win_rate                                                    54.823442
+all_avg_net_pct                                                  0.419362
+all_total_net_usdt                                            2037.933004
+all_profit_factor                                                1.117894
+all_max_dd_usdt                                               1077.210163
+all_hold_hours                                                 111.066763
+all_liquidated                                                         61
+all_first_entry                                 2022-08-08 12:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                        14153
+y2026_win_rate                                                  53.917897
+y2026_avg_net_pct                                                0.469221
+y2026_total_net_usdt                                           664.087919
+y2026_profit_factor                                              1.133994
+y2026_max_dd_usdt                                              433.282519
+y2026_hold_hours                                               113.182251
+y2026_liquidated                                                       24
+retAll_catalog                                                       0.42
+ret2026_catalog                                                      0.46
+trades_catalog                                                      48596
+holdH_catalog                                                      111.05
+dayRatio_catalog                                                   1.1672
+score                                                            0.449277
+Name: 15, dtype: object>",4h,0.4493,0.4193622940236905,0.4692206025228418,664.087918750578,1.1339941498204265,0.42,0.46,1.1672
+16,125,True,Indikator Akademi,"Supertrend Dönüşü (10, 3)","<bound method NDFrame.filter of chosen_id                                                             125
+key                     Indikator Akademi||Supertrend Dönüşü (10, 3)||...
+source                                                  Indikator Akademi
+strategy                                        Supertrend Dönüşü (10, 3)
+filter                                          EMA200 + hacim + ADX > 20
+timeframe                                                              4h
+detail                  indikator-akademi/tools/dash/data/agg/57.bin →...
+retAll                                                             0.8764
+ret2026                                                            0.9991
+trades                                                               9051
+holdH                                                              186.35
+dayRatio                                                           0.6343
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                          57.0
+ia_filter                                                            30.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                     Supertrend Dönüşü (10, 3)
+filter_1m                                       EMA200 + hacim + ADX > 20
+timeframe_1m                                                           4h
+all_trades                                                           9051
+all_win_rate                                                    37.774832
+all_avg_net_pct                                                  0.876371
+all_total_net_usdt                                             793.203707
+all_profit_factor                                                1.157307
+all_max_dd_usdt                                                403.531502
+all_hold_hours                                                 186.349796
+all_liquidated                                                          6
+all_first_entry                                 2022-08-09 12:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                         2859
+y2026_win_rate                                                  35.816719
+y2026_avg_net_pct                                                 0.91405
+y2026_total_net_usdt                                           261.326945
+y2026_profit_factor                                              1.154833
+y2026_max_dd_usdt                                              183.723955
+y2026_hold_hours                                               181.790836
+y2026_liquidated                                                        1
+retAll_catalog                                                     0.8764
+ret2026_catalog                                                    0.9991
+trades_catalog                                                       9051
+holdH_catalog                                                      186.35
+dayRatio_catalog                                                   0.6343
+score                                                            0.898979
+Name: 125, dtype: object>",4h,0.899,0.8763713484457867,0.9140501752734278,261.326945110673,1.1548332509152113,0.8764,0.9991,0.6343
+16,16,False,BigPlan,"Supertrend Dönüşü (10, 3)","<bound method NDFrame.filter of chosen_id                                                              16
+key                     BigPlan||Supertrend Dönüşü (10, 3)||Piyasa hac...
+source                                                            BigPlan
+strategy                                        Supertrend Dönüşü (10, 3)
+filter                           Piyasa hacmi ≥ %50 dilim + EMA200 tarafı
+timeframe                                                              4h
+detail                  bigplan-backtest-lab/out/pro_data.json → super...
+retAll                                                               1.21
+ret2026                                                              0.54
+trades                                                              17875
+holdH                                                              194.87
+dayRatio                                                           0.6496
+bp_id                                                          supertrend
+bp_tf                                                                  4h
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                     Supertrend Dönüşü (10, 3)
+filter_1m                        Piyasa hacmi ≥ %50 dilim + EMA200 tarafı
+timeframe_1m                                                           4h
+all_trades                                                          17875
+all_win_rate                                                    42.114685
+all_avg_net_pct                                                  1.205662
+all_total_net_usdt                                             2155.12114
+all_profit_factor                                                1.261032
+all_max_dd_usdt                                                536.096545
+all_hold_hours                                                 194.898466
+all_liquidated                                                          5
+all_first_entry                                 2022-09-04 12:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         5608
+y2026_win_rate                                                  39.158345
+y2026_avg_net_pct                                                  0.5115
+y2026_total_net_usdt                                           286.849069
+y2026_profit_factor                                               1.10481
+y2026_max_dd_usdt                                              325.851181
+y2026_hold_hours                                               191.906934
+y2026_liquidated                                                        3
+retAll_catalog                                                       1.21
+ret2026_catalog                                                      0.54
+trades_catalog                                                      17875
+holdH_catalog                                                      194.87
+dayRatio_catalog                                                   0.6496
+score                                                            0.789165
+Name: 16, dtype: object>",4h,0.7892,1.2056621762162565,0.5114997668286694,286.8490692375178,1.104810133448434,1.21,0.54,0.6496
+17,138,True,Indikator Akademi,Vortex Kesişimi (14),"<bound method NDFrame.filter of chosen_id                                                             138
+key                     Indikator Akademi||Vortex Kesişimi (14)||Hacim...
+source                                                  Indikator Akademi
+strategy                                             Vortex Kesişimi (14)
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/118.bin ...
+retAll                                                             4.3313
+ret2026                                                            2.7421
+trades                                                                941
+holdH                                                              302.69
+dayRatio                                                            0.607
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         118.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                          Vortex Kesişimi (14)
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                            941
+all_win_rate                                                    41.020191
+all_avg_net_pct                                                  4.331323
+all_total_net_usdt                                              407.57752
+all_profit_factor                                                2.347681
+all_max_dd_usdt                                                 60.847736
+all_hold_hours                                                 302.690754
+all_liquidated                                                          0
+all_first_entry                                 2022-09-14 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          353
+y2026_win_rate                                                  42.209632
+y2026_avg_net_pct                                                2.796713
+y2026_total_net_usdt                                            98.723968
+y2026_profit_factor                                              1.971257
+y2026_max_dd_usdt                                               37.112369
+y2026_hold_hours                                               259.580736
+y2026_liquidated                                                        0
+retAll_catalog                                                     4.3313
+ret2026_catalog                                                    2.7421
+trades_catalog                                                        941
+holdH_catalog                                                      302.69
+dayRatio_catalog                                                    0.607
+score                                                            3.410557
+Name: 138, dtype: object>",1d,3.4106,4.3313232721811925,2.796712985246098,98.72396837918726,1.9712572761414404,4.3313,2.7421,0.607
+17,17,False,BigPlan,Vortex Kesişimi (14),"<bound method NDFrame.filter of chosen_id                                                              17
+key                     BigPlan||Vortex Kesişimi (14)||Piyasa genişliğ...
+source                                                            BigPlan
+strategy                                             Vortex Kesişimi (14)
+filter                     Piyasa genişliği + BTC dolar hacmi ≥ %50 dilim
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → vorte...
+retAll                                                               1.23
+ret2026                                                              0.26
+trades                                                               9386
+holdH                                                              290.57
+dayRatio                                                           0.6151
+bp_id                                                              vortex
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                          Vortex Kesişimi (14)
+filter_1m                  Piyasa genişliği + BTC dolar hacmi ≥ %50 dilim
+timeframe_1m                                                           1d
+all_trades                                                           9386
+all_win_rate                                                    39.356488
+all_avg_net_pct                                                  1.232897
+all_total_net_usdt                                             1157.19699
+all_profit_factor                                                1.227357
+all_max_dd_usdt                                                660.067331
+all_hold_hours                                                 291.014392
+all_liquidated                                                          8
+all_first_entry                                 2023-02-17 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         2106
+y2026_win_rate                                                   40.31339
+y2026_avg_net_pct                                               -0.675469
+y2026_total_net_usdt                                           -142.25374
+y2026_profit_factor                                              0.866654
+y2026_max_dd_usdt                                              243.607349
+y2026_hold_hours                                               229.639641
+y2026_liquidated                                                        4
+retAll_catalog                                                       1.23
+ret2026_catalog                                                      0.26
+trades_catalog                                                       9386
+holdH_catalog                                                      290.57
+dayRatio_catalog                                                   0.6151
+score                                                            0.087877
+Name: 17, dtype: object>",1d,0.0879,1.2328968567525551,-0.6754688509168457,-142.25374000308773,0.8666535877739276,1.23,0.26,0.6151
+18,140,True,Indikator Akademi,Williams %R Dönüşü (14),"<bound method NDFrame.filter of chosen_id                                                             140
+key                     Indikator Akademi||Williams %R Dönüşü (14)||EM...
+source                                                  Indikator Akademi
+strategy                                          Williams %R Dönüşü (14)
+filter                                                  EMA200 + ADX > 25
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/166.bin ...
+retAll                                                             3.2917
+ret2026                                                            3.9049
+trades                                                               3568
+holdH                                                              450.55
+dayRatio                                                           1.6918
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         166.0
+ia_filter                                                            25.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                                       Williams %R Dönüşü (14)
+filter_1m                                               EMA200 + ADX > 25
+timeframe_1m                                                           1d
+all_trades                                                           3568
+all_win_rate                                                    67.993274
+all_avg_net_pct                                                  3.291685
+all_total_net_usdt                                            1174.473143
+all_profit_factor                                                1.519858
+all_max_dd_usdt                                                267.536273
+all_hold_hours                                                 450.551569
+all_liquidated                                                         28
+all_first_entry                                 2022-09-13 00:00:00+00:00
+all_last_exit                            2026-09-07 23:59:59.999000+00:00
+y2026_trades                                                         1157
+y2026_win_rate                                                  73.638721
+y2026_avg_net_pct                                                4.502493
+y2026_total_net_usdt                                           520.938422
+y2026_profit_factor                                              1.881396
+y2026_max_dd_usdt                                              127.910103
+y2026_hold_hours                                               390.160761
+y2026_liquidated                                                       13
+retAll_catalog                                                     3.2917
+ret2026_catalog                                                    3.9049
+trades_catalog                                                       3568
+holdH_catalog                                                      450.55
+dayRatio_catalog                                                   1.6918
+score                                                             4.01817
+Name: 140, dtype: object>",1d,4.0182,3.291684818735596,4.5024928467525145,520.9384223692659,1.8813961141444349,3.2917,3.9049,1.6918
+18,18,False,BigPlan,Williams %R Dönüşü (14),"<bound method NDFrame.filter of chosen_id                                                              18
+key                     BigPlan||Williams %R Dönüşü (14)||Piyasa geniş...
+source                                                            BigPlan
+strategy                                          Williams %R Dönüşü (14)
+filter                          Piyasa genişliği + Hacim ortalamanın üstü
+timeframe                                                              1d
+detail                  bigplan-backtest-lab/out/pro_data.json → willr...
+retAll                                                               3.08
+ret2026                                                              2.12
+trades                                                               4030
+holdH                                                              419.52
+dayRatio                                                           1.8441
+bp_id                                                               willr
+bp_tf                                                                  1d
+bp_kind                                                          varyant1
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                                         BigPlan
+strategy_1m                                       Williams %R Dönüşü (14)
+filter_1m                       Piyasa genişliği + Hacim ortalamanın üstü
+timeframe_1m                                                           1d
+all_trades                                                           4030
+all_win_rate                                                    67.816377
+all_avg_net_pct                                                   3.08029
+all_total_net_usdt                                            1241.356786
+all_profit_factor                                                1.482887
+all_max_dd_usdt                                                269.759313
+all_hold_hours                                                 420.082986
+all_liquidated                                                         59
+all_first_entry                                 2022-09-13 00:00:00+00:00
+all_last_exit                                   2026-08-31 23:59:00+00:00
+y2026_trades                                                         1338
+y2026_win_rate                                                  68.086697
+y2026_avg_net_pct                                                2.226706
+y2026_total_net_usdt                                           297.933259
+y2026_profit_factor                                              1.299056
+y2026_max_dd_usdt                                               173.29425
+y2026_hold_hours                                               418.671475
+y2026_liquidated                                                       34
+retAll_catalog                                                       3.08
+ret2026_catalog                                                      2.12
+trades_catalog                                                       4030
+holdH_catalog                                                      419.52
+dayRatio_catalog                                                   1.8441
+score                                                             2.56814
+Name: 18, dtype: object>",1d,2.5681,3.0802897919989256,2.2267059751517144,297.9332594752993,1.2990564249336245,3.08,2.12,1.8441
+73,74,True,Indikator Akademi,EMA(50) Trendi + NATR Yüzde Stopu,"<bound method NDFrame.filter of chosen_id                                                              74
+key                     Indikator Akademi||EMA(50) Trendi + NATR Yüzde...
+source                                                  Indikator Akademi
+strategy                                EMA(50) Trendi + NATR Yüzde Stopu
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/418.bin ...
+retAll                                                             3.9787
+ret2026                                                            2.0399
+trades                                                                964
+holdH                                                               355.7
+dayRatio                                                           0.3653
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         418.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                             EMA(50) Trendi + NATR Yüzde Stopu
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                            964
+all_win_rate                                                    30.394191
+all_avg_net_pct                                                  3.978697
+all_total_net_usdt                                             383.546364
+all_profit_factor                                                2.471408
+all_max_dd_usdt                                                 47.035673
+all_hold_hours                                                 355.697925
+all_liquidated                                                          0
+all_first_entry                                 2022-10-07 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          375
+y2026_win_rate                                                  31.733333
+y2026_avg_net_pct                                                  1.7231
+y2026_total_net_usdt                                            64.616237
+y2026_profit_factor                                              1.664752
+y2026_max_dd_usdt                                               40.521703
+y2026_hold_hours                                               262.037867
+y2026_liquidated                                                        0
+retAll_catalog                                                     3.9787
+ret2026_catalog                                                    2.0399
+trades_catalog                                                        964
+holdH_catalog                                                       355.7
+dayRatio_catalog                                                   0.3653
+score                                                            2.625338
+Name: 74, dtype: object>",1d,2.6253,3.978696717491077,1.723099653698151,64.61623701368069,1.6647515227122964,3.9787,2.0399,0.3653
+73,73,False,Indikator Akademi,EMA(50) Trendi + ATR Takip Stopu,"<bound method NDFrame.filter of chosen_id                                                              73
+key                     Indikator Akademi||EMA(50) Trendi + ATR Takip ...
+source                                                  Indikator Akademi
+strategy                                 EMA(50) Trendi + ATR Takip Stopu
+filter                                                  Hacim + ATR bandı
+timeframe                                                              1d
+detail                  indikator-akademi/tools/dash/data/agg/364.bin ...
+retAll                                                             2.4543
+ret2026                                                            1.6998
+trades                                                                964
+holdH                                                              201.02
+dayRatio                                                           0.4396
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                         364.0
+ia_filter                                                            27.0
+paper_scenario                                                        NaN
+v4_pattern                                                            NaN
+v4_variant                                                            NaN
+v4_stage                                                              NaN
+source_1m                                               Indikator Akademi
+strategy_1m                              EMA(50) Trendi + ATR Takip Stopu
+filter_1m                                               Hacim + ATR bandı
+timeframe_1m                                                           1d
+all_trades                                                            964
+all_win_rate                                                    33.609959
+all_avg_net_pct                                                  2.454292
+all_total_net_usdt                                             236.593788
+all_profit_factor                                                2.033577
+all_max_dd_usdt                                                 24.460948
+all_hold_hours                                                 201.015577
+all_liquidated                                                          0
+all_first_entry                                 2022-10-07 00:00:00+00:00
+all_last_exit                            2026-08-31 23:59:59.999000+00:00
+y2026_trades                                                          375
+y2026_win_rate                                                       34.4
+y2026_avg_net_pct                                                  1.6998
+y2026_total_net_usdt                                            63.742506
+y2026_profit_factor                                                1.7155
+y2026_max_dd_usdt                                               24.422549
+y2026_hold_hours                                                 176.0448
+y2026_liquidated                                                        0
+retAll_catalog                                                     2.4543
+ret2026_catalog                                                    1.6998
+trades_catalog                                                        964
+holdH_catalog                                                      201.02
+dayRatio_catalog                                                   0.4396
+score                                                            2.001597
+Name: 73, dtype: object>",1d,2.0016,2.4542924087822096,1.6998001563345613,63.74250586254607,1.7155004661284052,2.4543,1.6998,0.4396
+187,188,True,V4 Short,AB=CD · close_2r,"<bound method NDFrame.filter of chosen_id                                                             188
+key                         V4 Short||AB=CD · close_2r||123 — + V4 ML||4h
+source                                                           V4 Short
+strategy                                                 AB=CD · close_2r
+filter                                                      123 — + V4 ML
+timeframe                                                              4h
+detail                  binance-v4-strategy-research · pattern 65 · cl...
+retAll                                                           7.115621
+ret2026                                                          7.758653
+trades                                                                 94
+holdH                                                              159.67
+dayRatio                                                           2.5294
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                           65.0
+v4_variant                                                       close_2r
+v4_stage                                                              3.0
+source_1m                                                        V4 Short
+strategy_1m                                              AB=CD · close_2r
+filter_1m                                                   123 — + V4 ML
+timeframe_1m                                                           4h
+all_trades                                                             94
+all_win_rate                                                    69.148936
+all_avg_net_pct                                                  7.019107
+all_total_net_usdt                                              65.979605
+all_profit_factor                                                3.894973
+all_max_dd_usdt                                                  5.713802
+all_hold_hours                                                 159.670922
+all_liquidated                                                          0
+all_first_entry                                 2025-01-02 16:00:00+00:00
+all_last_exit                                   2026-10-16 16:00:00+00:00
+y2026_trades                                                           14
+y2026_win_rate                                                  78.571429
+y2026_avg_net_pct                                                7.656203
+y2026_total_net_usdt                                            10.718685
+y2026_profit_factor                                              7.630396
+y2026_max_dd_usdt                                                1.135291
+y2026_hold_hours                                               166.090476
+y2026_liquidated                                                        0
+retAll_catalog                                                   7.115621
+ret2026_catalog                                                  7.758653
+trades_catalog                                                         94
+holdH_catalog                                                      159.67
+dayRatio_catalog                                                   2.5294
+score                                                            7.401365
+Name: 188, dtype: object>",4h,7.4014,7.019106938604098,7.656203491548422,10.718684888167791,7.630395608804682,7.115621,7.758653,2.5294
+187,187,False,V4 Short,AB=CD · close_2r_h100,"<bound method NDFrame.filter of chosen_id                                                             187
+key                     V4 Short||AB=CD · close_2r_h100||12 — BTC + li...
+source                                                           V4 Short
+strategy                                            AB=CD · close_2r_h100
+filter                                                12 — BTC + likidite
+timeframe                                                              4h
+detail                  binance-v4-strategy-research · pattern 65 · cl...
+retAll                                                           4.669182
+ret2026                                                          3.696589
+trades                                                                240
+holdH                                                              202.97
+dayRatio                                                           1.3594
+bp_id                                                                 NaN
+bp_tf                                                                 NaN
+bp_kind                                                               NaN
+book_sid                                                              NaN
+book_filter                                                           NaN
+ia_scenario                                                           NaN
+ia_filter                                                             NaN
+paper_scenario                                                        NaN
+v4_pattern                                                           65.0
+v4_variant                                                  close_2r_h100
+v4_stage                                                              2.0
+source_1m                                                        V4 Short
+strategy_1m                                         AB=CD · close_2r_h100
+filter_1m                                             12 — BTC + likidite
+timeframe_1m                                                           4h
+all_trades                                                            235
+all_win_rate                                                    54.042553
+all_avg_net_pct                                                  4.519789
+all_total_net_usdt                                             106.215037
+all_profit_factor                                                2.190345
+all_max_dd_usdt                                                 17.249353
+all_hold_hours                                                 203.268156
+all_liquidated                                                          0
+all_first_entry                                 2025-01-02 16:00:00+00:00
+all_last_exit                                   2026-10-02 13:37:00+00:00
+y2026_trades                                                           60
+y2026_win_rate                                                       50.0
+y2026_avg_net_pct                                                3.321538
+y2026_total_net_usdt                                            19.929227
+y2026_profit_factor                                              2.036528
+y2026_max_dd_usdt                                                9.106182
+y2026_hold_hours                                               201.100278
+y2026_liquidated                                                        0
+retAll_catalog                                                   4.669182
+ret2026_catalog                                                  3.696589
+trades_catalog                                                        240
+holdH_catalog                                                      202.97
+dayRatio_catalog                                                   1.3594
+score                                                            3.800838
+Name: 187, dtype: object>",4h,3.8008,4.519788790194921,3.321537843571272,19.92922706142763,2.0365282982193067,4.669182,3.696589,1.3594

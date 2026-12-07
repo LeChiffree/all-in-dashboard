@@ -20,9 +20,8 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `index.html` | Tek sayfa dashboard. `Allinone` ve `Chosen` sekmeleri; tek final metrik seti. |
 | `menu.html` | Kaynak → strateji → timeframe akışlı filtre seçici. |
 | `picker.html` | Timeframe → kategori → strateji → filtre akışlı Chosen seçim uygulaması. |
-| `chosen.json` | 05.12.2026 tarihli curated Chosen listesi (169 seçim; v8 188'den aynı-algoritma dedupe, Paper ML korundu). |
+| `chosen.json` | Kullanıcının 29.11.2026 tarihli curated Chosen listesi (118 seçim). |
 | `chosen-1m.html` | 50 Chosen varyantının 1m karşılaştırması (tarihsel doğrulama sayfası). |
-| `chosen-1m-2026-12.html` | 169 Chosen kombinasyonu için 10 USDT/işlem 1m işlem defteri özeti. |
 | `Allinone.xlsx` | Tek sheet: `Allinone`. Tüm satırlar ve metrikler. |
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
@@ -37,32 +36,11 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 - **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar.
 - **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları.
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
-  İlk açılışta `chosen.json` içindeki 169 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
-- **Chosen 1m işlem defteri (`chosen-1m-2026-12.html`):** 169 kombinasyon için işlem başı 10 USDT sabit notional, `D:\\1mDataBinance` 1m yürütme; tam işlem defteri `../chosen-2026-12-1m-report/data/trades_all.parquet`.
+  İlk açılışta `chosen.json` içindeki 118 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
 - **CSV indir:** Chosen listesini CSV olarak indirir.
 - **Sıralama:** sütun başlığına tıkla; tekrar tıkla yönü çevir.
 - **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / Toplam Taranan Gün Sayısı`.
 - **Min/max filtre:** başlığın altındaki filtre satırında metin araması ve sayısal sütunlar için min/max aralığı.
-
-## Chosen seçim kuralı (04.12.2026, v8)
-
-- **Paper ML + V4 Short:** Kullanıcı seçimi (43 kombinasyon).
-- **Book Signal / Indikator Akademi / BigPlan:**
-  - All Getiri > %0,4
-  - 2026 Getiri > %0,1
-  - Ortalama işlem duruş süresi < 500 saat
-  - İşlem sayısı > 150
-  - Her strateji için tek filtre: en yüksek All Getiri; All Getiri en iyi adayın %15 bandındaysa ve Gün Oranı en az %20 yüksekse daha yüksek Gün Oranı seçilir.
-
-## Aynı-algoritma dedupe (05.12.2026, v9)
-
-v8'deki 188 kayıt aynı algoritma gruplarına göre kontrol edildi; 17 grupta 19 kayıt çıkarıldı ve **169** kaldı.
-
-- Aynı isimli BigPlan/Indikator stratejileri: 1m skor = 0,6 × 2026 işlem başı net + 0,4 × tüm dönem işlem başı net; eşitlikte 2026 PF, tüm PF, gün oranı ve 2026 toplam net.
-- `%B` + `Bollinger` aynı Bollinger dönüş algoritması kabul edildi.
-- V4 aynı `AB=CD` formasyonunda tek varyant; EMA50 ATR/NATR aynı sinyal.
-- **Paper ML’e dokunulmadı:** 41 `h*_tp*` / filtre kaydı aynen korundu.
-- Çıkarılan kayıtlar ve gerekçeler: `chosen-1m-2026-12-dedupe.csv`.
 
 ## Kapsam
 

@@ -17,7 +17,7 @@ INDEX = ROOT / "index.html"
 PICKER = ROOT / "picker.html"
 README = ROOT / "README.md"
 CHOSEN = ROOT / "chosen.json"
-VERSION = "v7"
+VERSION = "v8"
 
 
 def row_key(row: dict) -> str:
@@ -73,12 +73,13 @@ def main() -> None:
     if invalid:
         raise SystemExit(f"chosen.json contains {len(invalid)} invalid keys")
 
+    version = payload.get("version", VERSION)
     meta = {
         "generated": payload["generated"],
-        "rule": "Kullanıcının 29.11.2026 tarihli son CSV seçimi; birebir yayımlandı",
+        "rule": payload.get("rule", "chosen.json curated listesi"),
         "count": len(keys),
         "bySource": payload["bySource"],
-        "groupBy": None,
+        "groupBy": payload.get("groupBy", ["source", "strategy"]),
         "curated": True,
     }
     block = (
@@ -90,17 +91,17 @@ def main() -> None:
     index, count = re.subn(r"\n// >>> AUTO_CHOSEN.*?// <<< AUTO_CHOSEN\n", block, index, count=1, flags=re.S)
     if count != 1:
         raise SystemExit("AUTO_CHOSEN block not found")
-    index = re.sub(r'allinone_chosen_v\d+', f'allinone_chosen_{VERSION}', index)
+    index = re.sub(r'allinone_chosen_v\d+', f'allinone_chosen_{version}', index)
     index = index.replace("  dedupeChosenAcrossSources();\n", "")
     INDEX.write_text(index, encoding="utf-8")
 
     picker = PICKER.read_text(encoding="utf-8")
-    picker = re.sub(r"allinone_chosen_v\d+", f"allinone_chosen_{VERSION}", picker)
+    picker = re.sub(r"allinone_chosen_v\d+", f"allinone_chosen_{version}", picker)
     marker = "const allowedSources=['BigPlan','Book Signal','Indikator Akademi','Paper ML','V4 Short'];"
     defaults = marker + "\nconst DEFAULT_CHOSEN=" + json.dumps(keys, ensure_ascii=False, separators=(",", ":")) + ";"
     picker = re.sub(re.escape(marker) + r"(?:\nconst DEFAULT_CHOSEN=.*?;)?", lambda _: defaults, picker, count=1)
     picker, count = re.subn(
-        r"function seedFeasibleChosen\(\)\{.*?\n\}",
+        r"function (?:seedFeasibleChosen|seedDefaultChosen)\(\)\{.*?\n\}",
         "function seedDefaultChosen(){\n  const valid=new Set(rows.map(key));chosen=new Set(DEFAULT_CHOSEN.filter(k=>valid.has(k)));saveChosen();\n}",
         picker,
         count=1,
@@ -109,19 +110,20 @@ def main() -> None:
     if count != 1:
         raise SystemExit("Picker seed function not found")
     picker = picker.replace("if(!hasStoredChosen)seedFeasibleChosen();else dedupeChosenAcrossSources();", "if(!hasStoredChosen)seedDefaultChosen();")
+    picker = picker.replace("if(!hasStoredChosen)seedDefaultChosen();else dedupeChosenAcrossSources();", "if(!hasStoredChosen)seedDefaultChosen();")
     PICKER.write_text(picker, encoding="utf-8")
 
     readme = README.read_text(encoding="utf-8")
-    readme = re.sub(r"allinone_chosen_v\d+", f"allinone_chosen_{VERSION}", readme)
+    readme = re.sub(r"allinone_chosen_v\d+", f"allinone_chosen_{version}", readme)
     readme = re.sub(
-        r"- Seçim `allinone_chosen_v7` anahtarıyla.*?Paper ML için yalnızca ham All getiri > 0 aranır; diğer sınırlar uygulanmaz\.",
-        "- Seçim `allinone_chosen_v7` anahtarıyla `localStorage`'da saklanır. Yeni sürüm, kullanıcının 29.11.2026 tarihli son CSV listesindeki 118 seçimi birebir başlangıç listesi olarak kullanır. Kaynak liste `chosen.json` dosyasında tutulur.",
+        r"- Seçim `allinone_chosen_v\d+` anahtarıyla.*?`chosen.json` dosyasında tutulur\.",
+        f"- Seçim `allinone_chosen_{version}` anahtarıyla `localStorage`'da saklanır. Başlangıç listesi `chosen.json` dosyasında tutulur ({len(keys)} seçim).",
         readme,
         count=1,
         flags=re.S,
     )
     README.write_text(readme, encoding="utf-8")
-    print(f"Chosen release {VERSION}: {len(keys)} rows; {payload['bySource']}")
+    print(f"Chosen release {version}: {len(keys)} rows; {payload['bySource']}")
 
 
 if __name__ == "__main__":

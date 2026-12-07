@@ -1,16 +1,15 @@
 {
-  "version": "v11",
-  "generated": "07.12.2026 20:41",
-  "source": "allinone_chosen_2026-12-07.csv",
-  "count": 117,
+  "version": "v12",
+  "generated": "07.12.2026 21:53",
+  "source": "allinone_chosen_2026-12-07.csv · A-dedupe",
+  "count": 112,
   "bySource": {
-    "Indikator Akademi": 45,
+    "Indikator Akademi": 44,
     "Paper ML": 40,
     "V4 Short": 9,
-    "Book Signal": 19,
-    "BigPlan": 4
+    "Book Signal": 19
   },
-  "rule": "Kullanıcının 07.12.2026 tarihli son CSV seçimi; birebir yayımlandı",
+  "rule": "A kümesi dedupe: aynı algoritma + aynı timeframe. BigPlan kopyaları çıkarıldı, Indikator Akademi sürümleri korundu. %B 4h'te daha iyi olan Korku + hacim filtresi tutuldu. Paper ML ve V4 Short'a dokunulmadı.",
   "groupBy": null,
   "curated": true,
   "keys": [
@@ -72,7 +71,6 @@
     "Book Signal||BW83A — D1 SMA20 yönünde H1 Bollinger 2σ/3σ aşırılığından dönüş||Korku/Açgözlülük <= 25||1d",
     "Paper ML||h200_tp10||range_half_volatility (t=0.7)||15m",
     "Indikator Akademi||Ultimate Oscillator Dönüşü||RSI > 70 (zirve)||1h",
-    "BigPlan||Williams %R Dönüşü (14)||Piyasa genişliği + Hacim ortalamanın üstü||1d",
     "Paper ML||h50_tp10||range_half_volatility (t=0.7)||1h",
     "Paper ML||h200_tp5||range_full_volatility (t=0.7)||5m",
     "Indikator Akademi||Bollinger Ortalamaya Dönüş (20, 2)||EMA50 yönü işlemle aynı||1d",
@@ -80,8 +78,6 @@
     "Paper ML||h50_tp15||range_full (t=0.7)||5m",
     "Indikator Akademi||Pin Bar / Çekiç Dönüşü||ADX > 25 (trend)||1w",
     "Paper ML||h200_tp10||range_full (t=0.7)||4h",
-    "BigPlan||Bollinger Ortalamaya Dönüş (20, 2)||Piyasa genişliği + MACD tersi||1d",
-    "BigPlan||%B Aşırılık Dönüşü||Piyasa genişliği + MACD tersi||1d",
     "Indikator Akademi||CCI Aşırılık Dönüşü (20)||Hacim + ATR bandı||1d",
     "Paper ML||h15_tp5||range_half_volatility (t=0.7)||1h",
     "Paper ML||h15_tp2p5||range_full_volatility (t=0.7)||15m",
@@ -117,7 +113,6 @@
     "V4 Short||Simetrik Üçgen · close_2r||1 — Ham formasyon||4h",
     "Indikator Akademi||Kripto Korku Endeksi Rejim Anahtarı (yaklaşım)||RSI < 30 (dip)||4h",
     "Book Signal||S32a — RSI30/70 geri girişi + yutan mum||BTC 30g getirisi pozitif||1d",
-    "BigPlan||CCI Aşırılık Dönüşü (20)||Piyasa genişliği + Piyasa hacmi ≥ %50 dilim||1d",
     "Paper ML||h50_tp5||range_full_volatility (t=0.7)||4h",
     "Book Signal||A1 — Düşük ADX sonrası yönlü kırılım||Son funding negatif||1d",
     "Indikator Akademi||Klasik Pivot (PP/S1/R1) Sekmesi||RSI aşırı + funding lehte||1h",
@@ -129,7 +124,6 @@
     "Indikator Akademi||Bollinger Ortalamaya Dönüş (20, 2)||Korku + hacim patlaması||4h",
     "Paper ML||h50_tp2p5||range_half_volatility (t=0.7)||5m",
     "Indikator Akademi||Ultimate Oscillator Dönüşü||RSI > 70 (zirve)||15m",
-    "Indikator Akademi||%B Aşırılık Dönüşü||ADX > 25 + EMA50 yönü||4h",
     "Indikator Akademi||Klasik Pivot (PP/S1/R1) Sekmesi||RSI aşırı + funding lehte||4h"
   ]
 }

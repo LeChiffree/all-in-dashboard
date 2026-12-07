@@ -20,7 +20,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `index.html` | Tek sayfa dashboard. `Allinone` ve `Chosen` sekmeleri; tek final metrik seti. |
 | `menu.html` | Kaynak → strateji → timeframe akışlı filtre seçici. |
 | `picker.html` | Timeframe → kategori → strateji → filtre akışlı Chosen seçim uygulaması. |
-| `chosen.json` | Kullanıcının 07.12.2026 tarihli curated Chosen listesi (117 seçim). |
+| `chosen.json` | Kullanıcının 07.12.2026 tarihli curated Chosen listesi (112 seçim). |
 | `chosen-1m.html` | 50 Chosen varyantının 1m karşılaştırması (tarihsel doğrulama sayfası). |
 | `Allinone.xlsx` | Tek sheet: `Allinone`. Tüm satırlar ve metrikler. |
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
@@ -36,7 +36,9 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 - **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar.
 - **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları.
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
-  İlk açılışta `chosen.json` içindeki 117 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
+  İlk açılışta `chosen.json` içindeki 112 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
+
+> 07.12.2026 A-dedupe: aynı algoritma + aynı timeframe kümelerinde Indikator Akademi sürümleri korundu; BigPlan kopyaları çıkarıldı. Paper ML ve V4 Short'a dokunulmadı.
 - **CSV indir:** Chosen listesini CSV olarak indirir.
 - **Sıralama:** sütun başlığına tıkla; tekrar tıkla yönü çevir.
 - **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / Toplam Taranan Gün Sayısı`.

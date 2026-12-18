@@ -140,6 +140,22 @@ python tools/apply_v4_cost_v2.py
 - **V4 Short:** Mevcut OOS sonuçları korunur.
 - Singular sonuçları bu sürümde kullanılmaz; (S) sütunları yoktur.
 
+## Script V1 — Gerçek Piyasa Backtesti (Ayrı Veri Seti)
+
+`script_v1/` dizini, `script_v1` reposundaki **498 strateji × 101 varyant (Filtresiz + 100 filtre) × 5 zaman dilimi = 251.490 satır** gerçek Binance USD-M Futures backtest sonucunu bu depodaki `allinone` sütun şemasıyla içerir:
+
+| Dosya | Açıklama |
+|---|---|
+| `script_v1/allinone_script_v1.parquet` | 251.490 satır (iç anahtarlar + `detail`) |
+| `script_v1/allinone_script_v1.csv.gz` | `allinone.csv` ile aynı 21 Türkçe sütun (`;` ayraç, `,` ondalık) |
+| `script_v1/allinone_script_v1.json.gz` | `allinone.json` yapısı (`rows`, `columns`, `row_count`) |
+| `script_v1/summary.json` | Kapsam, veri denetimi, TF özetleri, ilk 30 satır |
+| `script_v1/README.md` | Kapsam ve sütun açıklaması |
+
+- 100.192 satır değerlendirildi (247 native strateji `1d/4h/1h/15m` + katalogunda `1m` olan 4 strateji `1m`; 517 aktif pariteden 90 günlük hacme göre ilk 50 likit parite, toplam hacmin ~%87,7'si; 2019-09-08 … 2026-12-17; 2.658 gün; 4,5 bp komisyon + 2,0 bp slippage / taraf).
+- 151.298 satır `not_run` ve metrikleri boş: 251 dış-feature stratejisi × 5 TF × 101 varyant (126.755) + 243 native stratejinin kapsam dışı `1m` satırları (24.543).
+- Veri seti boyutu nedeniyle ana `allinone.json` / `index.html` tablosuna gömülmedi; aynı şema ve all-in-dashboard araçlarıyla doğrudan okunabilir.
+
 ## Uyarı
 
 Getiri sütunları **toplam portföy getirisi değil**, işlem başına ortalama net getiridir.

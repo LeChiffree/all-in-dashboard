@@ -1,0 +1,44 @@
+{
+  "timeframes": {
+    "1d": {
+      "count": 24947,
+      "bytes": 4724096
+    },
+    "4h": {
+      "count": 24947,
+      "bytes": 4761627
+    },
+    "1h": {
+      "count": 24947,
+      "bytes": 4786346
+    },
+    "15m": {
+      "count": 24947,
+      "bytes": 4798016
+    },
+    "1m": {
+      "count": 404,
+      "bytes": 77663
+    }
+  },
+  "total_evaluated_rows": 100192,
+  "fields": [
+    "retAll",
+    "ret2026",
+    "trades",
+    "scanDays",
+    "tradesPerDay",
+    "winRatio",
+    "winHoldH",
+    "holdH",
+    "profitDays",
+    "lossDays",
+    "dayRatio",
+    "profitWeeks",
+    "lossWeeks",
+    "weekRatio",
+    "profitMonths",
+    "lossMonths",
+    "monthRatio"
+  ]
+}

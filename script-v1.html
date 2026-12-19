@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script V1 — EMA + VWAP ve 498 Strateji Backtest Tablosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090b;--fg:#fafafa;--card:#0c0c0f;--muted:#a1a1aa;--border:#27272a;
+    --accent:#5b8cff;--pos:#34d399;--neg:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:#b9ccff;text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:1680px;margin:0 auto;padding:28px 22px 56px}
+  .eyebrow{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  h1{margin:12px 0 6px;font-size:clamp(25px,3vw,35px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+  .sub{margin:0;color:var(--muted);font-size:14px;max-width:1050px;line-height:1.6}.sub b{color:var(--fg)}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .nav a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:9px;padding:7px 12px;font-size:13px;color:#d4d4d8;background:var(--card)}
+  .nav a:hover{background:#18181b;text-decoration:none}
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:20px 0 14px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 15px;min-height:76px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
+  .stat b{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11px;color:var(--muted);font-weight:500}
+  .note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 15px;color:#c7c7d1;font-size:12.5px;line-height:1.55;margin:0 0 14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+  .toolbar input[type=search],.toolbar select{height:38px;border:1px solid var(--border);background:#111114;color:var(--fg);border-radius:9px;padding:0 11px;font:inherit;font-size:13px;outline:none}
+  .toolbar input[type=search]{min-width:260px;flex:1 1 260px;max-width:460px}
+  .toolbar select{padding-right:28px}
+  .toolbar input:focus,.toolbar select:focus{border-color:var(--accent)}
+  .toolbar button{height:38px;border:1px solid var(--border);background:#18181b;color:var(--fg);border-radius:9px;padding:0 13px;font:inherit;font-size:13px;cursor:pointer}
+  .toolbar button:hover{background:#27272a}
+  .toolbar label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#d4d4d8;white-space:nowrap}
+  .tabs{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--border);background:#18181b;border-radius:12px;margin:0 0 10px}
+  .tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:500;padding:7px 13px;border-radius:8px;cursor:pointer}
+  .tabs button.active{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 0 1px var(--border)}
+  .tabs button:hover{color:var(--fg)}
+  .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:8px 2px 8px}
+  .table-wrap{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:72vh;background:var(--card)}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:2050px;font-size:12.5px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;vertical-align:middle}
+  thead th{position:sticky;top:0;z-index:2;background:#111114;color:#d4d4d8;font-weight:600;font-size:11.5px;cursor:pointer;user-select:none}
+  thead th:hover{color:#fff}
+  thead th .arrow{font-size:9px;color:var(--accent);margin-left:3px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:11.5px}
+  tbody tr:hover{background:#121216}
+  .stname{max-width:270px;white-space:normal;font-weight:600;color:#f4f4f5;line-height:1.35}
+  .fname{max-width:240px;white-space:normal;color:#c7c7d1;line-height:1.35}
+  .tf{display:inline-block;border:1px solid var(--border);background:#18181b;border-radius:6px;padding:1px 7px;font-size:11px;color:#e4e4e7;font-family:var(--mono)}
+  .pos{color:var(--pos)}.neg{color:var(--neg)}.dim{color:#71717a}
+  .empty{padding:42px 20px;text-align:center;color:var(--muted)}
+  .loading{width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:12.5px}
+  .pager .btns{display:flex;gap:8px;align-items:center}
+  .pager button,.pager select{height:34px;border:1px solid var(--border);background:#18181b;color:var(--fg);border-radius:8px;padding:0 11px;font:inherit;font-size:12.5px;cursor:pointer}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .resources{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .resources a{display:inline-flex;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:8px 11px;font-size:12.5px}
+  footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.6;border-top:1px solid var(--border);padding-top:14px}
+  @media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:20px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ALL-IN DASHBOARD · SCRIPT V1</div>
+    <h1>Script V1 — Gerçek Piyasa Backtest Tablosu</h1>
+    <p class="sub">
+      Binance USD-M Futures tam geçmiş verisiyle (50 likit aktif parite, 2019-09-08 … 2026-12-17,
+      2.658 gün) 247 native strateji × 5 zaman dilimi × <b>101 varyant</b> (Filtresiz + 100 filtre).
+      Kapanmış bar sinyali → sonraki bar açılışı; <b>4,5 bp komisyon + 2,0 bp slippage / taraf</b>.
+      Dış feature gerektiren 251 strateji ve 1m kapsam dışı satırlar bu tabloda yer almaz; tam grid
+      <b>251.490 satır</b> indirilebilir dosyalardadır.
+    </p>
+    <nav class="nav">
+      <a href="./">← Ana dashboard</a>
+      <a href="menu.html">Filtre seçici</a>
+      <a href="picker.html">Chosen picker</a>
+      <a href="chosen-1m.html">Chosen 1m</a>
+      <a href="https://github.com/LeChiffree/script_v1" target="_blank" rel="noopener">script_v1 reposu ↗</a>
+    </nav>
+  </header>
+
+  <section class="stats" id="stats">
+    <div class="stat"><b>251.490</b><span>Toplam grid satırı</span></div>
+    <div class="stat"><b>100.192</b><span>Değerlendirilen satır</span></div>
+    <div class="stat"><b>83.460</b><span>İşlem üreten satır</span></div>
+    <div class="stat"><b>50</b><span>Likit aktif parite</span></div>
+    <div class="stat"><b>2.658</b><span>Taranan gün</span></div>
+    <div class="stat"><b>0</b><span>Backtest hatası</span></div>
+  </section>
+
+  <div class="note" id="scopeNote">
+    Bu sayfa değerlendirilmiş <b>100.192 satırı</b> gösterir: 247 native strateji × 1d/4h/1h/15m × 101 varyant
+    (99.788) + katalogunda 1m olan 4 strateji (MS26, MS29, MS35, MS36) × 1m × 101 varyant (404).
+    Değerlendirilmeyen 151.298 satır (251 dış-feature stratejisi × 5 TF × 101 = 126.755; native 1m kapsam dışı = 24.543)
+    tam veri dosyalarında <code>not_run</code> işaretiyle ve boş metriklerle yer alır.
+  </div>
+
+  <div class="tabs" id="tfTabs" role="tablist" aria-label="Timeframe"></div>
+
+  <section class="toolbar" aria-label="Tablo filtreleri">
+    <input id="q" type="search" placeholder="Strateji veya filtre ara... (örn. S70, EMA, VWAP, Turtle)" autocomplete="off">
+    <select id="minTrades" aria-label="Minimum işlem">
+      <option value="0">Tüm işlemler</option>
+      <option value="10">Min. 10 işlem</option>
+      <option value="30">Min. 30 işlem</option>
+      <option value="100">Min. 100 işlem</option>
+      <option value="300">Min. 300 işlem</option>
+      <option value="1000">Min. 1.000 işlem</option>
+    </select>
+    <select id="filterMode" aria-label="Filtre türü">
+      <option value="all">Tüm varyantlar</option>
+      <option value="base">Sadece Filtresiz</option>
+      <option value="filtered">Sadece filtreli</option>
+    </select>
+    <label><input id="onlyPositive" type="checkbox"> Sadece 2026 pozitif</label>
+    <select id="sortKey" aria-label="Sıralama">
+      <option value="retAll">All Getiri %'ye göre sırala</option>
+      <option value="ret2026">2026 Getiri %'ye göre sırala</option>
+      <option value="trades">İşlem sayısına göre sırala</option>
+      <option value="winRatio">Karlı/Zararlı oranına göre sırala</option>
+      <option value="holdH">Ort. süreye göre sırala</option>
+      <option value="strategy">Strateji adına göre sırala</option>
+    </select>
+    <button id="sortDir" type="button" title="Sıralama yönünü çevir">↓ Azalan</button>
+    <button id="downloadFiltered" type="button">Filtreli CSV indir</button>
+  </section>
+
+  <div class="meta">
+    <span id="count">Yükleniyor…</span>
+    <span id="pageInfo"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="tbl">
+      <thead><tr id="headRow"></tr></thead>
+      <tbody id="tbody"><tr><td colspan="20" class="empty"><div class="loading"></div>Veriler yükleniyor…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <span id="metaRight"></span>
+    <div class="btns">
+      <select id="pageSize" aria-label="Sayfa boyutu">
+        <option value="50">50 / sayfa</option>
+        <option value="100" selected>100 / sayfa</option>
+        <option value="250">250 / sayfa</option>
+        <option value="500">500 / sayfa</option>
+      </select>
+      <button id="prev" type="button">← Önceki</button>
+      <button id="next" type="button">Sonraki →</button>
+    </div>
+  </div>
+
+  <div class="resources">
+    <a href="script_v1/allinone_script_v1.csv.gz" download>Tam CSV (251.490 satır, .gz) ↓</a>
+    <a href="script_v1/allinone_script_v1.parquet" download>Tam Parquet ↓</a>
+    <a href="script_v1/allinone_script_v1.json.gz" download>Tam JSON (.gz) ↓</a>
+    <a href="script_v1/summary.json" target="_blank" rel="noopener">summary.json</a>
+    <a href="script_v1/README.md" target="_blank" rel="noopener">script_v1/README.md</a>
+  </div>
+
+  <footer>
+    <b>All Getiri %:</b> işlem başına ortalama net getiri (havuzlanmış 50 sembol). <b>2026 Getiri %:</b> 2026'da giriş
+    yapan işlemlerin ortalaması. <b>Karlı gün/hafta/ay:</b> ilgili dönemin toplam net P/L &gt; 0; net sıfır dönemler
+    sayılmaz. Değerler araştırma/backtest amaçlıdır, yatırım tavsiyesi değildir; in-sample seçim yanlılığı içerir.
+    <span id="generated"></span>
+  </footer>
+</div>
+
+<script>
+const TFS = ["1d", "4h", "1h", "15m", "1m", "all"];
+const TF_LABEL = { "1d": "1d", "4h": "4h", "1h": "1h", "15m": "15m", "1m": "1m", "all": "Tümü" };
+// compact row layout: 0 strategy, 1 filter, 2 timeframe, then 17 numeric metrics
+const COLS = [
+  { key: "strategy", idx: 0, label: "Strateji", cls: "txt", title: "Strateji" },
+  { key: "filter", idx: 1, label: "Filtre", cls: "txt", title: "Filtre" },
+  { key: "timeframe", idx: 2, label: "TF", cls: "tf", title: "Timeframe" },
+  { key: "retAll", idx: 3, label: "All Getiri %", num: true },
+  { key: "ret2026", idx: 4, label: "2026 Getiri %", num: true },
+  { key: "trades", idx: 5, label: "İşlem Sayısı", num: true },
+  { key: "scanDays", idx: 6, label: "Taranan Gün", num: true },
+  { key: "tradesPerDay", idx: 7, label: "Gün Başına Ort. İşlem", num: true },
+  { key: "winRatio", idx: 8, label: "Karlı/Zararlı İşlem", num: true },
+  { key: "winHoldH", idx: 9, label: "Karlı İşlem Ort. Süre (saat)", num: true },
+  { key: "holdH", idx: 10, label: "Ort. İşlem Duruş Süresi (saat)", num: true },
+  { key: "profitDays", idx: 11, label: "Karlı Gün", num: true },
+  { key: "lossDays", idx: 12, label: "Karsız Gün", num: true },
+  { key: "dayRatio", idx: 13, label: "Gün Oranı", num: true },
+  { key: "profitWeeks", idx: 14, label: "Karlı Hafta", num: true },
+  { key: "lossWeeks", idx: 15, label: "Karsız Hafta", num: true },
+  { key: "weekRatio", idx: 16, label: "Hafta Oranı", num: true },
+  { key: "profitMonths", idx: 17, label: "Karlı Ay", num: true },
+  { key: "lossMonths", idx: 18, label: "Karsız Ay", num: true },
+  { key: "monthRatio", idx: 19, label: "Ay Oranı", num: true },
+];
+const COL_BY_KEY = Object.fromEntries(COLS.map((c) => [c.key, c]));
+const state = { tf: "1h", q: "", minTrades: 0, filterMode: "all", onlyPositive: false, sortKey: "retAll", sortDir: -1, page: 1, pageSize: 100 };
+const cache = {};
+let summary = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isNum = (v) => v != null && v !== "" && Number.isFinite(Number(v));
+const fmtInt = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 0 }) : "—";
+const fmtDec = (v, d = 4) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: d }) : "—";
+const fmtPct = (v) => {
+  if (!isNum(v)) return "—";
+  const n = Number(v);
+  return '<span class="' + (n > 0 ? "pos" : n < 0 ? "neg" : "") + '">' + (n > 0 ? "+" : "") + n.toLocaleString("tr-TR", { maximumFractionDigits: 4 }) + "%</span>";
+};
+const fmtRatio = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + "x" : "—";
+const fmtHours = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " sa" : "—";
+const fmtPerDay = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 4 }) : "—";
+
+function renderTfTabs() {
+  $("tfTabs").innerHTML = TFS.map((tf) =>
+    '<button type="button" role="tab" data-tf="' + tf + '" class="' + (state.tf === tf ? "active" : "") + '" aria-selected="' + (state.tf === tf) + '">' +
+    TF_LABEL[tf] + '</button>').join("");
+}
+
+async function loadSummary() {
+  try {
+    const res = await fetch("script_v1/summary.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    summary = await res.json();
+    const ev = summary.evaluated_rows || 100192;
+    const rowsWithTrades = Object.values(summary.per_timeframe_evaluated || {}).reduce((a, b) => a + (b.rows_with_trades || 0), 0);
+    const cards = [
+      [summary.row_count || 251490, "Toplam grid satırı"],
+      [ev, "Değerlendirilen satır"],
+      [rowsWithTrades || 83460, "İşlem üreten satır"],
+      [summary.scope?.universe?.symbol_count || 50, "Likit aktif parite"],
+      [summary.scope?.scan_days || 2658, "Taranan gün"],
+      [0, "Backtest hatası"],
+    ];
+    $("stats").innerHTML = cards.map(([v, l]) => '<div class="stat"><b>' + fmtInt(v) + '</b><span>' + esc(l) + '</span></div>').join("");
+    $("generated").textContent = " · Üretim: " + (summary.generated_utc || "");
+  } catch (e) { /* static fallback stats stay */ }
+}
+
+async function loadTf(tf) {
+  if (cache[tf]) return cache[tf];
+  if (tf === "all") {
+    const parts = await Promise.all(TFS.filter((t) => t !== "all").map(loadTf));
+    const rows = [].concat(...parts.map((p) => p.rows));
+    cache.all = { rows };
+    return cache.all;
+  }
+  const res = await fetch("script_v1/site/data_" + tf + ".json", { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const payload = await res.json();
+  cache[tf] = payload;
+  return payload;
+}
+
+function sortValue(row, key) {
+  const col = COL_BY_KEY[key];
+  if (!col) return null;
+  if (col.key === "strategy" || col.key === "filter") return String(row[col.idx] || "");
+  const v = row[col.idx];
+  return isNum(v) ? Number(v) : null;
+}
+
+function filteredRows() {
+  const data = cache[state.tf] ? cache[state.tf].rows : [];
+  const q = state.q.trim().toLocaleLowerCase("tr");
+  const out = [];
+  for (const row of data) {
+    if (state.minTrades && Number(row[5] || 0) < state.minTrades) continue;
+    if (state.filterMode === "base" && row[1] !== "Filtresiz") continue;
+    if (state.filterMode === "filtered" && row[1] === "Filtresiz") continue;
+    if (state.onlyPositive && !(Number(row[4]) > 0)) continue;
+    if (q && !(String(row[0]).toLocaleLowerCase("tr").includes(q) || String(row[1]).toLocaleLowerCase("tr").includes(q))) continue;
+    out.push(row);
+  }
+  const key = state.sortKey;
+  const dir = state.sortDir;
+  const col = COL_BY_KEY[key];
+  if (col) {
+    out.sort((a, b) => {
+      if (col.key === "strategy" || col.key === "filter") {
+        return String(a[col.idx] || "").localeCompare(String(b[col.idx] || ""), "tr") * dir;
+      }
+      const av = isNum(a[col.idx]) ? Number(a[col.idx]) : null;
+      const bv = isNum(b[col.idx]) ? Number(b[col.idx]) : null;
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av - bv) * dir;
+    });
+  }
+  return out;
+}
+
+function renderHead() {
+  $("headRow").innerHTML = COLS.map((c) => {
+    const active = state.sortKey === c.key;
+    const arrow = active ? (state.sortDir < 0 ? " ▼" : " ▲") : "";
+    return '<th data-key="' + c.key + '" class="' + (c.num ? "num" : "") + '" title="' + esc(c.title || c.label) + '">' + esc(c.label) + (arrow ? '<span class="arrow">' + arrow + "</span>" : "") + "</th>";
+  }).join("");
+}
+
+function cell(row, c) {
+  const v = row[c.idx];
+  if (c.key === "strategy") return '<td><div class="stname">' + esc(v) + "</div></td>";
+  if (c.key === "filter") return '<td><div class="fname">' + esc(v) + "</div></td>";
+  if (c.key === "timeframe") return '<td><span class="tf">' + esc(v) + "</span></td>";
+  if (c.key === "retAll" || c.key === "ret2026") return '<td class="num">' + fmtPct(v) + "</td>";
+  if (c.key === "winRatio" || c.key === "dayRatio" || c.key === "weekRatio" || c.key === "monthRatio") return '<td class="num">' + fmtRatio(v) + "</td>";
+  if (c.key === "winHoldH" || c.key === "holdH") return '<td class="num">' + fmtHours(v) + "</td>";
+  if (c.key === "tradesPerDay") return '<td class="num">' + fmtPerDay(v) + "</td>";
+  if (c.key === "winHoldH") return '<td class="num">' + fmtHours(v) + "</td>";
+  return '<td class="num">' + fmtInt(v) + "</td>";
+}
+
+function renderTable() {
+  const rows = filteredRows();
+  const pageSize = state.pageSize || 100;
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+  if (state.page > pages) state.page = pages;
+  const start = (state.page - 1) * pageSize;
+  const pageRows = rows.slice(start, start + pageSize);
+  renderHead();
+  const totalTf = cache[state.tf] ? cache[state.tf].rows.length : 0;
+  $("count").textContent = fmtInt(rows.length) + " satır gösteriliyor" + (state.tf === "all" ? " (tümü)" : " · " + state.tf) + " · değerlendirilen toplam " + fmtInt(state.tf === "all" ? 100192 : totalTf);
+  $("pageInfo").textContent = "Sayfa " + state.page + " / " + pages;
+  $("metaRight").textContent = "Sıralama: " + (COL_BY_KEY[state.sortKey]?.label || state.sortKey) + (state.sortDir < 0 ? " (azalan)" : " (artan)");
+  $("prev").disabled = state.page <= 1;
+  $("next").disabled = state.page >= pages;
+  const tbody = $("tbody");
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty">Bu filtrelerle satır bulunamadı.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = pageRows.map((row) => "<tr>" + COLS.map((c) => cell(row, c)).join("") + "</tr>").join("");
+}
+
+async function switchTf(tf) {
+  state.tf = tf;
+  state.page = 1;
+  renderTfTabs();
+  $("tbody").innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty"><div class="loading"></div>' + (tf === "all" ? "Tüm zaman dilimleri yükleniyor (100.192 satır)…" : TF_LABEL[tf] + " yükleniyor…") + "</td></tr>";
+  try {
+    await loadTf(tf);
+    renderTable();
+  } catch (e) {
+    $("tbody").innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty">Veriler yüklenemedi (' + esc(e.message) + '). Sayfayı HTTP sunucusu veya GitHub Pages üzerinden açın; dosyalara aşağıdaki bağlantılardan da ulaşabilirsiniz.<br><small>Örn: <code>python3 -m http.server 8765</code> → http://127.0.0.1:8765/script-v1.html</small></td></tr>';
+  }
+}
+
+function csvNum(v) {
+  if (!isNum(v)) return "";
+  let s = Number(v).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  return s.replace(".", ",");
+}
+function csvEsc(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+function downloadFilteredCsv() {
+  const rows = filteredRows();
+  if (!rows.length) return;
+  const headers = ["Kaynak", "Strateji", "Filtre", "Timeframe", "All Getiri %", "2026 Getiri %", "İşlem Sayısı", "Toplam Taranan Gün Sayısı", "Gün Başına Ort. İşlem", "Karlı/Zararlı İşlem", "Karlı İşlem Ort. Süre (saat)", "Ort İşlem Duruş Süresi (saat)", "Karlı Gün", "Karsız Gün", "Gün Oranı", "Karlı Hafta", "Karsız Hafta", "Hafta Oranı", "Karlı Ay", "Karsız Ay", "Ay Oranı"];
+  const lines = [headers.map(csvEsc).join(";")];
+  for (const r of rows) {
+    lines.push(["Script V1", r[0], r[1], r[2], csvNum(r[3]), csvNum(r[4]), r[5], r[6], csvNum(r[7]), csvNum(r[8]), csvNum(r[9]), csvNum(r[10]), r[11], r[12], csvNum(r[13]), r[14], r[15], csvNum(r[16]), r[17], r[18], csvNum(r[19])].map(csvEsc).join(";"));
+  }
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "script_v1_" + state.tf + "_filtered.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("tfTabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tf]");
+  if (b) switchTf(b.dataset.tf);
+});
+$("q").addEventListener("input", (e) => { state.q = e.target.value; state.page = 1; renderTable(); });
+$("minTrades").addEventListener("change", (e) => { state.minTrades = Number(e.target.value) || 0; state.page = 1; renderTable(); });
+$("filterMode").addEventListener("change", (e) => { state.filterMode = e.target.value; state.page = 1; renderTable(); });
+$("onlyPositive").addEventListener("change", (e) => { state.onlyPositive = e.target.checked; state.page = 1; renderTable(); });
+$("sortKey").addEventListener("change", (e) => { state.sortKey = e.target.value; state.sortDir = (e.target.value === "strategy") ? 1 : -1; state.page = 1; renderTable(); });
+$("sortDir").addEventListener("click", () => { state.sortDir *= -1; $("sortDir").textContent = state.sortDir < 0 ? "↓ Azalan" : "↑ Artan"; state.page = 1; renderTable(); });
+$("pageSize").addEventListener("change", (e) => { state.pageSize = Number(e.target.value) || 100; state.page = 1; renderTable(); });
+$("prev").addEventListener("click", () => { if (state.page > 1) { state.page -= 1; renderTable(); } });
+$("next").addEventListener("click", () => { state.page += 1; renderTable(); });
+$("downloadFiltered").addEventListener("click", downloadFilteredCsv);
+$("headRow").addEventListener("click", (e) => {
+  const th = e.target.closest("th[data-key]");
+  if (!th) return;
+  const key = th.dataset.key;
+  if (state.sortKey === key) state.sortDir *= -1;
+  else { state.sortKey = key; state.sortDir = (key === "strategy" || key === "filter") ? 1 : -1; }
+  $("sortKey").value = key;
+  $("sortDir").textContent = state.sortDir < 0 ? "↓ Azalan" : "↑ Artan";
+  state.page = 1;
+  renderTable();
+});
+
+renderTfTabs();
+renderHead();
+loadSummary();
+switchTf("1h");
+</script>
+</body>
+</html>

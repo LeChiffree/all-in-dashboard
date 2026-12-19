@@ -25,6 +25,8 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `Allinone.xlsx` | Tek sheet: `Allinone`. Tüm satırlar ve metrikler. |
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
+| `script-v1.html` | Script V1 gerçek piyasa backtest tablosu (timeframe sekmeleri, arama, min. işlem, sıralama, sayfalama, filtreli CSV). |
+| `script_v1/` | Script V1 tam veri seti (251.490 satır; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON ve `summary.json`. |
 | `start.cmd` | Yerel HTTP sunucusunu başlatır. |
 | `tools/apply_final.py` | BigPlan `pro_data.json`, Indikator `agg/*.bin` ve Book Signal `dashboard_data.json` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
 | `tools/auto_chosen.py` | Kural tabanlı Chosen seçimini `AUTO_CHOSEN` bloğuna yazar. |
@@ -142,7 +144,7 @@ python tools/apply_v4_cost_v2.py
 
 ## Script V1 — Gerçek Piyasa Backtesti (Ayrı Veri Seti)
 
-`script_v1/` dizini, `script_v1` reposundaki **498 strateji × 101 varyant (Filtresiz + 100 filtre) × 5 zaman dilimi = 251.490 satır** gerçek Binance USD-M Futures backtest sonucunu bu depodaki `allinone` sütun şemasıyla içerir:
+`script_v1/` dizini, `script_v1` reposundaki **498 strateji × 101 varyant (Filtresiz + 100 filtre) × 5 zaman dilimi = 251.490 satır** gerçek Binance USD-M Futures backtest sonucunu bu depodaki `allinone` sütun şemasıyla içerir. Tablo **`script-v1.html`** sayfasında görüntülenir (ana sayfadaki **Script V1** sekmesi/menü bağlantısı). Sayfa, değerlendirilmiş 100.192 satırı timeframe bazlı `script_v1/site/data_<tf>.json` dosyalarından yükler; tam grid indirilebilir dosyalarda durur:
 
 | Dosya | Açıklama |
 |---|---|

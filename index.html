@@ -81,6 +81,15 @@
   }
   .top-tabs button:hover { color: var(--foreground); }
   .top-tabs button.active { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px var(--border); }
+  .top-tabs a.top-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: calc(var(--radius) - 1px);
+    color: var(--foreground); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    border-left: 1px solid var(--border); margin-left: 2px; padding-left: 14px;
+  }
+  .top-tabs a.top-link:hover { background: var(--accent); color: var(--accent-foreground); }
+  .top-tabs a.top-link .badge { background: var(--secondary); color: var(--secondary-foreground); }
   .top-tabs .badge {
     background: var(--secondary); color: var(--secondary-foreground);
     border-radius: 999px; padding: 1px 8px;
@@ -291,10 +300,11 @@
     <div class="eyebrow">ALLINONE · SEÇİM + FİLTRE</div>
     <h1>Tüm Backtest Stratejileri</h1>
     <p class="sub">
-      BigPlan · Book Signal · Paper ML · Indikator Akademi · V4 Short —
+      BigPlan · Book Signal · Paper ML · İndikator Akademi · V4 Short —
       strateji, filtre ve timeframe bazında tek tabloda. Getiri sütunları
       işlem başına ortalama net getiridir. Satırlardaki <b>+</b> ile Chosen
       listesine ekle; başlıklardan sırala, filtre satırından min/max uygula.
+      <a href="script-v1.html" style="color:#b9ccff;font-weight:600">Script V1 tablosu (251.490 satır) →</a>
     </p>
   </header>
 
@@ -788,7 +798,8 @@ function renderTabs() {
   $("topTabs").innerHTML = tabs.map((tab) => (
     '<button type="button" data-view="' + tab.key + '" class="' + (state.view === tab.key ? "active" : "") + '">' +
     tab.label + '<span class="badge">' + fmtInt(tab.count) + "</span></button>"
-  )).join("");
+  )).join("") +
+    '<a class="top-link" href="script-v1.html" title="Script V1 gerçek piyasa backtest tablosu (100.192 değerlendirilmiş satır)">Script V1<span class="badge">251.490</span></a>';
 }
 
 function setView(view) {

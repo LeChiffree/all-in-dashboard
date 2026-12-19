@@ -305,6 +305,7 @@
       işlem başına ortalama net getiridir. Satırlardaki <b>+</b> ile Chosen
       listesine ekle; başlıklardan sırala, filtre satırından min/max uygula.
       <a href="script-v1.html" style="color:#b9ccff;font-weight:600">Script V1 tablosu (201.192 satır) →</a>
+      <a href="v1crypto-chosen.html" style="color:#b9ccff;font-weight:600;margin-left:8px">V1Crypto Chosen (358) →</a>
     </p>
   </header>
 
@@ -799,7 +800,8 @@ function renderTabs() {
     '<button type="button" data-view="' + tab.key + '" class="' + (state.view === tab.key ? "active" : "") + '">' +
     tab.label + '<span class="badge">' + fmtInt(tab.count) + "</span></button>"
   )).join("") +
-    '<a class="top-link" href="script-v1.html" title="Script V1 gerçek piyasa backtest tablosu (99.788 değerlendirilmiş satır; HTF sinyal + 1m takip)">Script V1<span class="badge">201.192</span></a>';
+    '<a class="top-link" href="script-v1.html" title="Script V1 gerçek piyasa backtest tablosu (99.788 değerlendirilmiş satır; HTF sinyal + 1m takip)">Script V1<span class="badge">201.192</span></a>' +
+    '<a class="top-link" href="v1crypto-chosen.html" title="V1Crypto Chosen — koşulları sağlayan tekil strateji × timeframe (en iyi filtre)">V1Crypto Chosen<span class="badge">358</span></a>';
 }
 
 function setView(view) {

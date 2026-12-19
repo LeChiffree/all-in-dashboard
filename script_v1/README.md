@@ -9,6 +9,8 @@ Sinyaller, filtreler ve çıkış/ters sinyaller kapanmış HTF mumlarında değ
 girişten sonra işlem takibi (stop, trailing, çıkış yürütmesi) **1m mumları** üzerinden
 yapılır. Bu dizindeki veri seti all-in-dashboard ana şemasıyla birebir aynı sütunları
 kullanır (`source = "Script V1"`); site tablosu `../script-v1.html` sayfasındadır.
+Koşullu seçki (`retAll > %0,7`, `150 < işlem < 50.000`, `holdH <= 320 saat`) ve her
+strateji × timeframe için en iyi filtre listesi `../v1crypto-chosen.html` sayfasındadır.
 
 ## Dosyalar
 

@@ -26,7 +26,9 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
 | `script-v1.html` | Script V1 gerçek piyasa backtest tablosu (timeframe sekmeleri, arama, min. işlem, sıralama, sayfalama, filtreli CSV). |
-| `script_v1/` | Script V1 tam veri seti (201.192 satır; HTF sinyali + 1m işlem takibi; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON ve `summary.json`. |
+| `v1crypto-chosen.html` | V1Crypto Chosen: `retAll > %0,7`, `150 < işlem < 50.000`, `holdH <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için en iyi filtre seçilmiş 358 kombinasyonluk tekil liste. |
+| `script_v1/` | Script V1 tam veri seti (201.192 satır; HTF sinyali + 1m işlem takibi; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON, `v1crypto_chosen.json` ve `summary.json`. |
+| `tools/build_v1crypto_chosen.py` | V1Crypto Chosen JSON'unu `script_v1/allinone_script_v1.parquet` üzerinden üretir (strateji × timeframe başına en iyi filtre). |
 | `start.cmd` | Yerel HTTP sunucusunu başlatır. |
 | `tools/apply_final.py` | BigPlan `pro_data.json`, Indikator `agg/*.bin` ve Book Signal `dashboard_data.json` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
 | `tools/auto_chosen.py` | Kural tabanlı Chosen seçimini `AUTO_CHOSEN` bloğuna yazar. |
@@ -36,6 +38,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 
 - **Menülü uygulama (`menu.html`):** kaynak → strateji → timeframe adımlarıyla ilgili filtreleri listeler ve All getiriye göre sıralar.
 - **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar.
+- **V1Crypto Chosen (`v1crypto-chosen.html`):** Script V1 sonuçlarında `All Getiri > %0,7`, `150 < işlem < 50.000`, `ort. süre <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için seçilen en iyi filtreyi gösterir (358 tekil kombinasyon). Ana dashboard üst sekmelerindeki **V1Crypto Chosen** bağlantısıyla açılır.
 - **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları.
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
   İlk açılışta `chosen.json` içindeki 112 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.

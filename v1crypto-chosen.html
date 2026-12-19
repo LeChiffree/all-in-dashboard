@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V1Crypto Chosen — Seçili Strateji × Timeframe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090b;--fg:#fafafa;--card:#0c0c0f;--muted:#a1a1aa;--border:#27272a;
+    --accent:#5b8cff;--pos:#34d399;--neg:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:#b9ccff;text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:1680px;margin:0 auto;padding:28px 22px 56px}
+  .eyebrow{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  h1{margin:12px 0 6px;font-size:clamp(25px,3vw,35px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+  .sub{margin:0;color:var(--muted);font-size:14px;max-width:1080px;line-height:1.6}.sub b{color:var(--fg)}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .nav a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:9px;padding:7px 12px;font-size:13px;color:#d4d4d8;background:var(--card)}
+  .nav a:hover{background:#18181b;text-decoration:none}
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:20px 0 14px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 15px;min-height:76px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
+  .stat b{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11px;color:var(--muted);font-weight:500}
+  .note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 15px;color:#c7c7d1;font-size:12.5px;line-height:1.55;margin:0 0 14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+  .toolbar input[type=search]{height:38px;border:1px solid var(--border);background:#111114;color:var(--fg);border-radius:9px;padding:0 11px;font:inherit;font-size:13px;outline:none;min-width:260px;flex:1 1 260px;max-width:460px}
+  .toolbar input[type=search]:focus{border-color:var(--accent)}
+  .toolbar button{height:38px;border:1px solid var(--border);background:#18181b;color:var(--fg);border-radius:9px;padding:0 13px;font:inherit;font-size:13px;cursor:pointer}
+  .toolbar button:hover{background:#27272a}
+  .tabs{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--border);background:#18181b;border-radius:12px;margin:0 0 10px}
+  .tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:500;padding:7px 13px;border-radius:8px;cursor:pointer}
+  .tabs button.active{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 0 1px var(--border)}
+  .tabs button:hover{color:var(--fg)}
+  .tabs button .n{font-size:11px;color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+  .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:8px 2px}
+  .table-wrap{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:74vh;background:var(--card)}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px;font-size:12.5px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;vertical-align:middle}
+  thead th{position:sticky;top:0;z-index:2;background:#111114;color:#d4d4d8;font-weight:600;font-size:11.5px;cursor:pointer;user-select:none}
+  thead th:hover{color:#fff}
+  thead th .arrow{font-size:9px;color:var(--accent);margin-left:3px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:11.5px}
+  tbody tr:hover{background:#121216}
+  .stname{max-width:310px;white-space:normal;font-weight:600;color:#f4f4f5;line-height:1.35}
+  .fname{max-width:300px;white-space:normal;color:#c7c7d1;line-height:1.35}
+  .tie{display:block;color:#71717a;font-size:10.5px;margin-top:2px}
+  .tf{display:inline-block;border:1px solid var(--border);background:#18181b;border-radius:6px;padding:1px 7px;font-size:11px;color:#e4e4e7;font-family:var(--mono)}
+  .pos{color:var(--pos)}.neg{color:var(--neg)}.dim{color:#71717a}
+  .empty{padding:42px 20px;text-align:center;color:var(--muted)}
+  .loading{width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .resources{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .resources a{display:inline-flex;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:8px 11px;font-size:12.5px}
+  footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.6;border-top:1px solid var(--border);padding-top:14px}
+  @media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:20px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ALL-IN DASHBOARD · V1CRYPTO CHOSEN</div>
+    <h1>V1Crypto Chosen</h1>
+    <p class="sub">
+      Script V1 (v1crypto) gerçek piyasa sonuçlarında <b>All Getiri &gt; %0,7</b>, <b>150 &lt; işlem &lt; 50.000</b> ve
+      <b>Ort. İşlem Duruş Süresi &lt;= 320 saat</b> koşullarını sağlayan havuzdan, her <b>strateji × timeframe</b> için
+      en iyi filtre varyantı seçilmiş tekil listedir. Sinyaller HTF kapanmış mumlarında; giriş sonrası işlem takibi,
+      stop/trailing ve çıkış yürütmesi 1m mumlarıyla yapılır.
+    </p>
+    <nav class="nav">
+      <a href="./">← Ana dashboard</a>
+      <a href="script-v1.html">Script V1 tablosu</a>
+      <a href="menu.html">Filtre seçici</a>
+      <a href="picker.html">Chosen picker</a>
+      <a href="chosen-1m.html">Chosen 1m</a>
+      <a href="https://github.com/LeChiffree/script_v1" target="_blank" rel="noopener">script_v1 reposu ↗</a>
+    </nav>
+  </header>
+
+  <section class="stats" id="stats">
+    <div class="stat"><b>358</b><span>Seçili kombinasyon</span></div>
+    <div class="stat"><b>217</b><span>Farklı strateji</span></div>
+    <div class="stat"><b>189</b><span>1d kombinasyon</span></div>
+    <div class="stat"><b>110</b><span>4h kombinasyon</span></div>
+    <div class="stat"><b>36</b><span>1h kombinasyon</span></div>
+    <div class="stat"><b>23</b><span>15m kombinasyon</span></div>
+  </section>
+
+  <div class="note" id="scopeNote">
+    <b>Seçim kuralı:</b> Her strateji × timeframe için havuzdaki en yüksek <b>All Getiri %</b> seçilir; eşitlikte sırasıyla daha çok işlem,
+    daha yüksek Karlı/Zararlı, daha düşük süre ve daha düşük filtre ID'si kullanılır.
+    <span id="poolNote">6.549 uygun satırdan 216 çiftte birden fazla filtre vardı; 27 çiftte F026 ile F028 birebir eşit olduğu için F026 seçildi.</span>
+  </div>
+
+  <div class="tabs" id="tfTabs" role="tablist" aria-label="Timeframe"></div>
+
+  <section class="toolbar" aria-label="Tablo filtreleri">
+    <input id="q" type="search" placeholder="Strateji veya filtre ara... (örn. S02, RSI, Choppiness)" autocomplete="off">
+    <select id="sortKey" aria-label="Sıralama" style="height:38px;border:1px solid var(--border);background:#111114;color:var(--fg);border-radius:9px;padding:0 11px;font:inherit;font-size:13px">
+      <option value="rank">Varsayılan sıra (All Getiri %)</option>
+      <option value="strategy">Strateji</option>
+      <option value="retAll">All Getiri %</option>
+      <option value="ret2026">2026 Getiri %</option>
+      <option value="trades">İşlem Sayısı</option>
+      <option value="holdH">Ort. Süre (saat)</option>
+      <option value="eligible_filters">Uygun Filtre Sayısı</option>
+      <option value="winRatio">Karlı/Zararlı</option>
+    </select>
+    <button id="sortDir" type="button" title="Sıralama yönünü çevir">↑ Varsayılan</button>
+    <button id="downloadCsv" type="button">Filtreli CSV indir</button>
+  </section>
+
+  <div class="meta">
+    <span id="count">Yükleniyor…</span>
+    <span id="generated"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="tbl">
+      <thead><tr id="headRow"></tr></thead>
+      <tbody id="tbody"><tr><td colspan="10" class="empty"><div class="loading"></div>V1Crypto Chosen listesi yükleniyor…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="resources">
+    <a href="script_v1/site/v1crypto_chosen.json" target="_blank" rel="noopener">v1crypto_chosen.json</a>
+    <a href="script_v1/allinone_script_v1.parquet" download>Tam Script V1 Parquet ↓</a>
+    <a href="script-v1.html">Script V1 tam tablo →</a>
+  </div>
+
+  <footer>
+    Kaynak: <code>results/real_backtest/allinone_script_v1.parquet</code> (değerlendirilmiş satırlar; Script V1 HTF sinyal + 1m işlem takibi).
+    Değerler araştırma/backtest amaçlıdır, yatırım tavsiyesi değildir; in-sample seçim yanlılığı içerir.
+    <span id="generatedFooter"></span>
+  </footer>
+</div>
+
+<script>
+const TFS = ["all", "1d", "4h", "1h", "15m"];
+const TF_LABEL = { all: "Tümü", "1d": "1d", "4h": "4h", "1h": "1h", "15m": "15m" };
+const TF_ORDER = { "1d": 0, "4h": 1, "1h": 2, "15m": 3 };
+const COLS = [
+  { key: "rank", label: "#", num: true, title: "Genel sıra (All Getiri % azalan)" },
+  { key: "strategy", label: "Strateji", title: "Strateji (ID — ad)" },
+  { key: "timeframe", label: "TF", title: "Timeframe" },
+  { key: "filter", label: "Seçilen Filtre", title: "Bu strateji × timeframe için havuzdaki en iyi filtre" },
+  { key: "eligible_filters", label: "Uygun Filtre", num: true, title: "Havuzdaki koşulları sağlayan filtre varyantı sayısı" },
+  { key: "retAll", label: "All Getiri %", num: true, title: "İşlem başına ortalama net getiri" },
+  { key: "ret2026", label: "2026 Getiri %", num: true, title: "2026 girişli işlemlerin ortalaması" },
+  { key: "trades", label: "İşlem", num: true, title: "Toplam işlem sayısı" },
+  { key: "holdH", label: "Ort. Süre (saat)", num: true, title: "Ort. işlem duruş süresi (saat)" },
+  { key: "winRatio", label: "Karlı/Zararlı", num: true, title: "Kazanan/kaybeden işlem oranı" },
+];
+const COL_BY_KEY = Object.fromEntries(COLS.map((c) => [c.key, c]));
+const state = { tf: "all", q: "", sortKey: "rank", sortDir: 1 };
+let payload = null;
+let rows = [];
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isNum = (v) => v != null && v !== "" && Number.isFinite(Number(v));
+const fmtInt = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 0 }) : "—";
+const fmtPct = (v) => {
+  if (!isNum(v)) return "—";
+  const n = Number(v);
+  return '<span class="' + (n > 0 ? "pos" : n < 0 ? "neg" : "") + '">' + (n > 0 ? "+" : "") +
+    n.toLocaleString("tr-TR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + "%</span>";
+};
+const fmtRatio = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 4 }) + "x" : "—";
+const fmtHours = (v) => isNum(v) ? Number(v).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " sa" : "—";
+
+function renderStats() {
+  if (!payload) return;
+  const s = payload.summary;
+  const cards = [
+    [s.combinations, "Seçili kombinasyon"],
+    [s.unique_strategies, "Farklı strateji"],
+    [s.by_timeframe["1d"] || 0, "1d kombinasyon"],
+    [s.by_timeframe["4h"] || 0, "4h kombinasyon"],
+    [s.by_timeframe["1h"] || 0, "1h kombinasyon"],
+    [s.by_timeframe["15m"] || 0, "15m kombinasyon"],
+  ];
+  $("stats").innerHTML = cards.map(([v, l]) => '<div class="stat"><b>' + fmtInt(v) + '</b><span>' + esc(l) + '</span></div>').join("");
+  $("generated").textContent = "Üretim: " + (payload.generated_utc || "");
+  $("generatedFooter").textContent = payload.generated_utc ? " · Liste üretimi: " + payload.generated_utc : "";
+}
+
+function renderTfTabs() {
+  $("tfTabs").innerHTML = TFS.map((tf) => {
+    let n = rows.length;
+    if (tf !== "all") n = rows.filter((r) => r.timeframe === tf).length;
+    return '<button type="button" role="tab" data-tf="' + tf + '" class="' + (state.tf === tf ? "active" : "") + '" aria-selected="' + (state.tf === tf) + '">' +
+      TF_LABEL[tf] + '<span class="n">' + fmtInt(n) + '</span></button>';
+  }).join("");
+}
+
+function filteredRows() {
+  const q = state.q.trim().toLocaleLowerCase("tr");
+  let out = rows.filter((r) => {
+    if (state.tf !== "all" && r.timeframe !== state.tf) return false;
+    if (q && !(String(r.strategy).toLocaleLowerCase("tr").includes(q) || String(r.filter).toLocaleLowerCase("tr").includes(q) || String(r.strategy_id).toLocaleLowerCase("tr").includes(q) || String(r.filter_id).toLocaleLowerCase("tr").includes(q))) return false;
+    return true;
+  });
+  const key = state.sortKey;
+  const dir = state.sortDir;
+  const isStr = key === "strategy" || key === "filter" || key === "timeframe";
+  out = out.slice().sort((a, b) => {
+    if (key === "rank") return (Number(a.rank) - Number(b.rank)) * dir;
+    if (key === "timeframe") {
+      const av = TF_ORDER[a.timeframe] ?? 99, bv = TF_ORDER[b.timeframe] ?? 99;
+      return (av - bv) * dir || (Number(a.rank) - Number(b.rank));
+    }
+    let av = isStr ? String(a[key] || "") : (isNum(a[key]) ? Number(a[key]) : null);
+    let bv = isStr ? String(b[key] || "") : (isNum(b[key]) ? Number(b[key]) : null);
+    if (av == null && bv == null) return Number(a.rank) - Number(b.rank);
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    if (isStr) return String(av).localeCompare(String(bv), "tr") * dir;
+    return (av - bv) * dir || (Number(a.rank) - Number(b.rank));
+  });
+  return out;
+}
+
+function renderHead() {
+  $("headRow").innerHTML = COLS.map((c) => {
+    const active = state.sortKey === c.key;
+    const arrow = active ? (state.sortDir < 0 ? " ▼" : " ▲") : "";
+    return '<th data-key="' + c.key + '" class="' + (c.num ? "num" : "") + '" title="' + esc(c.title) + '">' + esc(c.label) + (arrow ? '<span class="arrow">' + arrow + '</span>' : "") + "</th>";
+  }).join("");
+}
+
+function cell(row, col) {
+  if (col.key === "rank") return '<td class="num">' + fmtInt(row.rank) + "</td>";
+  if (col.key === "strategy") return '<td><div class="stname">' + esc(row.strategy) + "</div></td>";
+  if (col.key === "timeframe") return '<td><span class="tf">' + esc(row.timeframe) + "</span></td>";
+  if (col.key === "filter") {
+    let extra = "";
+    if (Array.isArray(row.tied_filters) && row.tied_filters.length > 1) {
+      extra = '<span class="tie">Eşit sonuç: ' + esc(row.tied_filters.join(" = ")) + " → " + esc(row.filter_id) + " seçildi</span>";
+    }
+    return '<td><div class="fname">' + esc(row.filter) + extra + "</div></td>";
+  }
+  if (col.key === "eligible_filters") return '<td class="num">' + fmtInt(row.eligible_filters) + "</td>";
+  if (col.key === "retAll" || col.key === "ret2026") return '<td class="num">' + fmtPct(row[col.key]) + "</td>";
+  if (col.key === "trades") return '<td class="num">' + fmtInt(row.trades) + "</td>";
+  if (col.key === "holdH") return '<td class="num">' + fmtHours(row.holdH) + "</td>";
+  if (col.key === "winRatio") return '<td class="num">' + fmtRatio(row.winRatio) + "</td>";
+  return "<td>" + esc(row[col.key]) + "</td>";
+}
+
+function renderTable() {
+  const data = filteredRows();
+  $("count").textContent = fmtInt(data.length) + " / " + fmtInt(rows.length) + " kombinasyon" + (state.tf === "all" ? "" : " · " + state.tf);
+  renderHead();
+  if (!data.length) {
+    $("tbody").innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty">Bu filtrelerle kombinasyon bulunamadı.</td></tr>';
+    return;
+  }
+  $("tbody").innerHTML = data.map((row) => "<tr>" + COLS.map((c) => cell(row, c)).join("") + "</tr>").join("");
+}
+
+function csvNum(v, decimals = 4) {
+  if (!isNum(v)) return "";
+  let s = Number(v).toFixed(decimals).replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  return s.replace(".", ",");
+}
+function csvEsc(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+function downloadCsv() {
+  const data = filteredRows();
+  if (!data.length) return;
+  const headers = ["Sira", "Strateji_ID", "Strateji", "Timeframe", "Secilen_Filtre_ID", "Secilen_Filtre", "Uygun_Filtre_Sayisi", "All_Getiri_%", "2026_Getiri_%", "Islem_Sayisi", "Ort_Sure_Saat", "Karli_Zararli", "Esit_Filtreler"];
+  const lines = [headers.map(csvEsc).join(";")];
+  for (const r of data) {
+    lines.push([r.rank, r.strategy_id, r.strategy, r.timeframe, r.filter_id, r.filter, r.eligible_filters,
+      csvNum(r.retAll), csvNum(r.ret2026), r.trades, csvNum(r.holdH, 2), csvNum(r.winRatio),
+      Array.isArray(r.tied_filters) ? r.tied_filters.join(",") : ""].map(csvEsc).join(";"));
+  }
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "v1crypto_chosen_" + state.tf + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function onSortChange() {
+  $("sortDir").textContent = state.sortDir < 0 ? "↓ Azalan" : "↑ Artan";
+}
+function setSort(key) {
+  if (state.sortKey === key) state.sortDir *= -1;
+  else {
+    state.sortKey = key;
+    state.sortDir = (key === "rank" || key === "strategy" || key === "timeframe" || key === "holdH" || key === "eligible_filters") ? 1 : -1;
+  }
+  $("sortKey").value = key;
+  onSortChange();
+  renderTable();
+}
+
+$("tfTabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tf]");
+  if (!b) return;
+  state.tf = b.dataset.tf;
+  renderTfTabs();
+  renderTable();
+});
+$("q").addEventListener("input", (e) => { state.q = e.target.value; renderTable(); });
+$("sortKey").addEventListener("change", (e) => setSort(e.target.value));
+$("sortDir").addEventListener("click", () => setSort(state.sortKey));
+$("downloadCsv").addEventListener("click", downloadCsv);
+$("headRow").addEventListener("click", (e) => {
+  const th = e.target.closest("th[data-key]");
+  if (th) setSort(th.dataset.key);
+});
+
+async function init() {
+  renderTfTabs();
+  renderHead();
+  try {
+    const res = await fetch("script_v1/site/v1crypto_chosen.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    payload = await res.json();
+    rows = payload.rows || [];
+    renderStats();
+    renderTfTabs();
+    renderTable();
+  } catch (e) {
+    $("tbody").innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty">Veri yüklenemedi (' + esc(e.message) + '). Sayfayı yerel HTTP sunucusu veya GitHub Pages üzerinden açın.<br><small>Örn: <code>python3 -m http.server 8765</code> → http://127.0.0.1:8765/v1crypto-chosen.html</small></td></tr>';
+  }
+}
+init();
+</script>
+</body>
+</html>

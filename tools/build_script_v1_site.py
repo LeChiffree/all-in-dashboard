@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "script_v1" / "allinone_script_v1.parquet"
 OUT = ROOT / "script_v1" / "site"
-TFS = ["1d", "4h", "1h", "15m", "1m"]
+TFS = ["1d", "4h", "1h", "15m"]
 # compact column order consumed by script-v1.html
 FIELDS = [
     "retAll", "ret2026", "trades", "scanDays", "tradesPerDay", "winRatio",
@@ -40,6 +40,9 @@ def clean(v):
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    for stale in OUT.glob("data_*.json"):
+        if stale.stem.replace("data_", "") not in TFS:
+            stale.unlink()
     df = pd.read_parquet(DATA)
     ev = df[~df["detail"].str.contains("not_run:", regex=False)].copy()
     manifest = {"timeframes": {}, "total_evaluated_rows": int(len(ev)), "fields": FIELDS}

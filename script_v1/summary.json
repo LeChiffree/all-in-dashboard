@@ -1,13 +1,12 @@
 {
   "source": "Script V1",
-  "generated_utc": "2026-12-18T21:40:39Z",
-  "row_count": 251490,
-  "evaluated_rows": 100192,
-  "not_evaluated_rows": 151298,
+  "generated_utc": "2026-12-19T08:49:04Z",
+  "row_count": 201192,
+  "evaluated_rows": 99788,
+  "not_evaluated_rows": 101404,
   "counts_by_status": {
-    "evaluated": 100192,
-    "not_run_missing_features": 126755,
-    "not_run_1m_scope": 24543,
+    "evaluated": 99788,
+    "not_run_missing_features": 101404,
     "not_run_other": 0
   },
   "catalog": {
@@ -20,25 +19,19 @@
       "1d",
       "4h",
       "1h",
-      "15m",
-      "1m"
+      "15m"
     ],
     "variants_per_strategy_timeframe": 101
   },
   "scope": {
-    "major_timeframes_all_native_strategies": [
+    "signal_timeframes": [
       "1d",
       "4h",
       "1h",
       "15m"
     ],
-    "one_m_timeframes_native_strategies": [
-      "MS26",
-      "MS29",
-      "MS35",
-      "MS36"
-    ],
-    "one_m_note": "1m full-history evaluation restricted to strategies whose catalog timeframes include 1m (data has 727.8M rows).",
+    "execution_timeframe": "1m",
+    "execution_note": "Signals, filters, exit/reverse triggers are evaluated on closed HTF bars; entries/exits execute on next HTF open mapped to the first 1m bar open; stops/trailing are tracked on every 1m candle (stop-first, gap-aware at 1m open); bars/hold hours and daily P/L use 1m exit timestamps.",
     "feature_note": "Strategies requiring external feature columns cannot be evaluated with OHLCV-only data and are stored as not_run with null metrics.",
     "scan_days": 2658,
     "window_start": "2019-09-08",
@@ -48,7 +41,7 @@
     "symbols_evaluated": 50,
     "universe": {
       "label": "top50_active_liquidity_90d",
-      "note": "517 aktif USDT-M perpetual içinden 2026-09-18..2026-12-17 90 günlük quote_volume sıralamasına göre ilk 50 parite; toplam hacmin ~%87,7'si.",
+      "note": "517 aktif USDT-M perpetual içinden 2026-09-18..2026-12-17 90 günlük quote_volume sıralamasına göre ilk 50 parite; toplam hacmin ~%87,7'si. HTF sinyalleri 1d/4h/1h/15m; giriş sonrası işlem takibi/stop/çıkış yürütmesi 1m mumlarıyla.",
       "symbol_count": 50,
       "symbols": [
         "BTCUSDT",
@@ -107,8 +100,8 @@
       "fee_bps_per_side": 4.5,
       "slippage_bps_per_side": 2.0
     },
-    "execution_model": "signal at closed bar i close; entry/exit next bar open; stop-first intrabar; one position per symbol; raw-signal reverse exits; max_wins_per_day supported",
-    "filters": "base + each of 100 filters applied individually; bias-aware entry gating (long/short/neutral); missing external features fail closed",
+    "execution_model": "HTF closed-bar entry/exit/reverse signals and filters; entries at first 1m bar open of next HTF bar; stops/trailing tracked on every 1m bar high/low (stop-first, gap-aware at 1m open); HTF exit signals execute at next 1m open; time stop at close of Nth HTF bar; bars/hold hours from 1m; max_wins_per_day uses 1m exit UTC day",
+    "filters": "base + each of 100 filters applied individually; bias-aware entry gating on HTF signals; missing external features fail closed",
     "data_stats": {
       "1d": {
         "tf": "1d",
@@ -120,6 +113,7 @@
         "dropped_cutoff": 50,
         "dropped_before_window": 0,
         "dropped_zero_volume_or_invalid": 0,
+        "execution_1m_rows": 104607664,
         "errors": 0,
         "first_open_ms": 1567900800000,
         "first_open_ms_iso": "2019-09-08T00:00:00+00:00",
@@ -136,6 +130,7 @@
         "dropped_cutoff": 250,
         "dropped_before_window": 0,
         "dropped_zero_volume_or_invalid": 0,
+        "execution_1m_rows": 104607664,
         "errors": 0,
         "first_open_ms": 1567958400000,
         "first_open_ms_iso": "2019-09-08T16:00:00+00:00",
@@ -152,6 +147,7 @@
         "dropped_cutoff": 950,
         "dropped_before_window": 0,
         "dropped_zero_volume_or_invalid": 36,
+        "execution_1m_rows": 104607664,
         "errors": 0,
         "first_open_ms": 1567962000000,
         "first_open_ms_iso": "2019-09-08T17:00:00+00:00",
@@ -168,28 +164,24 @@
         "dropped_cutoff": 3650,
         "dropped_before_window": 0,
         "dropped_zero_volume_or_invalid": 290,
+        "execution_1m_rows": 104607664,
         "errors": 0,
         "first_open_ms": 1567964700000,
         "first_open_ms_iso": "2019-09-08T17:45:00+00:00",
         "last_open_ms": 1797551100000,
         "last_open_ms_iso": "2026-12-17T23:45:00+00:00"
-      },
-      "1m": {
-        "tf": "1m",
-        "symbols_requested": 50,
-        "symbols_used": 50,
-        "symbols_skipped_short": 0,
-        "rows_read": 104820899,
-        "rows_kept": 104607664,
-        "dropped_cutoff": 54696,
-        "dropped_before_window": 0,
-        "dropped_zero_volume_or_invalid": 158539,
-        "errors": 0,
-        "first_open_ms": 1567965420000,
-        "first_open_ms_iso": "2019-09-08T17:57:00+00:00",
-        "last_open_ms": 1797551940000,
-        "last_open_ms_iso": "2026-12-17T23:59:00+00:00"
       }
+    },
+    "execution_1m": {
+      "symbols": 50,
+      "rows_read": 104820899,
+      "rows_kept": 104607664,
+      "dropped_cutoff": 54696,
+      "dropped_before_window": 0,
+      "dropped_zero_volume_or_invalid": 158539,
+      "errors": [],
+      "elapsed_sec": 60.77,
+      "generated_utc": "2026-12-19T08:25:18Z"
     }
   },
   "per_timeframe_evaluated": {
@@ -206,17 +198,12 @@
     "1h": {
       "evaluated_rows": 24947,
       "rows_with_trades": 21145,
-      "total_trades": 996631213
+      "total_trades": 996631231
     },
     "15m": {
       "evaluated_rows": 24947,
       "rows_with_trades": 21128,
-      "total_trades": 3867202261
-    },
-    "1m": {
-      "evaluated_rows": 404,
-      "rows_with_trades": 350,
-      "total_trades": 565842480
+      "total_trades": 3867204376
     }
   },
   "top_rows_min_100_trades": [
@@ -228,7 +215,7 @@
       "ret2026": 19.3711,
       "trades": 519,
       "winRatio": 0.2752,
-      "holdH": 586.68,
+      "holdH": 595.06,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F018"
     },
     {
@@ -239,7 +226,7 @@
       "ret2026": 16.9711,
       "trades": 586,
       "winRatio": 0.308,
-      "holdH": 629.57,
+      "holdH": 637.64,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F088"
     },
     {
@@ -250,7 +237,7 @@
       "ret2026": 9.919,
       "trades": 274,
       "winRatio": 0.4973,
-      "holdH": 870.48,
+      "holdH": 877.03,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F039"
     },
     {
@@ -261,7 +248,7 @@
       "ret2026": 14.0472,
       "trades": 595,
       "winRatio": 0.302,
-      "holdH": 637.96,
+      "holdH": 645.8,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F051"
     },
     {
@@ -272,7 +259,7 @@
       "ret2026": 44.6426,
       "trades": 337,
       "winRatio": 0.2814,
-      "holdH": 229.97,
+      "holdH": 231.26,
       "detail": "script_v1/catalog/strategies_v1.json → S02 · 4h · F018"
     },
     {
@@ -283,7 +270,7 @@
       "ret2026": 17.7914,
       "trades": 111,
       "winRatio": 0.5205,
-      "holdH": 742.7,
+      "holdH": 752.32,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F087"
     },
     {
@@ -294,19 +281,8 @@
       "ret2026": 5.0578,
       "trades": 324,
       "winRatio": 0.3171,
-      "holdH": 1426.67,
+      "holdH": 1426.49,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F032"
-    },
-    {
-      "strategy": "S19 — GTAA / Faber 10-Aylık SMA Zamanlama",
-      "filter": "F026 — ATR% 0.5–5 Arası (İşlem Yapılabilir Volatilite)",
-      "timeframe": "1d",
-      "retAll": 15.1268,
-      "ret2026": 4.4468,
-      "trades": 244,
-      "winRatio": 0.2979,
-      "holdH": 1063.38,
-      "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F026"
     },
     {
       "strategy": "S19 — GTAA / Faber 10-Aylık SMA Zamanlama",
@@ -316,8 +292,19 @@
       "ret2026": 4.4468,
       "trades": 244,
       "winRatio": 0.2979,
-      "holdH": 1063.38,
+      "holdH": 1063.33,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F028"
+    },
+    {
+      "strategy": "S19 — GTAA / Faber 10-Aylık SMA Zamanlama",
+      "filter": "F026 — ATR% 0.5–5 Arası (İşlem Yapılabilir Volatilite)",
+      "timeframe": "1d",
+      "retAll": 15.1268,
+      "ret2026": 4.4468,
+      "trades": 244,
+      "winRatio": 0.2979,
+      "holdH": 1063.33,
+      "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F026"
     },
     {
       "strategy": "S05 — Turtle System 2 (55/20 Kırılım + 2N Stop)",
@@ -327,7 +314,7 @@
       "ret2026": 14.6265,
       "trades": 840,
       "winRatio": 0.5245,
-      "holdH": 844.26,
+      "holdH": 850.2,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F079"
     },
     {
@@ -338,7 +325,7 @@
       "ret2026": 7.1425,
       "trades": 389,
       "winRatio": 0.301,
-      "holdH": 1341.41,
+      "holdH": 1341.14,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F068"
     },
     {
@@ -349,7 +336,7 @@
       "ret2026": 12.842,
       "trades": 896,
       "winRatio": 0.42,
-      "holdH": 721.5,
+      "holdH": 728.64,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F060"
     },
     {
@@ -360,7 +347,7 @@
       "ret2026": 10.93,
       "trades": 339,
       "winRatio": 0.2602,
-      "holdH": 1120.64,
+      "holdH": 1120.48,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F044"
     },
     {
@@ -371,7 +358,7 @@
       "ret2026": 11.8431,
       "trades": 903,
       "winRatio": 0.4176,
-      "holdH": 717.55,
+      "holdH": 724.8,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F075"
     },
     {
@@ -382,7 +369,7 @@
       "ret2026": 0.8193,
       "trades": 336,
       "winRatio": 0.3228,
-      "holdH": 1482.0,
+      "holdH": 1481.81,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F018"
     },
     {
@@ -393,7 +380,7 @@
       "ret2026": 16.4184,
       "trades": 636,
       "winRatio": 0.3648,
-      "holdH": 705.09,
+      "holdH": 711.9,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F030"
     },
     {
@@ -404,7 +391,7 @@
       "ret2026": 7.1695,
       "trades": 473,
       "winRatio": 0.2715,
-      "holdH": 1176.36,
+      "holdH": 1176.18,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F025"
     },
     {
@@ -415,7 +402,7 @@
       "ret2026": 11.0662,
       "trades": 928,
       "winRatio": 0.3934,
-      "holdH": 709.09,
+      "holdH": 716.21,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F007"
     },
     {
@@ -426,7 +413,7 @@
       "ret2026": 11.0662,
       "trades": 928,
       "winRatio": 0.3934,
-      "holdH": 709.09,
+      "holdH": 716.21,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F073"
     },
     {
@@ -437,7 +424,7 @@
       "ret2026": 11.3152,
       "trades": 1005,
       "winRatio": 0.4586,
-      "holdH": 766.85,
+      "holdH": 773.82,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F009"
     },
     {
@@ -448,7 +435,7 @@
       "ret2026": 10.6188,
       "trades": 937,
       "winRatio": 0.471,
-      "holdH": 773.23,
+      "holdH": 780.14,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F080"
     },
     {
@@ -459,18 +446,18 @@
       "ret2026": 7.0357,
       "trades": 416,
       "winRatio": 0.2761,
-      "holdH": 1270.27,
+      "holdH": 1270.0,
       "detail": "script_v1/catalog/strategies_v1.json → S19 · 1d · F038"
     },
     {
       "strategy": "S05 — Turtle System 2 (55/20 Kırılım + 2N Stop)",
       "filter": "F069 — Bollinger Alt Bant Kırılımı + Hacim Onayı",
       "timeframe": "1d",
-      "retAll": 13.8381,
+      "retAll": 13.838,
       "ret2026": 11.1442,
       "trades": 947,
       "winRatio": 0.4502,
-      "holdH": 758.17,
+      "holdH": 765.35,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F069"
     },
     {
@@ -481,7 +468,7 @@
       "ret2026": 12.7548,
       "trades": 775,
       "winRatio": 0.4405,
-      "holdH": 719.88,
+      "holdH": 727.21,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F010"
     },
     {
@@ -492,7 +479,7 @@
       "ret2026": 11.9744,
       "trades": 1022,
       "winRatio": 0.4747,
-      "holdH": 784.72,
+      "holdH": 791.29,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F077"
     },
     {
@@ -503,7 +490,7 @@
       "ret2026": 11.1813,
       "trades": 1032,
       "winRatio": 0.468,
-      "holdH": 775.63,
+      "holdH": 782.29,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F006"
     },
     {
@@ -514,7 +501,7 @@
       "ret2026": 12.0787,
       "trades": 1041,
       "winRatio": 0.4662,
-      "holdH": 780.7,
+      "holdH": 787.26,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F014"
     },
     {
@@ -525,7 +512,7 @@
       "ret2026": 11.6241,
       "trades": 1036,
       "winRatio": 0.4695,
-      "holdH": 780.28,
+      "holdH": 786.91,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F043"
     },
     {
@@ -536,7 +523,7 @@
       "ret2026": 10.2259,
       "trades": 1023,
       "winRatio": 0.4552,
-      "holdH": 768.14,
+      "holdH": 774.87,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F024"
     },
     {
@@ -547,7 +534,7 @@
       "ret2026": 11.8109,
       "trades": 1032,
       "winRatio": 0.4701,
-      "holdH": 780.88,
+      "holdH": 787.49,
       "detail": "script_v1/catalog/strategies_v1.json → S05 · 1d · F041"
     }
   ]

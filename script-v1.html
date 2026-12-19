@@ -73,10 +73,12 @@
     <h1>Script V1 — Gerçek Piyasa Backtest Tablosu</h1>
     <p class="sub">
       Binance USD-M Futures tam geçmiş verisiyle (50 likit aktif parite, 2019-09-08 … 2026-12-17,
-      2.658 gün) 247 native strateji × 5 zaman dilimi × <b>101 varyant</b> (Filtresiz + 100 filtre).
-      Kapanmış bar sinyali → sonraki bar açılışı; <b>4,5 bp komisyon + 2,0 bp slippage / taraf</b>.
-      Dış feature gerektiren 251 strateji ve 1m kapsam dışı satırlar bu tabloda yer almaz; tam grid
-      <b>251.490 satır</b> indirilebilir dosyalardadır.
+      2.658 gün) 247 native strateji × 4 sinyal timeframe'i (<code>1d</code>, <code>4h</code>, <code>1h</code>, <code>15m</code>) × <b>101 varyant</b>
+      (Filtresiz + 100 filtre). Sinyal, filtre ve çıkış/ters sinyaller kapanmış HTF mumunda üretilir;
+      girişten sonra <b>işlem takibi, stop/trailing ve çıkış yürütmesi 1m mumlarıyla</b> yapılır
+      (1m bağımsız timeframe değildir). Maliyet: <b>4,5 bp komisyon + 2,0 bp slippage / taraf</b>.
+      Dış feature gerektiren 251 stratejinin satırları bu tabloda yer almaz; tam grid
+      <b>201.192 satır</b> indirilebilir dosyalardadır.
     </p>
     <nav class="nav">
       <a href="./">← Ana dashboard</a>
@@ -88,18 +90,19 @@
   </header>
 
   <section class="stats" id="stats">
-    <div class="stat"><b>251.490</b><span>Toplam grid satırı</span></div>
-    <div class="stat"><b>100.192</b><span>Değerlendirilen satır</span></div>
-    <div class="stat"><b>83.460</b><span>İşlem üreten satır</span></div>
+    <div class="stat"><b>201.192</b><span>Toplam grid satırı</span></div>
+    <div class="stat"><b>99.788</b><span>Değerlendirilen satır</span></div>
+    <div class="stat"><b>83.110</b><span>İşlem üreten satır</span></div>
     <div class="stat"><b>50</b><span>Likit aktif parite</span></div>
     <div class="stat"><b>2.658</b><span>Taranan gün</span></div>
     <div class="stat"><b>0</b><span>Backtest hatası</span></div>
   </section>
 
   <div class="note" id="scopeNote">
-    Bu sayfa değerlendirilmiş <b>100.192 satırı</b> gösterir: 247 native strateji × 1d/4h/1h/15m × 101 varyant
-    (99.788) + katalogunda 1m olan 4 strateji (MS26, MS29, MS35, MS36) × 1m × 101 varyant (404).
-    Değerlendirilmeyen 151.298 satır (251 dış-feature stratejisi × 5 TF × 101 = 126.755; native 1m kapsam dışı = 24.543)
+    Bu sayfa değerlendirilmiş <b>99.788 satırı</b> gösterir: 247 native strateji × 4 sinyal timeframe'i
+    (1d/4h/1h/15m) × 101 varyant. Sinyal ve filtreler kapanmış HTF mumunda değerlendirilir; giriş sonraki HTF
+    açılışının ilk 1m mumu açılışından yapılır, stop/trailing her 1m mumun high/low'undan izlenir, HTF çıkış/ters
+    sinyali sonraki 1m açılışında uygulanır. Değerlendirilmeyen 101.404 satır (251 dış-feature stratejisi × 4 TF × 101)
     tam veri dosyalarında <code>not_run</code> işaretiyle ve boş metriklerle yer alır.
   </div>
 
@@ -160,7 +163,7 @@
   </div>
 
   <div class="resources">
-    <a href="script_v1/allinone_script_v1.csv.gz" download>Tam CSV (251.490 satır, .gz) ↓</a>
+    <a href="script_v1/allinone_script_v1.csv.gz" download>Tam CSV (201.192 satır, .gz) ↓</a>
     <a href="script_v1/allinone_script_v1.parquet" download>Tam Parquet ↓</a>
     <a href="script_v1/allinone_script_v1.json.gz" download>Tam JSON (.gz) ↓</a>
     <a href="script_v1/summary.json" target="_blank" rel="noopener">summary.json</a>
@@ -176,8 +179,8 @@
 </div>
 
 <script>
-const TFS = ["1d", "4h", "1h", "15m", "1m", "all"];
-const TF_LABEL = { "1d": "1d", "4h": "4h", "1h": "1h", "15m": "15m", "1m": "1m", "all": "Tümü" };
+const TFS = ["1d", "4h", "1h", "15m", "all"];
+const TF_LABEL = { "1d": "1d", "4h": "4h", "1h": "1h", "15m": "15m", "all": "Tümü" };
 // compact row layout: 0 strategy, 1 filter, 2 timeframe, then 17 numeric metrics
 const COLS = [
   { key: "strategy", idx: 0, label: "Strateji", cls: "txt", title: "Strateji" },
@@ -231,12 +234,12 @@ async function loadSummary() {
     const res = await fetch("script_v1/summary.json", { cache: "no-store" });
     if (!res.ok) throw new Error(res.status);
     summary = await res.json();
-    const ev = summary.evaluated_rows || 100192;
+    const ev = summary.evaluated_rows || 99788;
     const rowsWithTrades = Object.values(summary.per_timeframe_evaluated || {}).reduce((a, b) => a + (b.rows_with_trades || 0), 0);
     const cards = [
-      [summary.row_count || 251490, "Toplam grid satırı"],
+      [summary.row_count || 201192, "Toplam grid satırı"],
       [ev, "Değerlendirilen satır"],
-      [rowsWithTrades || 83460, "İşlem üreten satır"],
+      [rowsWithTrades, "İşlem üreten satır"],
       [summary.scope?.universe?.symbol_count || 50, "Likit aktif parite"],
       [summary.scope?.scan_days || 2658, "Taranan gün"],
       [0, "Backtest hatası"],
@@ -330,7 +333,7 @@ function renderTable() {
   const pageRows = rows.slice(start, start + pageSize);
   renderHead();
   const totalTf = cache[state.tf] ? cache[state.tf].rows.length : 0;
-  $("count").textContent = fmtInt(rows.length) + " satır gösteriliyor" + (state.tf === "all" ? " (tümü)" : " · " + state.tf) + " · değerlendirilen toplam " + fmtInt(state.tf === "all" ? 100192 : totalTf);
+  $("count").textContent = fmtInt(rows.length) + " satır gösteriliyor" + (state.tf === "all" ? " (tümü)" : " · " + state.tf) + " · değerlendirilen toplam " + fmtInt(state.tf === "all" ? 99788 : totalTf);
   $("pageInfo").textContent = "Sayfa " + state.page + " / " + pages;
   $("metaRight").textContent = "Sıralama: " + (COL_BY_KEY[state.sortKey]?.label || state.sortKey) + (state.sortDir < 0 ? " (azalan)" : " (artan)");
   $("prev").disabled = state.page <= 1;
@@ -347,7 +350,7 @@ async function switchTf(tf) {
   state.tf = tf;
   state.page = 1;
   renderTfTabs();
-  $("tbody").innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty"><div class="loading"></div>' + (tf === "all" ? "Tüm zaman dilimleri yükleniyor (100.192 satır)…" : TF_LABEL[tf] + " yükleniyor…") + "</td></tr>";
+  $("tbody").innerHTML = '<tr><td colspan="' + COLS.length + '" class="empty"><div class="loading"></div>' + (tf === "all" ? "Tüm zaman dilimleri yükleniyor (99.788 satır)…" : TF_LABEL[tf] + " yükleniyor…") + "</td></tr>";
   try {
     await loadTf(tf);
     renderTable();

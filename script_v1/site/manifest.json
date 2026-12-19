@@ -2,26 +2,22 @@
   "timeframes": {
     "1d": {
       "count": 24947,
-      "bytes": 4724096
+      "bytes": 4725931
     },
     "4h": {
       "count": 24947,
-      "bytes": 4761627
+      "bytes": 4761858
     },
     "1h": {
       "count": 24947,
-      "bytes": 4786346
+      "bytes": 4787602
     },
     "15m": {
       "count": 24947,
-      "bytes": 4798016
-    },
-    "1m": {
-      "count": 404,
-      "bytes": 77663
+      "bytes": 4798491
     }
   },
-  "total_evaluated_rows": 100192,
+  "total_evaluated_rows": 99788,
   "fields": [
     "retAll",
     "ret2026",

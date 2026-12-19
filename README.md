@@ -26,7 +26,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
 | `script-v1.html` | Script V1 gerçek piyasa backtest tablosu (timeframe sekmeleri, arama, min. işlem, sıralama, sayfalama, filtreli CSV). |
-| `script_v1/` | Script V1 tam veri seti (251.490 satır; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON ve `summary.json`. |
+| `script_v1/` | Script V1 tam veri seti (201.192 satır; HTF sinyali + 1m işlem takibi; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON ve `summary.json`. |
 | `start.cmd` | Yerel HTTP sunucusunu başlatır. |
 | `tools/apply_final.py` | BigPlan `pro_data.json`, Indikator `agg/*.bin` ve Book Signal `dashboard_data.json` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
 | `tools/auto_chosen.py` | Kural tabanlı Chosen seçimini `AUTO_CHOSEN` bloğuna yazar. |
@@ -144,18 +144,18 @@ python tools/apply_v4_cost_v2.py
 
 ## Script V1 — Gerçek Piyasa Backtesti (Ayrı Veri Seti)
 
-`script_v1/` dizini, `script_v1` reposundaki **498 strateji × 101 varyant (Filtresiz + 100 filtre) × 5 zaman dilimi = 251.490 satır** gerçek Binance USD-M Futures backtest sonucunu bu depodaki `allinone` sütun şemasıyla içerir. Tablo **`script-v1.html`** sayfasında görüntülenir (ana sayfadaki **Script V1** sekmesi/menü bağlantısı). Sayfa, değerlendirilmiş 100.192 satırı timeframe bazlı `script_v1/site/data_<tf>.json` dosyalarından yükler; tam grid indirilebilir dosyalarda durur:
+`script_v1/` dizini, `script_v1` reposundaki **498 strateji × 101 varyant (Filtresiz + 100 filtre) × 4 sinyal timeframe'i = 201.192 satır** gerçek Binance USD-M Futures backtest sonucunu bu depodaki `allinone` sütun şemasıyla içerir. Sinyaller `1d/4h/1h/15m` kapanmış HTF mumlarında üretilir; girişten sonra işlem takibi/stop/çıkış yürütmesi **1m mumlarıyla** yapılır (1m bağımsız timeframe değildir). Tablo **`script-v1.html`** sayfasında görüntülenir (ana sayfadaki **Script V1** sekmesi/menü bağlantısı). Sayfa, değerlendirilmiş 99.788 satırı timeframe bazlı `script_v1/site/data_<tf>.json` dosyalarından yükler; tam grid indirilebilir dosyalarda durur:
 
 | Dosya | Açıklama |
 |---|---|
-| `script_v1/allinone_script_v1.parquet` | 251.490 satır (iç anahtarlar + `detail`) |
+| `script_v1/allinone_script_v1.parquet` | 201.192 satır (iç anahtarlar + `detail`) |
 | `script_v1/allinone_script_v1.csv.gz` | `allinone.csv` ile aynı 21 Türkçe sütun (`;` ayraç, `,` ondalık) |
 | `script_v1/allinone_script_v1.json.gz` | `allinone.json` yapısı (`rows`, `columns`, `row_count`) |
 | `script_v1/summary.json` | Kapsam, veri denetimi, TF özetleri, ilk 30 satır |
 | `script_v1/README.md` | Kapsam ve sütun açıklaması |
 
-- 100.192 satır değerlendirildi (247 native strateji `1d/4h/1h/15m` + katalogunda `1m` olan 4 strateji `1m`; 517 aktif pariteden 90 günlük hacme göre ilk 50 likit parite, toplam hacmin ~%87,7'si; 2019-09-08 … 2026-12-17; 2.658 gün; 4,5 bp komisyon + 2,0 bp slippage / taraf).
-- 151.298 satır `not_run` ve metrikleri boş: 251 dış-feature stratejisi × 5 TF × 101 varyant (126.755) + 243 native stratejinin kapsam dışı `1m` satırları (24.543).
+- 99.788 satır değerlendirildi (247 native strateji `1d/4h/1h/15m`; 517 aktif pariteden 90 günlük hacme göre ilk 50 likit parite, toplam hacmin ~%87,7'si; 2019-09-08 … 2026-12-17; 2.658 gün; 4,5 bp komisyon + 2,0 bp slippage / taraf; HTF sinyali + 1m stop/trailing/exit takibi).
+- 101.404 satır `not_run` ve metrikleri boş: 251 dış-feature stratejisi × 4 TF × 101 varyant.
 - Veri seti boyutu nedeniyle ana `allinone.json` / `index.html` tablosuna gömülmedi; aynı şema ve all-in-dashboard araçlarıyla doğrudan okunabilir.
 
 ## Uyarı

@@ -17,7 +17,7 @@ INDEX = ROOT / "index.html"
 PICKER = ROOT / "picker.html"
 README = ROOT / "README.md"
 CHOSEN = ROOT / "chosen.json"
-VERSION = "v8"
+VERSION = "v13"
 
 
 def row_key(row: dict) -> str:

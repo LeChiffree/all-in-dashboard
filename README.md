@@ -20,7 +20,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `index.html` | Tek sayfa dashboard. `Allinone` ve `Chosen` sekmeleri; tek final metrik seti. |
 | `menu.html` | Kaynak → strateji → timeframe akışlı filtre seçici. |
 | `picker.html` | Timeframe → kategori → strateji → filtre akışlı Chosen seçim uygulaması. |
-| `chosen.json` | Kullanıcının 07.12.2026 tarihli curated Chosen listesi (112 seçim). |
+| `chosen.json` | Kullanıcının 20.12.2026 tarihli curated Chosen listesi (133 seçim; 21 V1Crypto Chosen satırı dahil). |
 | `chosen-1m.html` | 50 Chosen varyantının 1m karşılaştırması (tarihsel doğrulama sayfası). |
 | `Allinone.xlsx` | Tek sheet: `Allinone`. Tüm satırlar ve metrikler. |
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
@@ -45,9 +45,10 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 - **V1Crypto Chosen (`v1crypto-chosen.html`):** Script V1 sonuçlarında `All Getiri > %0,7`, `150 < işlem < 50.000`, `ort. süre <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için seçilen en iyi filtreyi gösterir (358 tekil kombinasyon). Aynı 358 satır ana dashboardda **V1Crypto Chosen** kaynağı olarak da yer alır (filtre çubuğundan seçilip Chosen listesine eklenebilir); ana dashboard üst sekmelerindeki **V1Crypto Chosen** bağlantısı ayrı sayfayı açar.
 - **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları (6 kaynak).
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
-  İlk açılışta `chosen.json` içindeki 112 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
+  İlk açılışta `chosen.json` içindeki 133 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
 
 > 07.12.2026 A-dedupe: aynı algoritma + aynı timeframe kümelerinde Indikator Akademi sürümleri korundu; BigPlan kopyaları çıkarıldı. Paper ML ve V4 Short'a dokunulmadı.
+> 20.12.2026: V1Crypto Chosen kaynağından 21 seçim eklendi (toplam 133).
 - **CSV indir:** Chosen listesini CSV olarak indirir.
 - **Sıralama:** sütun başlığına tıkla; tekrar tıkla yönü çevir.
 - **Gün başına ortalama işlem:** her kombinasyon için `İşlem Sayısı / Toplam Taranan Gün Sayısı`.

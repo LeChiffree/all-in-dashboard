@@ -20,7 +20,7 @@ jobs:
       - name: Apply curated Chosen list
         run: python tools/apply_chosen_release.py
       - name: Verify selection count
-        run: grep -q '"count":118' index.html
+        run: grep -q '"count":133' index.html
       - name: Commit dashboard changes
         run: |
           if git diff --quiet; then

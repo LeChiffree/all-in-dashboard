@@ -38,12 +38,23 @@
   .tabs button:hover{color:var(--fg)}
   .tabs button .n{font-size:11px;color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
   .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:8px 2px}
+  .meta-right{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .link-btn{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:0}
+  .link-btn:hover{color:var(--fg)}
   .table-wrap{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:74vh;background:var(--card)}
-  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px;font-size:12.5px}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1420px;font-size:12.5px}
   th,td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;vertical-align:middle}
-  thead th{position:sticky;top:0;z-index:2;background:#111114;color:#d4d4d8;font-weight:600;font-size:11.5px;cursor:pointer;user-select:none}
+  thead th{position:sticky;top:0;z-index:5;height:36px;background:#111114;color:#d4d4d8;font-weight:600;font-size:11.5px;cursor:pointer;user-select:none}
   thead th:hover{color:#fff}
   thead th .arrow{font-size:9px;color:var(--accent);margin-left:3px}
+  thead tr.filters th{position:sticky;top:36px;z-index:4;height:auto;background:#111114;padding:6px 8px;border-bottom:1px solid var(--border);cursor:default;font-weight:400}
+  thead tr.filters input{width:100%;min-width:0;height:28px;background:#0c0c0f;border:1px solid var(--border);border-radius:6px;color:var(--fg);font-family:inherit;font-size:11.5px;padding:0 8px;outline:none;transition:border-color .15s,box-shadow .15s}
+  thead tr.filters input::placeholder{color:#52525b}
+  thead tr.filters input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,140,255,.12)}
+  .range{display:flex;align-items:center;gap:4px}
+  .range input{width:50%;padding:0 6px}
+  .range span{color:var(--muted);font-size:10px}
+  thead th.num{min-width:132px}
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:11.5px}
   tbody tr:hover{background:#121216}
   .stname{max-width:310px;white-space:normal;font-weight:600;color:#f4f4f5;line-height:1.35}
@@ -117,12 +128,15 @@
 
   <div class="meta">
     <span id="count">Yükleniyor…</span>
-    <span id="generated"></span>
+    <span class="meta-right">
+      <button id="clearFilters" class="link-btn" type="button">Sütun filtrelerini temizle</button>
+      <span id="generated"></span>
+    </span>
   </div>
 
   <div class="table-wrap">
     <table id="tbl">
-      <thead><tr id="headRow"></tr></thead>
+      <thead><tr id="headRow"></tr><tr class="filters" id="filterRow"></tr></thead>
       <tbody id="tbody"><tr><td colspan="10" class="empty"><div class="loading"></div>V1Crypto Chosen listesi yükleniyor…</td></tr></tbody>
     </table>
   </div>
@@ -157,7 +171,18 @@ const COLS = [
   { key: "winRatio", label: "Karlı/Zararlı", num: true, title: "Kazanan/kaybeden işlem oranı" },
 ];
 const COL_BY_KEY = Object.fromEntries(COLS.map((c) => [c.key, c]));
-const state = { tf: "all", q: "", sortKey: "rank", sortDir: 1 };
+const state = {
+  tf: "all", q: "", sortKey: "rank", sortDir: 1,
+  filters: {
+    strategy: "", timeframe: "", filter: "",
+    eligible_filtersMin: "", eligible_filtersMax: "",
+    retAllMin: "", retAllMax: "",
+    ret2026Min: "", ret2026Max: "",
+    tradesMin: "", tradesMax: "",
+    holdHMin: "", holdHMax: "",
+    winRatioMin: "", winRatioMax: "",
+  },
+};
 let payload = null;
 let rows = [];
 
@@ -199,12 +224,48 @@ function renderTfTabs() {
   }).join("");
 }
 
+function parseNum(value) {
+  if (value == null) return null;
+  const text = String(value).trim().replace(",", ".");
+  if (!text) return null;
+  const number = Number(text);
+  return Number.isFinite(number) ? number : null;
+}
+
+const TEXT_FILTER_KEYS = ["strategy", "filter", "timeframe"];
+const NUMERIC_FILTER_KEYS = {
+  eligible_filters: ["eligible_filtersMin", "eligible_filtersMax"],
+  retAll: ["retAllMin", "retAllMax"],
+  ret2026: ["ret2026Min", "ret2026Max"],
+  trades: ["tradesMin", "tradesMax"],
+  holdH: ["holdHMin", "holdHMax"],
+  winRatio: ["winRatioMin", "winRatioMax"],
+};
+
+function columnFilterMatch(r) {
+  const f = state.filters;
+  for (const key of TEXT_FILTER_KEYS) {
+    const needle = String(f[key] || "").trim().toLocaleLowerCase("tr");
+    if (needle && !String(r[key] || "").toLocaleLowerCase("tr").includes(needle)) return false;
+  }
+  for (const [key, [minKey, maxKey]] of Object.entries(NUMERIC_FILTER_KEYS)) {
+    const min = parseNum(f[minKey]);
+    const max = parseNum(f[maxKey]);
+    if (min === null && max === null) continue;
+    const value = Number(r[key]);
+    if (!Number.isFinite(value)) return false;
+    if (min !== null && value < min) return false;
+    if (max !== null && value > max) return false;
+  }
+  return true;
+}
+
 function filteredRows() {
   const q = state.q.trim().toLocaleLowerCase("tr");
   let out = rows.filter((r) => {
     if (state.tf !== "all" && r.timeframe !== state.tf) return false;
     if (q && !(String(r.strategy).toLocaleLowerCase("tr").includes(q) || String(r.filter).toLocaleLowerCase("tr").includes(q) || String(r.strategy_id).toLocaleLowerCase("tr").includes(q) || String(r.filter_id).toLocaleLowerCase("tr").includes(q))) return false;
-    return true;
+    return columnFilterMatch(r);
   });
   const key = state.sortKey;
   const dir = state.sortDir;
@@ -231,6 +292,17 @@ function renderHead() {
     const active = state.sortKey === c.key;
     const arrow = active ? (state.sortDir < 0 ? " ▼" : " ▲") : "";
     return '<th data-key="' + c.key + '" class="' + (c.num ? "num" : "") + '" title="' + esc(c.title) + '">' + esc(c.label) + (arrow ? '<span class="arrow">' + arrow + '</span>' : "") + "</th>";
+  }).join("");
+}
+
+function renderFilterRow() {
+  $("filterRow").innerHTML = COLS.map((c) => {
+    if (c.key === "rank") return "<th></th>";
+    if (c.key === "strategy") return '<th><input data-cf="strategy" placeholder="strateji ara" autocomplete="off"></th>';
+    if (c.key === "timeframe") return '<th><input data-cf="timeframe" placeholder="tf" autocomplete="off"></th>';
+    if (c.key === "filter") return '<th><input data-cf="filter" placeholder="filtre ara" autocomplete="off"></th>';
+    const mode = (c.key === "trades" || c.key === "eligible_filters") ? "numeric" : "decimal";
+    return '<th><div class="range"><input data-cf="' + c.key + 'Min" placeholder="min" inputmode="' + mode + '"><span>–</span><input data-cf="' + c.key + 'Max" placeholder="max" inputmode="' + mode + '"></div></th>';
   }).join("");
 }
 
@@ -311,6 +383,21 @@ $("tfTabs").addEventListener("click", (e) => {
   renderTable();
 });
 $("q").addEventListener("input", (e) => { state.q = e.target.value; renderTable(); });
+$("filterRow").addEventListener("input", (e) => {
+  const key = e.target && e.target.dataset ? e.target.dataset.cf : "";
+  if (!key) return;
+  state.filters[key] = e.target.value;
+  renderTable();
+});
+$("clearFilters").addEventListener("click", () => {
+  state.q = "";
+  state.tf = "all";
+  Object.keys(state.filters).forEach((key) => { state.filters[key] = ""; });
+  $("q").value = "";
+  document.querySelectorAll("[data-cf]").forEach((input) => { input.value = ""; });
+  renderTfTabs();
+  renderTable();
+});
 $("sortKey").addEventListener("change", (e) => setSort(e.target.value));
 $("sortDir").addEventListener("click", () => setSort(state.sortKey));
 $("downloadCsv").addEventListener("click", downloadCsv);
@@ -322,6 +409,7 @@ $("headRow").addEventListener("click", (e) => {
 async function init() {
   renderTfTabs();
   renderHead();
+  renderFilterRow();
   try {
     const res = await fetch("script_v1/site/v1crypto_chosen.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);

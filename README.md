@@ -26,6 +26,8 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
 | `script-v1.html` | Script V1 gerçek piyasa backtest tablosu (timeframe sekmeleri, arama, min. işlem, sıralama, sayfalama, filtreli CSV). |
+| `yeni-nesil.html` | **Yeni Nesil** backtest tablosu: 5 ana kaynağın (BigPlan, Book Signal, Paper ML, İndikator Akademi, V4 Short) 21.181 satırı, "filtre NOK olunca sonraki 1m açılıştan çıkış" kuralıyla yerel veri havuzunda yeniden koşulmuş sonuçlar. |
+| `yeni-nesil.json` / `yeni-nesil.csv` | Yeni Nesil ham veri ve `;` ayraçlı CSV. |
 | `v1crypto-chosen.html` | V1Crypto Chosen: `retAll > %0,7`, `150 < işlem < 50.000`, `holdH <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için en iyi filtre seçilmiş 358 kombinasyonluk tekil liste. |
 | `script_v1/` | Script V1 tam veri seti (201.192 satır; HTF sinyali + 1m işlem takibi; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON, `v1crypto_chosen.json` ve `summary.json`. |
 | `tools/build_v1crypto_chosen.py` | V1Crypto Chosen JSON'unu `script_v1/allinone_script_v1.parquet` üzerinden üretir (strateji × timeframe başına en iyi filtre). |
@@ -144,6 +146,20 @@ python tools/apply_v4_cost_v2.py
   bu backteste dahil edilmez.
 - **V4 Short:** Mevcut OOS sonuçları korunur.
 - Singular sonuçları bu sürümde kullanılmaz; (S) sütunları yoktur.
+
+## Yeni Nesil — Filtre Çıkışlı Backtest
+
+`yeni-nesil.html` sayfası, 5 ana kaynağın (BigPlan 564, Book Signal 1.738, Paper ML 219,
+Indikator Akademi 18.600, V4 Short 60; toplam 21.181 satır) aynı anahtarlarla **Yeni Nesil**
+kuralına göre yeniden koşulmuş sonuçlarını içerir:
+
+- **Giriş:** strateji A OK **ve** filtre B OK (kapanmış HTF mumunda).
+- **Çıkış:** strateji A'nın kendi çıkış/stop/ters sinyal koşulu **veya** filtre B NOK olduğunda
+  ilk sonraki **1m açılış** fiyatından. 1m'de strateji aranmaz; 1m yalnızca giriş/stop/çıkış
+  yürütmesi ve işlem takibi için kullanılır.
+- Veri: bu PC'deki 517 sembollük Binance USD-M Futures parquet havuzu; ortak evren
+  top-50 likit aktif parite; funding gerçek Binance funding geçmişi.
+- Üretici: `../Projects/yeni-nesil-backtest` (`README.md` ve `scripts/build_dashboard.py`).
 
 ## Script V1 — Gerçek Piyasa Backtesti (Ayrı Veri Seti)
 

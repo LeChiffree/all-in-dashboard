@@ -28,9 +28,10 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `script-v1.html` | Script V1 gerçek piyasa backtest tablosu (timeframe sekmeleri, arama, min. işlem, sıralama, sayfalama, filtreli CSV). |
 | `yeni-nesil.html` | **Yeni Nesil** backtest tablosu: 5 ana kaynağın (BigPlan, Book Signal, Paper ML, İndikator Akademi, V4 Short) 21.181 satırı, "filtre NOK olunca sonraki 1m açılıştan çıkış" kuralıyla yerel veri havuzunda yeniden koşulmuş sonuçlar. |
 | `yeni-nesil.json` / `yeni-nesil.csv` | Yeni Nesil ham veri ve `;` ayraçlı CSV. |
-| `v1crypto-chosen.html` | V1Crypto Chosen: `retAll > %0,7`, `150 < işlem < 50.000`, `holdH <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için en iyi filtre seçilmiş 358 kombinasyonluk tekil liste. |
+| `v1crypto-chosen.html` | V1Crypto Chosen: `retAll > %0,7`, `150 < işlem < 50.000`, `holdH <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için en iyi filtre seçilmiş 358 kombinasyonluk tekil liste. Aynı 358 satır ana `Allinone` tablosuna **V1Crypto Chosen** kaynağı olarak da eklenir. |
 | `script_v1/` | Script V1 tam veri seti (201.192 satır; HTF sinyali + 1m işlem takibi; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON, `v1crypto_chosen.json` ve `summary.json`. |
 | `tools/build_v1crypto_chosen.py` | V1Crypto Chosen JSON'unu `script_v1/allinone_script_v1.parquet` üzerinden üretir (strateji × timeframe başına en iyi filtre). |
+| `tools/apply_v1crypto_chosen.py` | V1Crypto Chosen 358 satırını tam Script V1 metrikleriyle `allinone.json` / `allinone.csv` / `Allinone.xlsx` ve `index.html` içine **V1Crypto Chosen** kaynağı olarak ekler; picker ve menüyü günceller. |
 | `start.cmd` | Yerel HTTP sunucusunu başlatır. |
 | `tools/apply_final.py` | BigPlan `pro_data.json`, Indikator `agg/*.bin` ve Book Signal `dashboard_data.json` verilerini tek final veriye yazar; Fixed/Singular alanlarını temizler. |
 | `tools/auto_chosen.py` | Kural tabanlı Chosen seçimini `AUTO_CHOSEN` bloğuna yazar. |
@@ -40,8 +41,8 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 
 - **Menülü uygulama (`menu.html`):** kaynak → strateji → timeframe adımlarıyla ilgili filtreleri listeler ve All getiriye göre sıralar.
 - **Chosen Picker (`picker.html`):** timeframe → kategori → strateji adımlarıyla filtrelerin temel metriklerini karşılaştırır; seçimi ana dashboard ile aynı kalıcı Chosen listesine yazar.
-- **V1Crypto Chosen (`v1crypto-chosen.html`):** Script V1 sonuçlarında `All Getiri > %0,7`, `150 < işlem < 50.000`, `ort. süre <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için seçilen en iyi filtreyi gösterir (358 tekil kombinasyon). Ana dashboard üst sekmelerindeki **V1Crypto Chosen** bağlantısıyla açılır.
-- **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları.
+- **V1Crypto Chosen (`v1crypto-chosen.html`):** Script V1 sonuçlarında `All Getiri > %0,7`, `150 < işlem < 50.000`, `ort. süre <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için seçilen en iyi filtreyi gösterir (358 tekil kombinasyon). Aynı 358 satır ana dashboardda **V1Crypto Chosen** kaynağı olarak da yer alır (filtre çubuğundan seçilip Chosen listesine eklenebilir); ana dashboard üst sekmelerindeki **V1Crypto Chosen** bağlantısı ayrı sayfayı açar.
+- **Allinone sekmesi:** tüm strateji × filtre × timeframe satırları (6 kaynak).
 - **Chosen sekmesi:** satır başındaki `+` ile seçilen stratejiler; seçimler tarayıcıda `localStorage` ile saklanır.
   İlk açılışta `chosen.json` içindeki 112 seçim yüklenir; `Auto seç` kural tabanlı listeyi yeniden uygular.
 
@@ -53,7 +54,7 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 
 ## Kapsam
 
-Toplam **21.181 satır**, **5 kaynak**:
+Toplam **21.539 satır**, **6 kaynak**:
 
 | Kaynak | Satır |
 |---|---:|
@@ -62,9 +63,13 @@ Toplam **21.181 satır**, **5 kaynak**:
 | Paper ML | 219 |
 | Indikator Akademi | 18.600 |
 | V4 Short | 60 |
+| V1Crypto Chosen | 358 |
 
 Indikator Akademi tarafında 600 senaryo × 31 filtre = 18.600 satırın tamamı yer alır
 (negatif olanlar dahil). BigPlan tarafında 564 pro durumunun tamamı yer alır.
+V1Crypto Chosen kaynağı, Script V1 sonuçlarından koşullu seçkiyle belirlenen 358
+strateji × timeframe × en iyi filtre satırıdır; `detail` alanı sıralamayı ve uygun filtre
+sayısını taşır.
 
 ## Sütunlar
 
@@ -122,6 +127,9 @@ python Singular-Backtest/run_singular.py --trades output/cost_v2/trades.parquet 
 
 cd C:\Users\GIGABAYT\Projects\all-in-dashboard
 python tools/apply_v4_cost_v2.py
+
+# V1Crypto Chosen (358 satır) -> Allinone kaynağı + index/picker/menu
+python tools/apply_v1crypto_chosen.py
 ```
 
 `apply_final.py` çalıştıktan sonra `allinone.json`, `allinone.csv`, `Allinone.xlsx` ve
@@ -175,7 +183,7 @@ kuralına göre yeniden koşulmuş sonuçlarını içerir:
 
 - 99.788 satır değerlendirildi (247 native strateji `1d/4h/1h/15m`; 517 aktif pariteden 90 günlük hacme göre ilk 50 likit parite, toplam hacmin ~%87,7'si; 2019-09-08 … 2026-12-17; 2.658 gün; 4,5 bp komisyon + 2,0 bp slippage / taraf; HTF sinyali + 1m stop/trailing/exit takibi).
 - 101.404 satır `not_run` ve metrikleri boş: 251 dış-feature stratejisi × 4 TF × 101 varyant.
-- Veri seti boyutu nedeniyle ana `allinone.json` / `index.html` tablosuna gömülmedi; aynı şema ve all-in-dashboard araçlarıyla doğrudan okunabilir.
+- Tam 201.192 satırlık grid boyutu nedeniyle ana `allinone.json` / `index.html` tablosuna gömülmedi; aynı şema ve all-in-dashboard araçlarıyla doğrudan okunabilir. Seçki listesindeki 358 V1Crypto Chosen satırı ise ana dashboarda ayrı bir kaynak olarak eklenmiştir.
 
 ## Uyarı
 

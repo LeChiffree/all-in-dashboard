@@ -97,7 +97,7 @@ def main() -> None:
 
     picker = PICKER.read_text(encoding="utf-8")
     picker = re.sub(r"allinone_chosen_v\d+", f"allinone_chosen_{version}", picker)
-    marker = "const allowedSources=['BigPlan','Book Signal','Indikator Akademi','Paper ML','V4 Short'];"
+    marker = "const allowedSources=['BigPlan','Book Signal','Indikator Akademi','Paper ML','V4 Short','V1Crypto Chosen'];"
     defaults = marker + "\nconst DEFAULT_CHOSEN=" + json.dumps(keys, ensure_ascii=False, separators=(",", ":")) + ";"
     picker = re.sub(re.escape(marker) + r"(?:\nconst DEFAULT_CHOSEN=.*?;)?", lambda _: defaults, picker, count=1)
     picker, count = re.subn(

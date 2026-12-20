@@ -50,7 +50,7 @@ SCAN_BY_SOURCE = {
 HDR = 14
 DAY0 = dt.date(2022, 8, 1)
 D26 = (dt.date(2026, 1, 1) - DAY0).days
-SOURCE_ORDER = ["BigPlan", "Book Signal", "Paper ML", "Indikator Akademi", "V4 Short"]
+SOURCE_ORDER = ["BigPlan", "Book Signal", "Paper ML", "Indikator Akademi", "V4 Short", "V1Crypto Chosen"]
 METRIC_KEYS = [
     "retAll", "ret2026", "trades", "scanDays", "winRatio", "winHoldH", "holdH",
     "profitDays", "lossDays", "profitWeeks", "lossWeeks", "profitMonths", "lossMonths",

@@ -26,8 +26,9 @@ Birden fazla trade backtest reposunun **tek final veri** setini tek tabloda birl
 | `allinone.csv` | `;` ayraçlı, virgül ondalıklı, UTF-8 BOM. |
 | `allinone.json` | Ham birleşik veri. |
 | `script-v1.html` | Script V1 gerçek piyasa backtest tablosu (timeframe sekmeleri, arama, min. işlem, sıralama, sayfalama, filtreli CSV). |
-| `yeni-nesil.html` | **Yeni Nesil** backtest tablosu: 5 ana kaynağın (BigPlan, Book Signal, Paper ML, İndikator Akademi, V4 Short) 21.181 satırı, "filtre NOK olunca sonraki 1m açılıştan çıkış" kuralıyla yerel veri havuzunda yeniden koşulmuş sonuçlar. |
-| `yeni-nesil.json` / `yeni-nesil.csv` | Yeni Nesil ham veri ve `;` ayraçlı CSV. |
+| `yeni-nesil.html` | **Yeni Nesil** backtest tablosu: 5 ana kaynağın (BigPlan, Book Signal, Paper ML, İndikator Akademi, V4 Short) 21.181 satırı, "filtre NOK olunca sonraki 1m açılıştan çıkış" kuralıyla yerel veri havuzunda yeniden koşulmuş sonuçlar. **All Getiri %** sütunu her satır için Allinone ve Yeni Nesil değerlerini birlikte gösterir. |
+| `yeni-nesil.json` / `yeni-nesil.csv` | Yeni Nesil ham veri ve `;` ayraçlı CSV (`retAllAllinone` / `Allinone All Getiri %` dahil). |
+| `tools/apply_yeni_nesil_allinone_retall.py` | Her Yeni Nesil satırına eşleşen Allinone `retAll` değerini `retAllAllinone` olarak ekler; tabloda iki All Getiri değerini birlikte gösterir. |
 | `v1crypto-chosen.html` | V1Crypto Chosen: `retAll > %0,7`, `150 < işlem < 50.000`, `holdH <= 320 saat` koşullarını sağlayan havuzdan her strateji × timeframe için en iyi filtre seçilmiş 358 kombinasyonluk tekil liste. Aynı 358 satır ana `Allinone` tablosuna **V1Crypto Chosen** kaynağı olarak da eklenir. |
 | `script_v1/` | Script V1 tam veri seti (201.192 satır; HTF sinyali + 1m işlem takibi; parquet/csv.gz/json.gz), `site/` altında sayfa için timeframe bazlı kompakt JSON, `v1crypto_chosen.json` ve `summary.json`. |
 | `tools/build_v1crypto_chosen.py` | V1Crypto Chosen JSON'unu `script_v1/allinone_script_v1.parquet` üzerinden üretir (strateji × timeframe başına en iyi filtre). |
